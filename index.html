@@ -505,6 +505,72 @@
         .x-reveal { opacity: 1; transform: none; }
       }
     </style>
+    <style id="fx-styles">
+      /* keyframes carried over from portfolio-reference.html, recolored gold #d4af37 / emerald #10b981 */
+      @keyframes x-bob { 50% { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); } }
+      @keyframes x-drop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+      @keyframes x-fadein { to { opacity: 0.85; } }
+      @keyframes x-flash { 0% { opacity: 0.95; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.5); } }
+      @keyframes x-halo { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.12); } }
+      @keyframes x-hover { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(-1.5deg); } }
+      @keyframes x-logo-in { 0% { opacity: 0; transform: translateY(40px) scale(0.82) rotate(-6deg); filter: blur(14px) drop-shadow(0 0 0 rgba(212, 175, 55, 0)); } 100% { opacity: 1; transform: none; filter: blur(0) drop-shadow(0 0 22px rgba(212, 175, 55, 0.55)) drop-shadow(0 0 48px rgba(16, 185, 129, 0.25)); } }
+      @keyframes x-wheel { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+      @keyframes x-drift { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(-6%, 5%) rotate(8deg); } }
+
+      /* scroll progress */
+      .x-fx-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 2147483646; height: 3px; pointer-events: none; background: linear-gradient(90deg, #d4af37, #f1d77a); box-shadow: 0 0 10px rgba(212, 175, 55, 0.6); transform: scaleX(0); transform-origin: right center; }
+
+      /* custom cursor (desktop, fine pointer only; html.fx-cursor added by script) */
+      .x-fx-ring, .x-fx-dot, .x-fx-pulse { position: fixed; top: 0; left: 0; z-index: 2147483647; pointer-events: none !important; border-radius: 50%; display: none; opacity: 0; will-change: transform; }
+      .fx-cursor .x-fx-ring, .fx-cursor .x-fx-dot, .fx-cursor .x-fx-pulse { display: block; }
+      .x-fx-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid rgba(16, 185, 129, 0.8); box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), inset 0 0 12px rgba(16, 185, 129, 0.25); transition: width 0.25s var(--x-ease), height 0.25s var(--x-ease), margin 0.25s var(--x-ease), background 0.25s, border-color 0.25s, opacity 0.2s; }
+      .x-fx-ring.is-hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.95); }
+      .x-fx-ring.is-down { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+      .x-fx-ring.is-hover.is-down { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+      .x-fx-ring::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(#ffd23f, #4cc9f0, #80ed99, #ff6b6b, #b8a1ff, #ffd23f); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); opacity: 0; transition: opacity 0.25s; animation: x-spin 3s linear infinite; }
+      .x-fx-ring.is-kids { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: transparent; box-shadow: 0 0 22px rgba(255, 210, 63, 0.55); }
+      .x-fx-ring.is-kids::before { opacity: 1; }
+      .x-fx-ring.is-kids.is-hover { width: 82px; height: 82px; margin: -41px 0 0 -41px; background: rgba(76, 201, 240, 0.14); }
+      .x-fx-ring.is-kids.is-down { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+      .x-fx-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #d4af37; box-shadow: 0 0 0 1.5px rgba(10, 22, 40, 0.5), 0 0 10px 2px rgba(212, 175, 55, 0.7); transition: opacity 0.2s; }
+      .x-fx-ring.is-on, .x-fx-dot.is-on { opacity: 1; }
+      .x-fx-pulse { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid #d4af37; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); }
+      .x-fx-pulse.is-go { animation: x-flash 0.55s var(--x-ease); }
+      html.fx-cursor, html.fx-cursor *, html.fx-cursor *::before, html.fx-cursor *::after { cursor: none !important; }
+      html.fx-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), html.fx-cursor textarea, html.fx-cursor [contenteditable="true"] { cursor: text !important; }
+      html.fx-smooth { scroll-behavior: auto !important; }
+
+      /* decorative shapes, scroll hint and other hooks */
+      .x-fx-shape { position: absolute; z-index: -1; pointer-events: none; }
+      .x-fx-shape--a { top: 14%; left: 9%; width: 54px; height: 54px; animation: x-hover 7s ease-in-out infinite; }
+      .x-fx-shape--a::before { content: ""; position: absolute; inset: 0; border: 2px solid rgba(212, 175, 55, 0.55); transform: rotate(45deg); box-shadow: 0 0 18px rgba(212, 175, 55, 0.3); }
+      .x-fx-shape--b { bottom: 22%; left: 22%; width: 16px; height: 16px; border-radius: 50%; background: #10b981; opacity: 0.7; animation: x-bob 4s ease-in-out infinite; }
+      .x-fx-shape--c { top: -10%; left: -8%; width: 46%; aspect-ratio: 1; border-radius: 40%; background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 65%); animation: x-drift 18s ease-in-out infinite alternate; }
+      .x-pagehead::after { content: ""; position: absolute; top: 18px; left: 22px; width: 40px; height: 40px; border: 2px solid rgba(212, 175, 55, 0.45); border-radius: 10px; pointer-events: none; animation: x-hover 8s ease-in-out infinite; }
+      .x-fx-scroll { position: absolute; bottom: 22px; left: 50%; width: 26px; height: 42px; margin-left: -13px; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 14px; pointer-events: none; }
+      .x-fx-scroll::after { content: ""; position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #d4af37; box-shadow: 0 0 8px rgba(212, 175, 55, 0.8); animation: x-wheel 1.6s ease-in-out infinite; }
+      @media (hover: none), (max-height: 520px) { .x-fx-scroll { display: none; } }
+      .x-loader__mark { animation: x-logo-in 0.9s var(--x-ease) both; }
+      .x-head__eyebrow::before { box-shadow: 0 0 10px rgba(212, 175, 55, 0.6); animation: x-halo 3.6s ease-in-out infinite; }
+      .x-daily .x-orn svg { border-radius: 50%; filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.7)); animation: x-halo 4s ease-in-out infinite; }
+      .x-toast::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid #d4af37; box-shadow: 0 0 18px rgba(16, 185, 129, 0.45); opacity: 0; pointer-events: none; }
+      .x-toast.is-on::after { animation: x-flash 0.7s var(--x-ease) 0.3s; }
+      .x-nav.is-open .x-menu > li { animation: x-drop 0.6s var(--x-ease) both; }
+      .x-nav.is-open .x-menu > li:nth-child(2) { animation-delay: 0.06s; }
+      .x-nav.is-open .x-menu > li:nth-child(3) { animation-delay: 0.12s; }
+      .x-nav.is-open .x-menu > li:nth-child(4) { animation-delay: 0.18s; }
+      .x-nav.is-open .x-menu > li:nth-child(5) { animation-delay: 0.24s; }
+      .x-nav.is-open .x-menu > li:nth-child(6) { animation-delay: 0.3s; }
+      .x-bubble { position: relative; }
+      .x-bubble--bot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55), 0 6px 18px rgba(16, 185, 129, 0.12); opacity: 0; pointer-events: none; animation: x-fadein 0.6s var(--x-ease) 0.2s forwards; }
+      .x-fx-mag { transition: transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-fx-shape, .x-pagehead::after, .x-fx-scroll::after, .x-loader__mark, .x-head__eyebrow::before, .x-daily .x-orn svg, .x-toast.is-on::after, .x-nav.is-open .x-menu > li, .x-fx-ring::before { animation: none !important; }
+        .x-bubble--bot::after { animation: none; opacity: 0.85; }
+        .x-fx-ring, .x-fx-dot, .x-fx-pulse { display: none !important; }
+      }
+    </style>
   </head>
   <body class="x-locked">
     <a class="x-skip" href="#app">پرش به محتوا</a>
@@ -515,6 +581,10 @@
         <p class="x-loader__name">نور</p>
       </div>
     </div>
+    <div class="x-fx-progress" id="fx-progress" aria-hidden="true"></div>
+    <div class="x-fx-ring" id="fx-ring" aria-hidden="true"></div>
+    <div class="x-fx-dot" id="fx-dot" aria-hidden="true"></div>
+    <div class="x-fx-pulse" id="fx-pulse" aria-hidden="true"></div>
     <div class="x-pattern" aria-hidden="true"></div>
     <div class="x-glow x-glow--a" aria-hidden="true"></div>
     <div class="x-glow x-glow--b" aria-hidden="true"></div>
@@ -557,6 +627,10 @@
         <section class="x-view" data-view="home" hidden>
           <div class="x-hero">
             <img class="x-hero__img" src="hero.jpg" alt="" />
+            <span class="x-fx-shape x-fx-shape--c" aria-hidden="true"></span>
+            <span class="x-fx-shape x-fx-shape--a" aria-hidden="true"></span>
+            <span class="x-fx-shape x-fx-shape--b" aria-hidden="true"></span>
+            <span class="x-fx-scroll" aria-hidden="true"></span>
             <div class="x-hero__copy">
               <p class="x-hero__eyebrow">به نام خداوند نور</p>
               <h1>نور</h1>
@@ -2071,6 +2145,154 @@
           route();
           setTimeout(hideLoader, reduce ? 0 : 450);
         });
+      })();
+    </script>
+    <script id="fx-script">
+      (function () {
+        "use strict";
+        var root = document.documentElement;
+        var reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+        var fineMq = matchMedia("(hover: hover) and (pointer: fine)");
+        var reduce = reduceMq.matches, fine = fineMq.matches;
+        var raf = requestAnimationFrame;
+
+        /* ── scroll progress (static, works everywhere) ── */
+        var bar = document.getElementById("fx-progress"), barQueued = false;
+        function drawBar() {
+          barQueued = false;
+          var max = root.scrollHeight - innerHeight;
+          bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0) + ")";
+        }
+        function queueBar() { if (!barQueued && !document.hidden) { barQueued = true; raf(drawBar); } }
+        addEventListener("scroll", queueBar, { passive: true });
+        addEventListener("resize", queueBar);
+        addEventListener("hashchange", function () { setTimeout(queueBar, 260); });
+        queueBar();
+
+        if (reduce || !fine) return; /* everything below is desktop-only motion */
+
+        /* ── custom cursor (from portfolio, recolored) ── */
+        var ring = document.getElementById("fx-ring"), dot = document.getElementById("fx-dot"), pulse = document.getElementById("fx-pulse");
+        var mx = -100, my = -100, cx = -100, cy = -100, seen = false, curLoop = false;
+        var HOVER = "a, button, select, label, summary, [role=button], [role=tab], [role=slider], .x-card a, .x-tilt, .x-feat, .x-course, .x-marja, .x-lesson, .x-plan, .x-teacher, .x-chip";
+        var TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]";
+        root.classList.add("fx-cursor");
+        function show(on) { ring.classList.toggle("is-on", on); dot.classList.toggle("is-on", on); }
+        function cursorTick() {
+          if (document.hidden) { curLoop = false; return; }
+          cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+          ring.style.transform = "translate(" + cx + "px," + cy + "px)";
+          if (Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1) { curLoop = false; return; }
+          raf(cursorTick);
+        }
+        function wakeCursor() { if (!curLoop && !document.hidden) { curLoop = true; raf(cursorTick); } }
+        document.addEventListener("pointermove", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          mx = e.clientX; my = e.clientY;
+          if (!seen) { seen = true; cx = mx; cy = my; }
+          dot.style.transform = "translate(" + mx + "px," + my + "px)";
+          show(true); wakeCursor();
+        }, { passive: true, capture: true });
+        document.addEventListener("pointerover", function (e) {
+          var t = e.target && e.target.closest ? e.target : null;
+          var inText = !!(t && t.closest(TEXT));
+          ring.classList.toggle("is-hover", !!(t && !inText && t.closest(HOVER)));
+          ring.classList.toggle("is-kids", !!(t && t.closest(".kids-theme")));
+          ring.style.opacity = inText ? "0" : ""; dot.style.opacity = inText ? "0" : "";
+        }, true);
+        document.addEventListener("pointerdown", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          ring.classList.add("is-down");
+          pulse.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+          pulse.classList.remove("is-go"); void pulse.offsetWidth; pulse.classList.add("is-go");
+        }, true);
+        document.addEventListener("pointerup", function () { ring.classList.remove("is-down"); }, true);
+        root.addEventListener("mouseleave", function () { show(false); });
+        document.addEventListener("mouseenter", function () { if (seen) show(true); });
+        addEventListener("blur", function () { show(false); });
+
+        /* ── magnetic primary CTAs ── */
+        var MAG = ".x-btn--gold, .x-btn--primary:not(.x-btn--sm)";
+        document.addEventListener("pointermove", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          var b = e.target.closest && e.target.closest(MAG);
+          if (!b) return;
+          var r = b.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) * 0.3, dy = (e.clientY - (r.top + r.height / 2)) * 0.4;
+          b.classList.add("x-fx-mag");
+          b.style.transform = "translate(" + Math.max(-12, Math.min(12, dx)).toFixed(1) + "px," + Math.max(-9, Math.min(9, dy)).toFixed(1) + "px)";
+        }, { passive: true });
+        document.addEventListener("pointerout", function (e) {
+          var b = e.target.closest && e.target.closest(MAG);
+          if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) b.style.transform = "";
+        }, true);
+
+        /* ── smooth inertial wheel scroll (hand-written lerp) ── */
+        root.classList.add("fx-smooth");
+        var target = scrollY, pos = scrollY, running = false, lastSet = -1, glide = null;
+        function maxY() { return Math.max(0, root.scrollHeight - innerHeight); }
+        function clamp(y) { return Math.max(0, Math.min(maxY(), y)); }
+        function blocked(el) {
+          if (document.body.classList.contains("x-locked") || document.querySelector(".x-modal.is-open")) return true;
+          for (; el && el !== document.body && el !== root; el = el.parentElement) {
+            if (el.nodeType !== 1) continue;
+            if (el.matches(".x-modal, .x-chat, .x-chat__log, .x-lessons")) return true;
+            var oy = getComputedStyle(el).overflowY;
+            if ((oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 1) return true;
+          }
+          return false;
+        }
+        function frame(now) {
+          if (document.hidden) { running = false; glide = null; target = pos = scrollY; return; }
+          if (glide) {
+            var t = Math.min(1, (now - glide.t0) / glide.dur), k = 1 - Math.pow(1 - t, 3);
+            pos = glide.from + (glide.to - glide.from) * k;
+            if (t >= 1) { pos = glide.to; glide = null; }
+            target = pos;
+          } else {
+            pos += (target - pos) * 0.12;
+            if (Math.abs(target - pos) < 0.5) pos = target;
+          }
+          lastSet = Math.round(pos);
+          scrollTo(0, pos);
+          if (glide || pos !== target) raf(frame); else running = false;
+        }
+        function start() { if (!running) { running = true; raf(frame); } }
+        function glideTo(y, dur) { pos = scrollY; glide = { from: pos, to: clamp(y), t0: performance.now(), dur: dur || 700 }; start(); }
+        addEventListener("wheel", function (e) {
+          if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+          if (blocked(e.target)) return;
+          e.preventDefault();
+          var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+          if (!running || glide) { glide = null; pos = scrollY; target = scrollY; }
+          target = clamp(target + d);
+          start();
+        }, { passive: false });
+        /* keyboard, scrollbar drag or other scripts: resync */
+        addEventListener("scroll", function () {
+          if (!running) { target = pos = scrollY; return; }
+          if (Math.abs(scrollY - lastSet) > 3) { glide = null; target = pos = scrollY; }
+        }, { passive: true });
+        addEventListener("resize", function () { target = clamp(target); });
+        document.addEventListener("visibilitychange", function () { if (document.hidden) { running = false; glide = null; } else { target = pos = scrollY; queueBar(); } });
+
+        /* in-page anchors (not router links) glide smoothly */
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          var h = a.getAttribute("href");
+          if (h === "#" || h.charAt(1) === "/" || a.classList.contains("x-skip")) return;
+          var el = document.getElementById(decodeURIComponent(h.slice(1)));
+          if (!el) return;
+          e.preventDefault();
+          var nav = document.getElementById("nav"), off = nav ? nav.getBoundingClientRect().height + 16 : 16;
+          glideTo(el.getBoundingClientRect().top + scrollY - off, 800);
+        });
+        /* route changes: glide to top during the view's leave transition (capture runs before the router) */
+        addEventListener("hashchange", function () {
+          if (/^#\/contact/.test(location.hash) || scrollY < 2) return;
+          glideTo(0, 200);
+        }, true);
       })();
     </script>
   </body>
