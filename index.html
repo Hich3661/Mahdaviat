@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   ════════════════════════════════════════════════════════════════════
-  «نور» — سایت آموزشی قرآن، احکام و معارف (تک‌صفحه‌ای، RTL)
+  «نجم» — سایت آموزشی قرآن، احکام و معارف (تک‌صفحه‌ای، RTL)
   ════════════════════════════════════════════════════════════════════
   این فایل بدون سرور کار می‌کند: همه‌ی استایل‌ها، اسکریپت‌ها و داده‌ها داخل همین فایل‌اند.
 
@@ -25,9 +25,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>نور | آموزش قرآن، احکام و معارف</title>
-    <meta name="description" id="meta-desc" content="نور: آموزش قرآن، احکام و معارف برای همه‌ی خانواده." />
+    <title>نجم | آموزش قرآن، احکام و معارف</title>
+    <meta name="description" id="meta-desc" content="نجم: آموزش قرآن، احکام و معارف برای همه‌ی خانواده." />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="application-name" content="نجم" />
+    <meta property="og:site_name" content="نجم" />
+    <meta property="og:title" content="نجم | آموزش قرآن، احکام و معارف" />
+    <meta property="og:description" content="نجم: آموزش قرآن، احکام و معارف برای همه‌ی خانواده." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:image" content="najm-logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="نجم | آموزش قرآن، احکام و معارف" />
+    <link rel="icon" type="image/png" href="najm-favicon.png" />
+    <link rel="apple-touch-icon" href="najm-favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -100,9 +111,6 @@
       .x-navlink:hover { color: var(--x-text); background: var(--x-card); }
       .x-navlink.is-active { color: #fff; background: var(--x-em); }
       .x-tools { display: flex; align-items: center; gap: 4px; }
-      .x-fs { display: inline-flex; border: 1px solid var(--x-line); border-radius: 999px; overflow: hidden; }
-      .x-fs button { min-width: 40px; min-height: 44px; border: 0; background: transparent; cursor: pointer; font-weight: 700; font-size: 0.85rem; color: var(--x-text); }
-      .x-fs button:hover { background: var(--x-card); }
       .x-ibtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--x-line); background: transparent; cursor: pointer; color: var(--x-text); transition: background 0.2s, transform 0.3s var(--x-ease); }
       .x-ibtn:hover { background: var(--x-card); transform: rotate(-10deg); }
       .x-ibtn svg { width: 20px; height: 20px; }
@@ -115,11 +123,7 @@
         .x-nav.is-open .x-menu { max-height: 520px; padding-block: 8px 6px; visibility: visible; transition: max-height 0.45s var(--x-ease), padding 0.3s; }
         .x-navlink { font-size: 1rem; padding: 0 18px; }
       }
-      .x-menu__fs { display: none; }
       @media (max-width: 560px) {
-        .x-tools > .x-fs { display: none; }
-        .x-menu__fs { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 18px 0; color: var(--x-muted); font-size: 0.9rem; }
-        .x-menu__fs .x-fs button { min-width: 52px; }
         .x-tools .x-btn--sm span { display: none; }
         .x-tools .x-btn--sm { padding: 0 12px; }
       }
@@ -563,7 +567,7 @@
       .x-nav.is-open .x-menu > li:nth-child(6) { animation-delay: 0.3s; }
       .x-bubble { position: relative; }
       .x-bubble--bot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55), 0 6px 18px rgba(16, 185, 129, 0.12); opacity: 0; pointer-events: none; animation: x-fadein 0.6s var(--x-ease) 0.2s forwards; }
-      .x-fx-mag { transition: transform 0.25s ease-out, box-shadow 0.3s, border-color 0.3s; }
+      .x-fx-mag { transition: box-shadow 0.3s, border-color 0.3s, filter 0.3s; will-change: transform; }
 
       @media (prefers-reduced-motion: reduce) {
         .x-fx-shape, .x-pagehead::after, .x-fx-scroll::after, .x-loader__mark, .x-head__eyebrow::before, .x-daily .x-orn svg, .x-toast.is-on::after, .x-nav.is-open .x-menu > li, .x-fx-ring::before { animation: none !important; }
@@ -605,7 +609,7 @@
       body { font-family: var(--x-font); line-height: 1.8; background: var(--e-bg); color: var(--e-strong); overflow-x: clip; }
       ::selection { background: var(--e-brandsoft); color: var(--e-strong); }
       :focus-visible { outline: 2px solid var(--e-brand); outline-offset: 2px; }
-      b, strong, h1, h2, h3, h4, h5, h6, .x-logo, .x-fs button, .x-tag, .x-head__eyebrow, .x-loader__name, .x-typer b, .x-daily h2, .x-daily__title, .x-feat h3, .x-avatar, .x-teacher h3, .x-stat__fig, .x-course h3, .x-price, .x-lesson__ic, .x-lessonbar h2, .x-back, .x-notice h2, .x-bubble__fixed, .x-modal h3, .x-plan strong, .x-dash h4, .x-value h3, .x-legal h2, .x-feat__go, .k-btn--parent, .k-card__age, .k-privacy, .k-empty, .k-banner p, .k-quiz__q, [style*="font-weight: 900"], [style*="font-weight:900"] { font-weight: 600 !important; }
+      b, strong, h1, h2, h3, h4, h5, h6, .x-logo, .x-tag, .x-head__eyebrow, .x-loader__name, .x-typer b, .x-daily h2, .x-daily__title, .x-feat h3, .x-avatar, .x-teacher h3, .x-stat__fig, .x-course h3, .x-price, .x-lesson__ic, .x-lessonbar h2, .x-back, .x-notice h2, .x-bubble__fixed, .x-modal h3, .x-plan strong, .x-dash h4, .x-value h3, .x-legal h2, .x-feat__go, .k-btn--parent, .k-card__age, .k-privacy, .k-empty, .k-banner p, .k-quiz__q, [style*="font-weight: 900"], [style*="font-weight:900"] { font-weight: 600 !important; }
       .x-arabic { font-family: var(--x-naskh); }
       .x-small { font-size: 0.875rem; }
       .x-muted, .x-head p, .x-pagehead p, .x-feat p, .x-course p, .x-value p, .x-teacher p, .x-legal p, .x-legal ul, .x-notice ul, .x-daily__desc, .x-daily__fa, .x-stat__label { color: var(--e-weak); }
@@ -633,9 +637,6 @@
       .x-navlink { padding: 0 12px; border-radius: var(--e-r-s); color: var(--e-weak); font-size: 1rem; font-weight: 500; background: none; transition: color 0.12s; }
       .x-navlink:hover { color: var(--e-brand); background: none; }
       .x-navlink.is-active { color: var(--e-brand); background: none; font-weight: 600; }
-      .x-fs { border-color: var(--e-border); border-radius: var(--e-pill); }
-      .x-fs button { color: var(--e-weak); }
-      .x-fs button:hover { background: var(--e-hover); color: var(--e-strong); }
       .x-ibtn { border-color: var(--e-border); color: var(--e-strong); }
       .x-ibtn:hover { background: var(--e-hover); transform: none; }
       @media (max-width: 1060px) {
@@ -741,7 +742,6 @@
       .x-cta__clip { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
       .x-shine, .x-fx--shine { position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, #ffffff59, transparent); transform: translate(285.714%); animation: event-banner-shine 3.2s ease-in-out infinite; pointer-events: none; }
       .x-twinkle { position: absolute; width: 14px; height: 14px; color: var(--x-gold); pointer-events: none; opacity: 0; animation: event-banner-twinkle 2.6s ease-in-out infinite; }
-      .x-cta .x-twinkle { top: -6px; left: 10px; }
       @keyframes event-banner-shine { 0% { transform: translate(285.714%); } 40%, to { transform: translate(-100%); } }
       @keyframes event-banner-twinkle { 0% { opacity: 0; transform: scale(0.2) rotate(0); } 22% { opacity: 1; transform: scale(1) rotate(45deg); } 44%, to { opacity: 0; transform: scale(0.2) rotate(90deg); } }
       @keyframes event-banner-cta-glow { 0%, to { opacity: 0.45; } 50% { opacity: 0.8; } }
@@ -1143,14 +1143,88 @@
         .st-blur { filter: none; opacity: 0.6; }
       }
     </style>
+    <style id="najm-styles">
+      /* ═════ نجم: لوگو، لودر سحابی، تغییر پوسته، مدیر، آمار، دکمه‌های مغناطیسی ═════ */
+      .x-logo--najm { display: inline-flex; align-items: center; gap: 8px; }
+      .x-logo__img { width: 34px; height: 34px; object-fit: contain; flex: none; filter: drop-shadow(0 0 6px rgba(123, 63, 228, 0.35)); }
+
+      /* لودر واحد */
+      #loader.x-loader { background: radial-gradient(60% 50% at 30% 32%, rgba(123, 63, 228, 0.5), transparent 70%), radial-gradient(50% 45% at 72% 62%, rgba(34, 211, 238, 0.3), transparent 70%), radial-gradient(55% 45% at 48% 88%, rgba(236, 72, 153, 0.3), transparent 70%), #07061a; color: #f5f3ff; }
+      #loader > div { gap: 10px; text-align: center; }
+      .x-najm-mark { position: relative; width: 140px; height: 140px; display: grid; place-items: center; margin-bottom: 6px; }
+      .x-najm-mark__glow { position: absolute; inset: -26px; border-radius: 50%; background: conic-gradient(from 0deg, #7b3fe4, #22d3ee, #ec4899, #7b3fe4); filter: blur(30px); opacity: 0.55; animation: x-najm-nebula 7s linear infinite; }
+      .x-najm-mark__img { position: relative; width: 124px; height: auto; filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.45)); animation: x-najm-breathe 3.4s ease-in-out infinite; }
+      .x-najm-name { font-size: 2.1rem; font-weight: 800; line-height: 1.3; background: linear-gradient(90deg, #c4b5fd, #67e8f9, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .x-najm-verse { font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 1.9rem; line-height: 1.8; color: #fff; text-shadow: 0 0 18px rgba(123, 63, 228, 0.6); }
+      .x-najm-cap { font-size: 0.85rem; color: rgba(245, 243, 255, 0.75); }
+      @keyframes x-najm-nebula { 0% { transform: rotate(0) scale(0.94); opacity: 0.45; } 50% { transform: rotate(180deg) scale(1.06); opacity: 0.7; } 100% { transform: rotate(360deg) scale(0.94); opacity: 0.45; } }
+      @keyframes x-najm-breathe { 0%, 100% { transform: rotate(-7deg) scale(0.96); } 50% { transform: rotate(7deg) scale(1.04); } }
+
+      /* دکمه‌ی پوسته: خورشید ↔ ماه */
+      #theme-toggle { position: relative; overflow: hidden; }
+      #theme-toggle .x-tt { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+      #theme-toggle .x-tt svg { width: 20px; height: 20px; }
+      #theme-toggle .x-tt--moon { opacity: 0; transform: rotate(-120deg) scale(0.3); }
+      #theme-toggle.is-dark .x-tt--sun { opacity: 0; transform: rotate(120deg) scale(0.3); }
+      #theme-toggle.is-dark .x-tt--moon { opacity: 1; transform: none; }
+      html.x-vt::view-transition-old(root), html.x-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+      html.x-vt::view-transition-old(root) { z-index: 1; }
+      html.x-vt::view-transition-new(root) { z-index: 2; }
+      .x-theme-fade, .x-theme-fade *, .x-theme-fade *::before, .x-theme-fade *::after { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease, box-shadow 0.4s ease !important; }
+
+      /* مدیر */
+      .x-owner-badge:not([hidden]) { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border-radius: var(--e-pill); background: linear-gradient(120deg, #7b3fe4, #22d3ee); color: #fff; font-size: 0.8rem; font-weight: 700; }
+      .x-shake { animation: x-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+      @keyframes x-shake { 15%, 85% { transform: translateX(-3px); } 30%, 70% { transform: translateX(7px); } 45% { transform: translateX(-9px); } 58% { transform: translateX(9px); } }
+
+      /* پنل آمار */
+      .x-adm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+      .x-adm-card { padding: 20px; display: grid; gap: 8px; align-content: start; }
+      .x-adm-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--e-weak); }
+      .x-adm-fig { font-size: 2.3rem; font-weight: 800; line-height: 1.2; color: var(--e-brand); }
+      .x-adm-wide { grid-column: span 2; }
+      .x-adm-list { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
+      .x-adm-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; }
+      .x-adm-list b { color: var(--e-brand); }
+      .x-adm-dev { display: flex; height: 10px; border-radius: var(--e-pill); overflow: hidden; background: var(--e-sunken); }
+      .x-adm-dev i { display: block; height: 100%; background: var(--e-brand); transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+      .x-adm-dev i + i { background: #7b3fe4; }
+      .x-adm-chart { margin-top: 16px; padding: 20px; }
+      .x-adm-chart h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+      .x-adm-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .x-adm-chart .grid { stroke: var(--e-border); stroke-width: 1; }
+      .x-adm-chart .area { fill: var(--e-brand); opacity: 0; transition: opacity 0.9s ease 0.5s; }
+      .x-adm-chart .line { fill: none; stroke: var(--e-brand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+      .x-adm-chart .pt { fill: var(--e-raised); stroke: var(--e-brand); stroke-width: 2; opacity: 0; transition: opacity 0.4s ease 1s; }
+      .x-adm-chart text { fill: var(--e-weak); font-size: 12px; font-family: inherit; }
+      .x-adm-chart.is-drawn .line { stroke-dashoffset: 0; }
+      .x-adm-chart.is-drawn .area { opacity: 0.14; }
+      .x-adm-chart.is-drawn .pt { opacity: 1; }
+      @media (max-width: 560px) { .x-adm-wide { grid-column: auto; } }
+
+      /* دکمه‌های مغناطیسی: درخشش و بزرگ‌نمایی هنگام هاور */
+      .x-fx-mag { will-change: transform; }
+      .x-fx-mag.is-mag-on { box-shadow: 0 10px 32px -6px rgba(123, 63, 228, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.35); filter: brightness(1.06); }
+      .x-fx-mag .x-mag__label { display: inline-block; will-change: transform; }
+
+      /* بدون اعتبار سازنده */
+      .badge, a[href*="hark.com"] { display: none !important; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-najm-mark__glow, .x-najm-mark__img, .x-shake { animation: none !important; }
+        #theme-toggle .x-tt, .x-adm-chart .line, .x-adm-chart .area, .x-adm-chart .pt, .x-adm-dev i { transition: none !important; }
+      }
+    </style>
   </head>
   <body class="x-locked">
     <a class="x-skip" href="#app">پرش به محتوا</a>
     <!-- لودر کوتاه آغازین -->
     <div class="x-loader" id="loader" aria-hidden="true">
       <div>
-        <div class="x-loader__mark"><span class="x-loader__ring"></span><svg class="x-loader__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg></div>
-        <p class="x-loader__name">نور</p>
+        <div class="x-najm-mark"><span class="x-najm-mark__glow"></span><img class="x-najm-mark__img" src="najm-logo-256.png" alt="" width="128" height="127" /></div>
+        <p class="x-najm-name">نجم</p>
+        <p class="x-najm-verse" lang="ar">وَالنَّجْمِ إِذَا هَوَىٰ</p>
+        <p class="x-najm-cap">سوره نجم، آیه ۱</p>
       </div>
     </div>
     <div class="x-fx-progress" id="fx-progress" aria-hidden="true"></div>
@@ -1165,7 +1239,7 @@
     <div class="page" id="top">
       <!-- ناوبری شیشه‌ای -->
       <header class="x-nav" id="nav">
-        <a class="x-logo" href="#/home" aria-label="نور، صفحه‌ی اصلی"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg>نور</a>
+        <a class="x-logo x-logo--najm" href="#/home" aria-label="نجم، صفحه‌ی اصلی"><img class="x-logo__img" src="najm-logo-256.png" alt="" width="34" height="34" />نجم</a>
         <nav aria-label="منوی اصلی" style="display:contents">
           <ul class="x-menu" id="menu">
             <li><a class="x-navlink" href="#/home" data-r="home">صفحه‌ی اصلی</a></li>
@@ -1173,21 +1247,11 @@
             <li><a class="x-navlink" href="#/ahkam" data-r="ahkam">پرسش و پاسخ احکام</a></li>
             <li><a class="x-navlink" href="#/kids" data-r="kids">بخش کودکان</a></li>
             <li><a class="x-navlink" href="#/about" data-r="about">درباره‌ی ما / تماس با ما</a></li>
-            <li class="x-menu__fs"><span>اندازه‌ی متن</span>
-              <div class="x-fs" role="group" aria-label="اندازه‌ی متن">
-                <button type="button" data-fs="-1" aria-label="کوچک‌کردن متن">A−</button>
-                <button type="button" data-fs="0" aria-label="اندازه‌ی عادی متن">A</button>
-                <button type="button" data-fs="1" aria-label="بزرگ‌کردن متن">A+</button>
-              </div>
-            </li>
+            <li class="x-owner-only" hidden><a class="x-navlink" href="#/admin" data-r="admin">پنل مدیریت</a></li>
           </ul>
         </nav>
         <div class="x-tools">
-          <div class="x-fs" role="group" aria-label="اندازه‌ی متن">
-            <button type="button" data-fs="-1" aria-label="کوچک‌کردن متن">A−</button>
-            <button type="button" data-fs="0" aria-label="اندازه‌ی عادی متن">A</button>
-            <button type="button" data-fs="1" aria-label="بزرگ‌کردن متن">A+</button>
-          </div>
+          <span class="x-owner-badge x-owner-only" hidden title="امیرحسین میری — مدیر سایت">مدیر</span>
           <button class="x-ibtn" type="button" id="theme-toggle" aria-label="حالت تاریک" aria-pressed="false"></button>
           <button class="x-btn x-btn--sm x-btn--primary" type="button" id="auth-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="auth-label">ورود / ثبت‌نام</span></button>
           <button class="x-ibtn x-burger" type="button" id="burger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1216,25 +1280,25 @@
               </div>
               <div class="st-open__title">
                 <p class="x-hero__eyebrow st-open__eyebrow">به نام خداوند نور</p>
-                <h1 id="ch-open-h" class="st-open__h1" aria-label="نور: قرآن، احکام، معارف"><span aria-hidden="true"><span class="st-w" style="--i: 0">قـرآن،</span> <span class="st-w" style="--i: 1">احـکـام،</span> <em class="st-w" style="--i: 2">مـعـارف</em></span></h1>
+                <h1 id="ch-open-h" class="st-open__h1" aria-label="نجم: قرآن، احکام، معارف"><span aria-hidden="true"><span class="st-w" style="--i: 0">قـرآن،</span> <span class="st-w" style="--i: 1">احـکـام،</span> <em class="st-w" style="--i: 2">مـعـارف</em></span></h1>
               </div>
               <div class="st-open__verse">
                 <p class="st-verse" lang="ar">إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ</p>
                 <p class="st-verse__fa">همانا این قرآن به استوارترین راه هدایت می‌کند <small>(اسراء ۹)</small></p>
-                <p class="x-hero__sub">نور؛ آموزش قرآن، احکام و معارف برای همه‌ی خانواده</p>
+                <p class="x-hero__sub">نجم؛ آموزش قرآن، احکام و معارف برای همه‌ی خانواده</p>
                 <p class="x-typer" aria-live="off"><b id="typer">آموزش روخوانی و تجوید</b><i aria-hidden="true"></i></p>
               </div>
               <p class="st-hint" aria-hidden="true"><span></span>اسکرول کن</p>
             </div>
           </section>
 
-          <!-- فصل ۲: نور از کجا شروع می‌شود؟ (پین‌شده) -->
-          <section class="st-scene st-light" id="ch-light" data-scene data-pin data-chapter="سرآغاز نور" aria-labelledby="ch-light-h">
+          <!-- فصل ۲: نجم از کجا طلوع می‌کند؟ (پین‌شده) -->
+          <section class="st-scene st-light" id="ch-light" data-scene data-pin data-chapter="طلوع نجم" aria-labelledby="ch-light-h">
             <div class="st-pin">
-              <p class="st-label st-label--pin">فصل ۲ · سرآغاز نور</p>
+              <p class="st-label st-label--pin">فصل ۲ · طلوع نجم</p>
               <span class="st-beam" aria-hidden="true"></span>
               <span class="st-glow" aria-hidden="true"></span>
-              <h2 class="st-light__q" id="ch-light-h">نور از کجا <span>شروع می‌شود؟</span></h2>
+              <h2 class="st-light__q" id="ch-light-h">نجم از کجا <span>طلوع می‌کند؟</span></h2>
               <div class="st-photo">
                 <img src="hero.jpg" alt="" />
                 <div class="st-photo__copy">
@@ -1246,7 +1310,7 @@
           </section>
 
           <!-- نوار کاشی‌های متحرک موضوع‌ها (iw-tile) -->
-          <div class="x-iw" aria-label="موضوع‌های نور">
+          <div class="x-iw" aria-label="موضوع‌های نجم">
             <div class="x-iw__row">
               <div class="x-iw__track">
                 <ul class="x-iw__set">
@@ -1372,7 +1436,7 @@
               <span class="st-deco st-deco--a" aria-hidden="true"></span>
               <div class="x-head">
                 <p class="x-head__eyebrow">اعتماد</p>
-                <h2 id="why-h">چرا <span>نور</span>؟</h2>
+                <h2 id="why-h">چرا <span>نجم</span>؟</h2>
                 <p>مدرسان باتجربه، محتوای دقیق و فضایی آرام برای یادگیری.</p>
               </div>
               <!-- مقادیر شمارنده‌ها نمونه (placeholder) هستند؛ بعداً با آمار واقعی جایگزین شوند -->
@@ -1383,14 +1447,14 @@
               </div>
             </div>
           </section>
-          <section class="x-section x-section--sunken st-why" aria-label="مدرسان نور">
+          <section class="x-section x-section--sunken st-why" aria-label="مدرسان نجم">
             <div class="x-grid" id="teachers"></div>
-            <p class="x-card x-blurb x-reveal">«نور» خانه‌ای آرام برای انس با قرآن و معارف اهل‌بیت (ع) است؛ برای بزرگ‌ترها، نوجوانان و کودکان. همه‌چیز بدون تبلیغ، با احترام و با دقت در منبع.</p>
+            <p class="x-card x-blurb x-reveal">«نجم» خانه‌ای آرام برای انس با قرآن و معارف اهل‌بیت (ع) است؛ برای بزرگ‌ترها، نوجوانان و کودکان. همه‌چیز بدون تبلیغ، با احترام و با دقت در منبع.</p>
           </section>
 
           <!-- فصل ۵: کارت روز (ورود سه‌بعدی) -->
-          <section class="st-scene st-daily" id="ch-daily" data-scene data-chapter="نور امروز" aria-label="نور امروز">
-            <p class="st-label">فصل ۵ · نور امروز</p>
+          <section class="st-scene st-daily" id="ch-daily" data-scene data-chapter="نجم امروز" aria-label="نجم امروز">
+            <p class="st-label">فصل ۵ · نجم امروز</p>
             <span class="st-deco st-deco--b" aria-hidden="true"></span>
             <div class="x-card x-datebar x-reveal" aria-label="تاریخ امروز">
               <div>
@@ -1481,9 +1545,9 @@
           <section class="st-scene st-close" id="ch-close" data-scene data-chapter="آغاز سفر" aria-labelledby="ch-close-h">
             <p class="st-label">فصل ۸ · آغاز سفر</p>
             <span class="st-deco st-deco--c" aria-hidden="true"></span>
-            <h2 class="st-mask" id="ch-close-h"><span class="st-mask__base">سفر نور را آغاز کن</span><span class="st-mask__fill" aria-hidden="true">سفر نور را آغاز کن</span></h2>
+            <h2 class="st-mask" id="ch-close-h"><span class="st-mask__base">سفر نجم را آغاز کن</span><span class="st-mask__fill" aria-hidden="true">سفر نجم را آغاز کن</span></h2>
             <div class="st-close__btns">
-              <a class="x-btn x-btn--primary x-cta" href="#/courses"><span class="x-cta__glow" aria-hidden="true"></span><span class="x-cta__clip" aria-hidden="true"><span class="x-shine"></span></span><svg class="x-twinkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>شروع یادگیری</a>
+              <a class="x-btn x-btn--primary x-cta" href="#/courses"><span class="x-cta__glow" aria-hidden="true"></span><span class="x-cta__clip" aria-hidden="true"><span class="x-shine"></span></span><span class="x-mag__label">شروع یادگیری</span></a>
               <a class="x-btn" href="#/ahkam">پرسیدن سؤال شرعی</a>
               <a class="x-btn" href="#/contact">تماس با ما</a>
             </div>
@@ -1577,8 +1641,8 @@
         <section class="x-view" data-view="about" hidden>
           <div class="x-card x-pagehead">
             <p class="x-head__eyebrow">درباره‌ی ما</p>
-            <h1>نوری برای <span>همه‌ی خانواده</span></h1>
-            <p>«نور» با این آرزو ساخته شد که یادگیری قرآن و معارف دینی برای هر خانه‌ای ساده، آرام و قابل اعتماد باشد. ما می‌کوشیم با احترام به مخاطب و دقت در منبع، از نخستین آشنایی کودکان با قصه‌های قرآن تا تدبر بزرگ‌ترها در آیات، همراه شما باشیم.</p>
+            <h1>ستاره‌ای برای <span>همه‌ی خانواده</span></h1>
+            <p>«نجم» با این آرزو ساخته شد که یادگیری قرآن و معارف دینی برای هر خانه‌ای ساده، آرام و قابل اعتماد باشد. ما می‌کوشیم با احترام به مخاطب و دقت در منبع، از نخستین آشنایی کودکان با قصه‌های قرآن تا تدبر بزرگ‌ترها در آیات، همراه شما باشیم.</p>
           </div>
           <div class="x-values" style="margin-top: 18px">
             <div class="x-card x-value x-tilt x-reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><h3>امانت‌داری در منبع</h3><p>هر متن و پاسخ با منبع روشن؛ چیزی ساخته و افزوده نمی‌شود.</p></div>
@@ -1615,6 +1679,17 @@
           </section>
         </section>
 
+        <!-- ═════ پنل مدیریت (#/admin) — فقط مدیر سایت ═════ -->
+        <section class="x-view" data-view="admin" hidden>
+          <div class="x-card x-pagehead">
+            <p class="x-head__eyebrow">پنل مدیریت</p>
+            <h1>خوش آمدید <span>امیرحسین میری</span> — مدیر سایت</h1>
+            <p class="x-demo">آمار این مرورگر — برای آمار واقعی همه‌ی بازدیدکنندگان، سرویس آمار (مثل GoatCounter) را در SITE_CONFIG.analytics تنظیم کنید</p>
+            <div class="x-row" style="justify-content: center"><span id="adm-gc"></span><button class="x-btn x-btn--sm" type="button" id="admin-logout">خروج از حساب</button></div>
+          </div>
+          <div id="adm-body"></div>
+        </section>
+
         <!-- ═════ نمای ۵ب: قوانین و حریم خصوصی (#/privacy) ═════ -->
         <section class="x-view" data-view="privacy" hidden>
           <div class="x-card x-pagehead">
@@ -1645,7 +1720,7 @@
       <!-- ═════ پانویس ═════ -->
       <footer class="x-card x-foot">
         <div>
-          <a class="x-logo" href="#/home" style="padding: 0"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg>نور</a>
+          <a class="x-logo x-logo--najm" href="#/home" style="padding: 0"><img class="x-logo__img" src="najm-logo-256.png" alt="" width="34" height="34" />نجم</a>
           <p class="x-muted x-small">آموزش قرآن، احکام و معارف برای همه‌ی خانواده. بدون تبلیغ.</p>
         </div>
         <nav aria-label="پیوندهای پانویس">
@@ -1656,8 +1731,7 @@
           <div class="x-badge-ph" style="width: 88px; height: 88px">ساماندهی</div>
         </div>
         <div class="x-foot__copy">
-          <p>© ۱۴۰۵ نور — تمامی حقوق محفوظ است</p>
-          <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+          <p>© ۱۴۰۵ نجم — تمامی حقوق محفوظ است</p>
         </div>
       </footer>
     </div>
@@ -1667,7 +1741,7 @@
     <div class="x-modal" id="m-auth" role="dialog" aria-modal="true" aria-labelledby="auth-title">
       <div class="x-modal__box">
         <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <h3 id="auth-title">ورود به نور</h3>
+        <h3 id="auth-title">ورود به نجم</h3>
         <div class="x-row" role="tablist" style="margin-top: 12px">
           <button class="x-chip is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">ورود</button>
           <button class="x-chip" type="button" role="tab" aria-selected="false" data-auth-tab="register">ثبت‌نام</button>
@@ -1767,7 +1841,9 @@
         socials: [                            /* نام شبکه و نشانی صفحه — جایگزین شود */
           { name: "ایتا", handle: "@example" },
           { name: "بله", handle: "@example" }
-        ]
+        ],
+        /* آمار واقعی همه‌ی بازدیدکنندگان: provider: "goatcounter" و کد سایت GoatCounter را بگذارید */
+        analytics: { provider: null, goatcounterCode: "" }
       };
     </script>
 
@@ -1906,7 +1982,7 @@
     </script>
     <script>
       /* ═══════════════════════════════════════════════════════════
-         اسکریپت اصلی «نور»
+         اسکریپت اصلی «نجم»
          بخش‌ها: ۱ ابزارها | ۲ DataLoader | ۳ وضعیت | ۴ رابط پایه | ۵ مسیریاب
                  ۶ صفحه‌ی اصلی | ۷ دوره‌ها، ورود، پرداخت | ۸ احکام | ۹ کودکان | ۱۰ تماس | ۱۱ راه‌اندازی
          ═══════════════════════════════════════════════════════════ */
@@ -1996,14 +2072,113 @@
         };
         function persist() { store.set("noor-state", { user: S.user, progress: S.progress, enrolled: S.enrolled, purchased: S.purchased, subscribed: S.subscribed, marja: S.marja }); }
 
+        /* ───── ۳ب. مدیر سایت: رمز هرگز در کد نیست؛ فقط هش SHA-256 ("najm-owner:" + رمز) مقایسه می‌شود ───── */
+        var Owner = (function () {
+          var KEY = "najm-owner-session", EMAIL = "amirhosseinmiri3661@gmail.com", NAME = "امیرحسین میری";
+          var HASH = "b43f54d7a7466bf23a4d08b1ffdf6ad0e7ee36a9db71da426001e0d8618b094b";
+          var mem = null; /* اگر هیچ ذخیره‌سازی در دسترس نبود */
+          function read() {
+            var v = null;
+            try { v = localStorage.getItem(KEY); } catch (e) { /* blocked */ }
+            if (!v) { try { v = sessionStorage.getItem(KEY); } catch (e) { /* blocked */ } }
+            if (!v) v = mem;
+            try { var o = JSON.parse(v); return o && o.email === EMAIL && o.role === "owner" ? o : null; } catch (e) { return null; }
+          }
+          function save() {
+            var v = JSON.stringify({ role: "owner", email: EMAIL, name: NAME, since: Date.now() }), ok = false;
+            mem = v;
+            try { localStorage.setItem(KEY, v); ok = true; } catch (e) { /* blocked */ }
+            if (!ok) { try { sessionStorage.setItem(KEY, v); } catch (e) { /* blocked: session lives in memory */ } }
+          }
+          function clear() {
+            mem = null;
+            try { localStorage.removeItem(KEY); } catch (e) { /* blocked */ }
+            try { sessionStorage.removeItem(KEY); } catch (e) { /* blocked */ }
+          }
+          function check(pass) {
+            if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.reject(new Error("no-subtle"));
+            return crypto.subtle.digest("SHA-256", new TextEncoder().encode("najm-owner:" + pass)).then(function (buf) {
+              var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+              return hex === HASH;
+            });
+          }
+          return { email: EMAIL, name: NAME, is: function () { return !!read(); }, save: save, clear: clear, check: check };
+        })();
+
+        /* ───── ۳ج. شمارنده‌ی بازدید همین مرورگر (بدون داده‌ی شخصی؛ بازدیدهای مدیر شمرده نمی‌شوند) ───── */
+        var Tracker = (function () {
+          var KEY = "najm-visits", MAX = 4000, mem = null, first = true;
+          function load() {
+            var o = null;
+            try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* blocked */ }
+            o = o || mem || {};
+            if (!o.vid) o.vid = "v" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            if (!Array.isArray(o.views)) o.views = [];
+            return o;
+          }
+          function save(o) {
+            if (o.views.length > MAX) o.views = o.views.slice(-MAX);
+            mem = o;
+            try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable: memory only */ }
+          }
+          function day(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+          function device() { return (window.matchMedia && matchMedia("(pointer: coarse)").matches) || innerWidth < 760 ? "m" : "d"; }
+          function record(name) {
+            try {
+              if (Owner.is()) return; /* بازدید مدیر شمرده نمی‌شود */
+              var o = load();
+              /* بخش کودکان: فقط شمارش ناشناس مسیر */
+              if (name === "kids") o.views.push({ d: day(), r: "kids" });
+              else o.views.push({ d: day(), r: name, dev: device(), v: o.vid, pv: first ? 1 : 0 });
+              first = false;
+              save(o);
+            } catch (e) { /* never break the page */ }
+          }
+          return { record: record, load: load, day: day };
+        })();
+
+        /* GoatCounter (اختیاری): با تنظیم SITE_CONFIG.analytics.goatcounterCode فعال می‌شود */
+        var GC = (function () {
+          var A = (window.SITE_CONFIG && SITE_CONFIG.analytics) || {};
+          var code = A.provider && A.provider !== "goatcounter" ? "" : String(A.goatcounterCode || "").trim().replace(/[^a-z0-9-]/gi, "");
+          var injected = false;
+          function inject() {
+            if (!code || injected || Owner.is()) return; injected = true;
+            var s = document.createElement("script");
+            s.async = true; s.src = "https://gc.zgo.at/count.js";
+            s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+            s.setAttribute("data-goatcounter-settings", '{"no_onload": true}');
+            s.onload = function () { count(); };
+            document.head.appendChild(s);
+          }
+          function count() {
+            if (!code || Owner.is() || !window.goatcounter || !goatcounter.count) return;
+            var r = parseHash().name || "home";
+            goatcounter.count({ path: "/" + (r === "course" ? "course" : r) });
+          }
+          return { code: code, inject: inject, count: count, url: code ? "https://" + code + ".goatcounter.com" : "" };
+        })();
+
         /* ───── ۴. رابط پایه: لودر، ذرات، ناوبری، پوسته، اندازه‌ی متن، اعلان، مودال، ظاهرشدن ───── */
-        var loaderDone = false;
-        function hideLoader() {
-          if (loaderDone) return; loaderDone = true;
-          $("#loader").classList.add("is-done"); document.body.classList.remove("x-locked");
-          setTimeout(function () { Particles.start(); }, 200); /* بوم با تأخیر روشن می‌شود */
-        }
-        setTimeout(hideLoader, 1400); /* سقف ایمنی: لودر هرگز بیش از ۱٫۵ ثانیه نمی‌ماند */
+        /* لودر نجم: یک مؤلفه‌ی واحد برای بار اول و هر بار بعدی (NajmLoader.show / hide) */
+        var NajmLoader = (function () {
+          var el = $("#loader"), visible = true, firstDone = false, safety = 0;
+          function hide() {
+            if (!visible) return; visible = false; clearTimeout(safety);
+            el.classList.add("is-done");
+            if (!$(".x-modal.is-open")) document.body.classList.remove("x-locked");
+            if (!firstDone) { firstDone = true; setTimeout(function () { Particles.start(); }, 200); } /* بوم با تأخیر روشن می‌شود */
+          }
+          function show(ms) {
+            visible = true; clearTimeout(safety);
+            el.classList.remove("is-done"); document.body.classList.add("x-locked");
+            safety = setTimeout(hide, ms || 1400); /* سقف ایمنی */
+          }
+          safety = setTimeout(hide, 1400); /* بار اول: سقف ایمنی ۱٫۴ ثانیه */
+          return { show: show, hide: hide };
+        })();
+        window.NajmLoader = NajmLoader;
+        function hideLoader() { NajmLoader.hide(); }
 
         /* ذرات نور طلایی، آرام و بالارونده */
         var Particles = (function () {
@@ -2050,33 +2225,46 @@
 
         /* پوسته‌ی روشن/تاریک */
         var themeBtn = $("#theme-toggle");
+        /* آیکن خورشید و ماه هر دو در دکمه‌اند و با چرخش و مقیاس جای هم را می‌گیرند */
+        themeBtn.innerHTML = '<span class="x-tt x-tt--sun" aria-hidden="true">' + ICON.sun + '</span><span class="x-tt x-tt--moon" aria-hidden="true">' + ICON.moon + "</span>";
         function syncTheme() {
           var dark = root.getAttribute("data-theme") === "dark";
-          themeBtn.innerHTML = dark ? ICON.sun : ICON.moon;
+          themeBtn.classList.toggle("is-dark", dark);
           themeBtn.setAttribute("aria-label", dark ? "حالت روشن" : "حالت تاریک");
           themeBtn.setAttribute("aria-pressed", String(dark));
           Particles.redraw();
         }
         themeBtn.addEventListener("click", function () {
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          root.setAttribute("data-theme", next);
+          function apply() { root.setAttribute("data-theme", next); syncTheme(); }
           try { localStorage.setItem("hark-theme", next); } catch (e) { /* in-memory only */ }
+          var motionOff = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (motionOff) { apply(); return; }
+          if (document.startViewTransition) {
+            /* آشکارشدن دایره‌ای از محل دکمه */
+            var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+            var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+            root.classList.add("x-vt");
+            var vt = document.startViewTransition(apply);
+            vt.ready.then(function () {
+              document.documentElement.animate(
+                { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+                { duration: 620, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" }
+              );
+            }).catch(function () {});
+            vt.finished.then(function () { root.classList.remove("x-vt"); }, function () { root.classList.remove("x-vt"); });
+          } else {
+            /* جایگزین: گذار نرم ۴۰۰ میلی‌ثانیه‌ای رنگ‌ها */
+            root.classList.add("x-theme-fade");
+            apply();
+            setTimeout(function () { root.classList.remove("x-theme-fade"); }, 450);
+          }
         });
         new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         syncTheme();
-
-        /* اندازه‌ی متن: A− / A / A+ روی اندازه‌ی ریشه */
-        var FS = [87.5, 100, 112.5, 125], fsIdx = store.get("noor-fs");
-        if (typeof fsIdx !== "number" || !FS[fsIdx]) fsIdx = 1;
-        function applyFs() { root.style.fontSize = FS[fsIdx] + "%"; store.set("noor-fs", fsIdx); }
-        $$("[data-fs]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var d = +b.dataset.fs;
-            fsIdx = d === 0 ? 1 : Math.min(FS.length - 1, Math.max(0, fsIdx + d));
-            applyFs(); toast("اندازه‌ی متن: " + fa(FS[fsIdx]) + "٪");
-          });
-        });
-        applyFs();
+        /* تنظیم قدیمی اندازه‌ی متن حذف شده است */
+        try { localStorage.removeItem("noor-fs"); } catch (e) { /* storage unavailable */ }
+        root.style.removeProperty("font-size");
 
         /* اعلان کوتاه */
         var toastT;
@@ -2149,15 +2337,74 @@
 
         /* ───── ۵. مسیریاب هش (Hash router) با انتقال متحرک ───── */
         var ROUTES = {
-          home: { view: "home", nav: "home", title: "نور | آموزش قرآن، احکام و معارف", desc: "نور: آموزش روخوانی، تجوید، حفظ و تدبر، احکام بر اساس مرجع تقلید و دنیای شاد کودکان." },
-          courses: { view: "courses", nav: "courses", title: "دوره‌های آموزش قرآن و معارف | نور", desc: "دوره‌های روخوانی، تجوید، حفظ و تدبر و معارف در سطح مبتدی تا پیشرفته؛ درس اول هر دوره رایگان." },
-          course: { view: "course", nav: "courses", title: "دوره | نور", desc: "" },
-          ahkam: { view: "ahkam", nav: "ahkam", title: "پرسش و پاسخ احکام | نور", desc: "پاسخ احکام فقط از بانک پرسش‌وپاسخ و بر اساس مرجع تقلید شما، همراه با منبع." },
-          kids: { view: "kids", nav: "kids", title: "دنیای شاد کودکان | نور", desc: "قصه‌ی پیامبران، کتاب صوتی، رنگ‌آمیزی و بازی‌های آموزشی امن و بدون تبلیغ برای کودکان." },
-          about: { view: "about", nav: "about", title: "درباره‌ی ما | نور", desc: "رسالت و ارزش‌های نور و راه‌های تماس با ما." },
-          contact: { view: "about", nav: "about", title: "تماس با ما | نور", desc: "راه‌های ارتباط با نور و فرم تماس." },
-          privacy: { view: "privacy", nav: "", title: "قوانین و حریم خصوصی | نور", desc: "قوانین استفاده، حریم خصوصی، حریم کودکان و توضیح درباره‌ی پاسخ‌های احکام." }
+          home: { view: "home", nav: "home", title: "نجم | آموزش قرآن، احکام و معارف", desc: "نجم: آموزش روخوانی، تجوید، حفظ و تدبر، احکام بر اساس مرجع تقلید و دنیای شاد کودکان." },
+          courses: { view: "courses", nav: "courses", title: "دوره‌های آموزش قرآن و معارف | نجم", desc: "دوره‌های روخوانی، تجوید، حفظ و تدبر و معارف در سطح مبتدی تا پیشرفته؛ درس اول هر دوره رایگان." },
+          course: { view: "course", nav: "courses", title: "دوره | نجم", desc: "" },
+          ahkam: { view: "ahkam", nav: "ahkam", title: "پرسش و پاسخ احکام | نجم", desc: "پاسخ احکام فقط از بانک پرسش‌وپاسخ و بر اساس مرجع تقلید شما، همراه با منبع." },
+          kids: { view: "kids", nav: "kids", title: "دنیای شاد کودکان | نجم", desc: "قصه‌ی پیامبران، کتاب صوتی، رنگ‌آمیزی و بازی‌های آموزشی امن و بدون تبلیغ برای کودکان." },
+          about: { view: "about", nav: "about", title: "درباره‌ی ما | نجم", desc: "رسالت و ارزش‌های نجم و راه‌های تماس با ما." },
+          contact: { view: "about", nav: "about", title: "تماس با ما | نجم", desc: "راه‌های ارتباط با نجم و فرم تماس." },
+          privacy: { view: "privacy", nav: "", title: "قوانین و حریم خصوصی | نجم", desc: "قوانین استفاده، حریم خصوصی، حریم کودکان و توضیح درباره‌ی پاسخ‌های احکام." },
+          admin: { view: "admin", nav: "admin", title: "پنل مدیریت | نجم", desc: "آمار بازدید نجم، فقط برای مدیر سایت." }
         };
+
+        /* پنل مدیریت: آمار شمارنده‌ی همین مرورگر */
+        var Admin = (function () {
+          var NAMES = { home: "صفحه‌ی اصلی", courses: "دوره‌ها", course: "صفحه‌ی دوره", ahkam: "احکام", kids: "کودکان", about: "درباره‌ی ما", contact: "تماس", privacy: "حریم خصوصی" };
+          function card(title, body, wide) { return '<article class="x-card x-adm-card' + (wide ? " x-adm-wide" : "") + '"><h3>' + title + "</h3>" + body + "</article>"; }
+          function chart(days, per) {
+            var W = 700, H = 230, L = 34, R = 12, T = 16, B = 34, n = days.length;
+            var max = Math.max(1, Math.max.apply(null, days.map(function (k) { return per[k]; })));
+            var X = function (i) { return L + (i * (W - L - R)) / (n - 1); }, Y = function (v) { return T + (H - T - B) * (1 - v / max); };
+            var pts = days.map(function (k, i) { return X(i).toFixed(1) + "," + Y(per[k]).toFixed(1); });
+            var line = "M" + pts.join(" L"), area = line + " L" + X(n - 1).toFixed(1) + "," + Y(0) + " L" + X(0).toFixed(1) + "," + Y(0) + " Z";
+            var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="بازدیدهای ۱۴ روز اخیر در این مرورگر؛ بیشترین ' + fa(max) + ' بازدید در یک روز">';
+            [0, 0.5, 1].forEach(function (f) { var y = Y(max * f).toFixed(1); s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (+y + 4) + '" text-anchor="end">' + fa(Math.round(max * f)) + "</text>"; });
+            s += '<path class="area" d="' + area + '"/><path class="line" pathLength="1" d="' + line + '"/>';
+            days.forEach(function (k, i) {
+              s += '<circle class="pt" cx="' + X(i).toFixed(1) + '" cy="' + Y(per[k]).toFixed(1) + '" r="3.5"><title>' + fa(per[k]) + " بازدید</title></circle>";
+              if (i % 2 === 1 || i === n - 1) {
+                var p = k.split("-"), lab;
+                try { lab = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("fa-IR", { day: "numeric", month: "short" }); } catch (e) { lab = fa(+p[2]); }
+                s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + lab + "</text>";
+              }
+            });
+            return s + "</svg>";
+          }
+          function render() {
+            var o = Tracker.load(), views = o.views, today = Tracker.day(), days = [], per = {}, i;
+            for (i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); var k = Tracker.day(d); days.push(k); per[k] = 0; }
+            var week = days.slice(-7), cT = 0, cW = 0, uniq = {}, routes = {}, dev = { m: 0, d: 0 };
+            views.forEach(function (x) {
+              if (x.d === today) cT++;
+              if (week.indexOf(x.d) > -1) cW++;
+              if (per[x.d] != null) per[x.d]++;
+              if (x.v) uniq[x.v] = 1;
+              routes[x.r] = (routes[x.r] || 0) + 1;
+              if (x.dev === "m" || x.dev === "d") dev[x.dev]++;
+            });
+            var top = Object.keys(routes).sort(function (a, b) { return routes[b] - routes[a]; }).slice(0, 5);
+            var devAll = dev.m + dev.d, pm = devAll ? Math.round((dev.m / devAll) * 100) : 0, pd = devAll ? 100 - pm : 0;
+            $("#adm-body").innerHTML =
+              '<div class="x-adm-grid">' +
+              card("بازدید امروز", '<p class="x-adm-fig">' + fa(cT) + "</p>") +
+              card("این هفته", '<p class="x-adm-fig">' + fa(cW) + '</p><p class="x-small x-muted">۷ روز اخیر</p>') +
+              card("کل", '<p class="x-adm-fig">' + fa(views.length) + "</p>") +
+              card("بازدیدکنندگان یکتا", '<p class="x-adm-fig">' + fa(Object.keys(uniq).length) + '</p><p class="x-small x-muted">شناسه‌ی ناشناس، بدون بخش کودکان</p>') +
+              card("پربازدیدترین بخش‌ها", top.length ? '<ol class="x-adm-list">' + top.map(function (r) { return "<li><span>" + esc(NAMES[r] || r) + "</span><b>" + fa(routes[r]) + "</b></li>"; }).join("") + "</ol>" : '<p class="x-muted">هنوز بازدیدی ثبت نشده است.</p>', true) +
+              card("دستگاه", '<div class="x-adm-dev" role="img" aria-label="موبایل ' + fa(pm) + ' درصد، دسکتاپ ' + fa(pd) + ' درصد"><i style="width:0" data-w="' + pm + '"></i><i style="width:0" data-w="' + pd + '"></i></div><ul class="x-adm-list"><li><span>موبایل</span><b>' + fa(dev.m) + " (" + fa(pm) + "٪)</b></li><li><span>دسکتاپ</span><b>" + fa(dev.d) + " (" + fa(pd) + "٪)</b></li></ul>", true) +
+              "</div>" +
+              '<article class="x-card x-adm-chart" id="adm-chart"><h3>بازدید ۱۴ روز اخیر</h3>' + chart(days, per) + "</article>";
+            $("#adm-gc").innerHTML = GC.url ? '<a class="x-btn x-btn--sm x-btn--primary" href="' + GC.url + '" target="_blank" rel="noopener">مشاهده آمار کامل</a>' : "";
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                var c = $("#adm-chart"); if (c) c.classList.add("is-drawn");
+                $$(".x-adm-dev i").forEach(function (b) { b.style.width = b.getAttribute("data-w") + "%"; });
+              });
+            });
+          }
+          return { render: render };
+        })();
         var currentView = null, firstRoute = true, hooks = {}, navToken = 0;
         function parseHash() {
           var parts = location.hash.replace(/^#\/?/, "").split("/");
@@ -2166,10 +2413,18 @@
         function route() {
           var r = parseHash(), name = ROUTES[r.name] ? r.name : "home", cfg = ROUTES[name];
           var meta = { title: cfg.title, desc: cfg.desc };
+          if (name === "admin") {
+            /* فقط مدیر سایت؛ دیگران به ورود هدایت می‌شوند */
+            if (!Owner.is()) { location.replace("#/home"); Auth.open(function () { if (Owner.is()) location.hash = "#/admin"; }); return; }
+            Admin.render();
+          } else {
+            Tracker.record(name);
+            GC.count();
+          }
           if (name === "course") {
             var c = CoursePage.render(r.arg);
             if (!c) { location.replace("#/courses"); return; }
-            meta = { title: c.title + " | نور", desc: c.description };
+            meta = { title: c.title + " | نجم", desc: c.description };
           }
           var next = $('[data-view="' + cfg.view + '"]'), prev = currentView;
           setMenu(false);
@@ -2440,21 +2695,54 @@
             mode = m;
             $$("[data-auth-tab]").forEach(function (b) { var on = b.dataset.authTab === m; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
             $$("[data-reg]").forEach(function (el) { el.hidden = m !== "register"; });
-            $("#auth-title").textContent = m === "login" ? "ورود به نور" : "ساخت حساب در نور";
+            $("#auth-title").textContent = m === "login" ? "ورود به نجم" : "ساخت حساب در نجم";
             $("#auth-submit").textContent = m === "login" ? "ورود" : "ثبت‌نام";
             $("#auth-form [name=password]").setAttribute("autocomplete", m === "login" ? "current-password" : "new-password");
             $("#auth-err").textContent = "";
           }
-          function syncBtn() { $("#auth-label").textContent = S.user ? "پروفایل من" : "ورود / ثبت‌نام"; }
+          function syncBtn() {
+            var own = Owner.is();
+            $("#auth-label").textContent = own ? "امیرحسین میری" : S.user ? "پروفایل من" : "ورود / ثبت‌نام";
+            $$(".x-owner-only").forEach(function (el) { el.hidden = !own; });
+            nav.classList.toggle("is-owner", own);
+          }
           function open(cb, m) { after = cb || null; setMode(m || "login"); openModal("m-auth"); }
+          function shake(msg) {
+            var box = $("#m-auth .x-modal__box"), err = $("#auth-err");
+            err.textContent = msg;
+            box.classList.remove("x-shake"); void box.offsetWidth; box.classList.add("x-shake");
+            setTimeout(function () { box.classList.remove("x-shake"); }, 600);
+          }
+          function done(form) {
+            persist(); syncBtn(); form.reset(); closeModal("m-auth");
+            if (after) { var cb = after; after = null; setTimeout(cb, 300); }
+          }
+          function logout() {
+            Owner.clear(); S.user = null; persist(); syncBtn(); closeModal("m-profile"); toast("از حساب خارج شدید.");
+            if (parseHash().name === "admin") location.hash = "#/home";
+          }
           function init() {
             $$("[data-auth-tab]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.authTab); }); });
             $("#auth-form").addEventListener("submit", function (e) {
               e.preventDefault();
-              var fd = new FormData(e.target), name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim().toLowerCase(), pass = String(fd.get("password") || "");
+              var form = e.target, fd = new FormData(form), name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim().toLowerCase(), pass = String(fd.get("password") || "");
               var err = $("#auth-err");
               if (mode === "register" && name.length < 2) { err.textContent = "لطفاً نام خود را وارد کنید."; return; }
               if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
+              /* مدیر سایت: رمز فقط با مقایسه‌ی هش SHA-256 بررسی می‌شود */
+              if (email === Owner.email) {
+                if (mode === "register") { err.textContent = "این ایمیل متعلق به مدیر سایت است؛ از برگه‌ی ورود استفاده کنید."; return; }
+                if (!pass) { shake("رمز عبور نادرست است"); return; }
+                err.textContent = "";
+                Owner.check(pass).then(function (ok) {
+                  if (!ok) { shake("رمز عبور نادرست است"); return; }
+                  Owner.save();
+                  S.user = { name: Owner.name, email: Owner.email };
+                  done(form);
+                  toast("خوش آمدید " + Owner.name + " — مدیر سایت");
+                }, function () { shake("مرورگر شما بررسی امن رمز را پشتیبانی نمی‌کند."); });
+                return;
+              }
               if (pass.length < 6) { err.textContent = "رمز عبور باید دست‌کم ۶ نویسه باشد."; return; }
               var u = S.users.filter(function (x) { return x.email === email; })[0];
               if (mode === "register") {
@@ -2465,15 +2753,17 @@
                 if (!u || u.password !== pass) { err.textContent = "ایمیل یا رمز عبور درست نیست. (در نسخه‌ی نمایشی ابتدا ثبت‌نام کنید.)"; return; }
                 S.user = { name: u.name, email: u.email };
               }
-              persist(); syncBtn(); e.target.reset(); closeModal("m-auth");
+              done(form);
               toast("خوش آمدید، " + S.user.name + "!");
-              if (after) { var cb = after; after = null; setTimeout(cb, 300); }
             });
             $("#auth-btn").addEventListener("click", function () { if (S.user) Profile.open(); else open(); });
-            $("#logout-btn").addEventListener("click", function () { S.user = null; persist(); syncBtn(); closeModal("m-profile"); toast("از حساب خارج شدید."); });
+            $("#logout-btn").addEventListener("click", logout);
+            $("#admin-logout").addEventListener("click", logout);
+            if (Owner.is()) S.user = { name: Owner.name, email: Owner.email };
+            else if (S.user && S.user.email === Owner.email) { S.user = null; persist(); } /* نشست مدیر بدون توکن معتبر پذیرفته نمی‌شود */
             syncBtn();
           }
-          return { init: init, open: open };
+          return { init: init, open: open, sync: syncBtn };
         })();
 
         /* پروفایل من: پیشرفت دوره‌های ثبت‌نامی */
@@ -2912,6 +3202,7 @@
           try { DailyCard.init(); } catch (e) { console.error(e); }
           renderHome(); CourseList.init(); Auth.init(); Pricing.init(); Ahkam.init(); Kids.init(); initContact();
           route();
+          GC.inject();
           setTimeout(hideLoader, reduce ? 0 : 450);
         });
       })();
@@ -2981,20 +3272,77 @@
         addEventListener("blur", function () { show(false); });
 
         /* ── magnetic primary CTAs ── */
+        /* شعاع ~۱۲۰px از لبه‌ی دکمه، قدرت (1-d/r)^2*0.35، حداکثر ۱۴px، lerp هر فریم ۰٫۱۴، برچسب ۱٫۳ برابر، بازگشت فنری ۵۰۰ms */
         var MAG = ".x-btn--gold, .x-btn--primary:not(.x-btn--sm)";
+        var MAG_R = 120, MAG_K = 0.35, MAG_MAX = 14, MAG_LERP = 0.14, SPRING = "transform 0.5s cubic-bezier(.22,1,.36,1)";
+        var magList = [], magAt = 0, magActive = [], magLoop = false, pmx = -1e4, pmy = -1e4;
+        function magRefresh(now) {
+          if (now - magAt < 600) return; magAt = now;
+          magList = [].slice.call(document.querySelectorAll(MAG));
+        }
+        function currentXY(el) {
+          try { var m = new DOMMatrixReadOnly(getComputedStyle(el).transform); return { x: m.e, y: m.f, s: m.a || 1 }; } catch (e) { return { x: 0, y: 0, s: 1 }; }
+        }
+        function engage(b) {
+          var st = b._mag, lab = b.querySelector(".x-mag__label");
+          if (!st) { st = b._mag = { x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1, on: false, lab: lab }; b.classList.add("x-fx-mag"); }
+          if (!st.on) {
+            var c = currentXY(b); st.x = c.x; st.y = c.y; st.s = c.s; /* mid-spring re-entry: no jump */
+            st.on = true; b.style.transition = "box-shadow 0.3s, filter 0.3s";
+            if (st.lab) st.lab.style.transition = "none";
+            magActive.push(b);
+          }
+          return st;
+        }
+        function release(b) {
+          var st = b._mag; if (!st || !st.on) return;
+          st.on = false; st.x = st.y = 0; st.s = 1;
+          b.classList.remove("is-mag-on");
+          b.style.transition = SPRING + ", box-shadow 0.3s, filter 0.3s";
+          b.style.transform = "translate(0px,0px) scale(1)";
+          if (st.lab) { st.lab.style.transition = SPRING; st.lab.style.transform = "translate(0px,0px)"; }
+          magActive.splice(magActive.indexOf(b), 1);
+        }
+        function magTick() {
+          if (document.hidden || !magActive.length) { magLoop = false; return; }
+          for (var i = magActive.length - 1; i >= 0; i--) {
+            var b = magActive[i], st = b._mag;
+            st.x += (st.tx - st.x) * MAG_LERP; st.y += (st.ty - st.y) * MAG_LERP; st.s += (st.ts - st.s) * MAG_LERP;
+            b.style.transform = "translate(" + st.x.toFixed(2) + "px," + st.y.toFixed(2) + "px) scale(" + st.s.toFixed(4) + ")";
+            if (st.lab) st.lab.style.transform = "translate(" + (st.x * 0.3).toFixed(2) + "px," + (st.y * 0.3).toFixed(2) + "px)";
+          }
+          requestAnimationFrame(magTick);
+        }
+        function magUpdate() {
+          for (var i = 0; i < magList.length; i++) {
+            var b = magList[i];
+            if (!b.isConnected || b.offsetParent === null) { if (b._mag && b._mag.on) release(b); continue; }
+            var st0 = b._mag, ox = st0 && st0.on ? st0.x : 0, oy = st0 && st0.on ? st0.y : 0;
+            var r = b.getBoundingClientRect(), l = r.left - ox, t = r.top - oy; /* rest position, without the current pull */
+            var cx = l + r.width / 2, cy = t + r.height / 2;
+            var ex = Math.max(l - pmx, 0, pmx - (l + r.width)), ey = Math.max(t - pmy, 0, pmy - (t + r.height));
+            var d = Math.sqrt(ex * ex + ey * ey);
+            if (d >= MAG_R) { if (st0 && st0.on) release(b); continue; }
+            var st = engage(b), f = Math.pow(1 - d / MAG_R, 2) * MAG_K;
+            var tx = (pmx - cx) * f, ty = (pmy - cy) * f, len = Math.sqrt(tx * tx + ty * ty);
+            if (len > MAG_MAX) { tx *= MAG_MAX / len; ty *= MAG_MAX / len; }
+            st.tx = tx; st.ty = ty;
+            var over = d === 0;
+            st.ts = over ? 1.04 : 1;
+            b.classList.toggle("is-mag-on", over);
+          }
+          if (magActive.length && !magLoop) { magLoop = true; requestAnimationFrame(magTick); }
+        }
         document.addEventListener("pointermove", function (e) {
           if (e.pointerType && e.pointerType !== "mouse") return;
-          var b = e.target.closest && e.target.closest(MAG);
-          if (!b) return;
-          var r = b.getBoundingClientRect();
-          var dx = (e.clientX - (r.left + r.width / 2)) * 0.3, dy = (e.clientY - (r.top + r.height / 2)) * 0.4;
-          b.classList.add("x-fx-mag");
-          b.style.transform = "translate(" + Math.max(-12, Math.min(12, dx)).toFixed(1) + "px," + Math.max(-9, Math.min(9, dy)).toFixed(1) + "px)";
+          pmx = e.clientX; pmy = e.clientY;
+          magRefresh(e.timeStamp || performance.now());
+          magUpdate();
         }, { passive: true });
-        document.addEventListener("pointerout", function (e) {
-          var b = e.target.closest && e.target.closest(MAG);
-          if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) b.style.transform = "";
-        }, true);
+        function magReleaseAll() { magActive.slice().forEach(release); pmx = pmy = -1e4; }
+        root.addEventListener("mouseleave", magReleaseAll);
+        addEventListener("blur", magReleaseAll);
+        addEventListener("hashchange", function () { magAt = 0; magReleaseAll(); });
 
         /* ── smooth inertial wheel scroll (hand-written lerp) ── */
         root.classList.add("fx-smooth");
