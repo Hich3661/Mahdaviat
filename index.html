@@ -1,0 +1,2077 @@
+<!doctype html>
+<!--
+  ════════════════════════════════════════════════════════════════════
+  «نور» — سایت آموزشی قرآن، احکام و معارف (تک‌صفحه‌ای، RTL)
+  ════════════════════════════════════════════════════════════════════
+  این فایل بدون سرور کار می‌کند: همه‌ی استایل‌ها، اسکریپت‌ها و داده‌ها داخل همین فایل‌اند.
+
+  ساختار پیشنهادی برای میزبانی واقعی (Real deployment):
+    /index.html            ← همین فایل (بدون بلوک‌های بزرگ استایل و اسکریپت)
+    /assets/css/main.css   ← محتوای بلوک استایل (بخش‌های ۱ تا ۱۲)
+    /assets/js/app.js      ← محتوای اسکریپت اصلی (ماژول‌های DataLoader, Router, ...)
+    /assets/img/           ← hero.jpg, kids-hero.jpg, تصاویر دوره‌ها
+    /assets/audio/         ← فایل‌های صوتی دعا و کتاب‌های صوتی کودک
+    /data/duas.json        /data/occasions.json   /data/courses.json
+    /data/teachers.json    /data/ahkam-bank.json  /data/maraje.json   /data/kids.json
+
+  افزودن محتوا بدون دست‌زدن به کد:
+    ۱) هر بلوک داده‌ی JSON با شناسه‌ی data-... را در فایل JSON هم‌نام در /data کپی کنید.
+    ۲) با USE_DATA_FOLDER = true در اسکریپت، DataLoader اول fetch('data/<name>.json') را امتحان می‌کند و اگر نبود، از بلوک داخل همین صفحه می‌خواند.
+    ۳) برای فایل صوتی، مسیر را در فیلد "audio" بنویسید (مثلاً "assets/audio/saturday.mp3")؛ null یعنی «به‌زودی».
+    ۴) برای ویدیوی درس، "videoUrl" را پر کنید؛ null یعنی پوستر «ویدیوی نمونه».
+  ════════════════════════════════════════════════════════════════════
+-->
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نور | آموزش قرآن، احکام و معارف</title>
+    <meta name="description" id="meta-desc" content="نور: آموزش قرآن، احکام و معارف برای همه‌ی خانواده." />
+    <meta name="theme-color" content="#0b1e3a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&family=Lalezar&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* ═════ ۱. توکن‌ها و پوسته‌ها (Tokens & themes) ═════ */
+      :root {
+        --x-em: #0f766e; --x-em2: #10b981; --x-navy: #0b1e3a; --x-navy2: #0a1628; --x-gold: #d4af37; --x-gold2: #e9c46a; --x-cream: #f8f1e3;
+        --x-font: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+        --x-naskh: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+        --x-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --x-r: 24px;
+        --x-bg: #f8f1e3; --x-bg2: #fffaf1; --x-text: #0b1e3a; --x-muted: #46566d; --x-accent: #0f766e; --x-goldtext: #8a6a10;
+        --x-card: rgba(255, 252, 245, 0.74); --x-solid: #fffcf5; --x-line: rgba(11, 30, 58, 0.13); --x-glow: rgba(212, 175, 55, 0.35);
+        --x-shadow: 0 18px 50px rgba(11, 30, 58, 0.12); --x-navbg: rgba(255, 250, 240, 0.74);
+        --x-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%230f766e' stroke-width='1'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l15 15M88 0L73 15M0 88l15-15M88 88L73 73'/%3E%3C/g%3E%3C/svg%3E");
+        --x-patop: 0.07;
+        --x-tagbg: #dcefe9; --x-tagfg: #0b5f58; --x-demobg: #f6ead0; --x-testbg: #fde4d3; --x-testfg: #9a3412;
+      }
+      [data-theme="dark"] {
+        --x-bg: #0a1628; --x-bg2: #0b1e3a; --x-text: #f3ecdc; --x-muted: #b4bfd0; --x-accent: #34d399; --x-goldtext: #e9c46a;
+        --x-card: rgba(16, 33, 61, 0.92); --x-solid: #10213d;
+        --x-tagbg: #123d3a; --x-tagfg: #6ee7b7; --x-demobg: #2b2a1f; --x-testbg: #3a2416; --x-testfg: #fdba74; --x-line: rgba(233, 196, 106, 0.17); --x-glow: rgba(233, 196, 106, 0.28);
+        --x-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); --x-navbg: rgba(10, 22, 40, 0.62);
+        --x-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23e9c46a' stroke-width='1'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0l15 15M88 0L73 15M0 88l15-15M88 88L73 73'/%3E%3C/g%3E%3C/svg%3E");
+        --x-patop: 0.06;
+      }
+      html { font-size: 100%; }
+      body { background: var(--x-bg); color: var(--x-text); font-family: var(--x-font); font-size: 1rem; line-height: 1.9; transition: background 0.5s, color 0.5s; }
+      body.x-locked { overflow: hidden; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      ::selection { background: var(--x-gold2); color: var(--x-navy); }
+      :focus-visible { outline: 3px solid var(--x-gold); outline-offset: 3px; border-radius: 10px; }
+      .x-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .x-skip { position: fixed; top: -60px; right: 12px; z-index: 120; padding: 10px 18px; border-radius: 12px; background: var(--x-navy); color: #fff; text-decoration: none; }
+      .x-skip:focus { top: 12px; }
+
+      /* ═════ ۲. پس‌زمینه: نقش هندسی و ذرات نور ═════ */
+      .x-pattern { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: var(--x-pattern); background-size: 88px; opacity: var(--x-patop); }
+      .x-bgcanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+      .x-glow { position: fixed; z-index: 0; width: 44vmax; height: 44vmax; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: x-float 20s ease-in-out infinite alternate; }
+      .x-glow--a { background: var(--x-gold2); top: -16vmax; right: -14vmax; opacity: 0.16; }
+      .x-glow--b { background: var(--x-em2); bottom: -20vmax; left: -16vmax; opacity: 0.1; animation-delay: -10s; }
+      @keyframes x-float { to { transform: translate(-5vmax, 7vmax) scale(1.12); } }
+      .page { position: relative; z-index: 1; max-width: 1200px; gap: 0; padding-block: 12px 24px; }
+
+      /* ═════ ۳. لودر آغازین (کمتر از ۱٫۵ ثانیه) ═════ */
+      .x-loader { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--x-navy2); color: var(--x-cream); transition: opacity 0.5s var(--x-ease), visibility 0.5s; }
+      .x-loader.is-done { opacity: 0; visibility: hidden; }
+      .x-loader > div { display: grid; justify-items: center; gap: 14px; }
+      .x-loader__mark { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+      .x-loader__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--x-gold); border-left-color: var(--x-em2); animation: x-spin 0.9s linear infinite; box-shadow: 0 0 30px rgba(212, 175, 55, 0.35); }
+      .x-loader__star { width: 46px; height: 46px; color: var(--x-gold2); animation: x-beat 1.2s ease-in-out infinite; }
+      .x-loader__name { font-size: 1.6rem; font-weight: 900; background: linear-gradient(90deg, var(--x-gold2), #fff3c4, var(--x-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      @keyframes x-spin { to { transform: rotate(360deg); } }
+      @keyframes x-beat { 0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.8; } 50% { transform: scale(1.06) rotate(22deg); opacity: 1; } }
+
+      /* ═════ ۴. ناوبری شیشه‌ای (Glass navbar) ═════ */
+      .x-nav { position: sticky; top: 10px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 16px; border-radius: 999px; background: var(--x-navbg); border: 1px solid var(--x-line); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); transition: box-shadow 0.3s; }
+      .x-nav.is-scrolled { box-shadow: var(--x-shadow), 0 0 0 1px var(--x-glow); }
+      .x-logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; text-decoration: none; font-weight: 900; font-size: 1.35rem; color: var(--x-text); }
+      .x-logo svg { width: 30px; height: 30px; color: var(--x-gold); filter: drop-shadow(0 0 8px var(--x-glow)); transition: transform 0.5s var(--x-ease); }
+      .x-logo:hover svg { transform: rotate(45deg); }
+      .x-menu { display: flex; gap: 2px; margin: 0 auto; padding: 0; list-style: none; }
+      .x-navlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 999px; text-decoration: none; color: var(--x-muted); font-size: 0.9rem; font-weight: 500; white-space: nowrap; transition: color 0.2s, background 0.2s; }
+      .x-navlink:hover { color: var(--x-text); background: var(--x-card); }
+      .x-navlink.is-active { color: #fff; background: var(--x-em); }
+      .x-tools { display: flex; align-items: center; gap: 4px; }
+      .x-fs { display: inline-flex; border: 1px solid var(--x-line); border-radius: 999px; overflow: hidden; }
+      .x-fs button { min-width: 40px; min-height: 44px; border: 0; background: transparent; cursor: pointer; font-weight: 700; font-size: 0.85rem; color: var(--x-text); }
+      .x-fs button:hover { background: var(--x-card); }
+      .x-ibtn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--x-line); background: transparent; cursor: pointer; color: var(--x-text); transition: background 0.2s, transform 0.3s var(--x-ease); }
+      .x-ibtn:hover { background: var(--x-card); transform: rotate(-10deg); }
+      .x-ibtn svg { width: 20px; height: 20px; }
+      .x-burger { display: none; }
+      @media (max-width: 1060px) {
+        .x-nav { border-radius: 26px; flex-wrap: wrap; }
+        .x-burger { display: inline-grid; }
+        .x-tools { margin-inline-start: auto; }
+        .x-menu { order: 5; flex-basis: 100%; flex-direction: column; gap: 4px; max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.45s var(--x-ease), padding 0.3s, visibility 0s 0.45s; }
+        .x-nav.is-open .x-menu { max-height: 520px; padding-block: 8px 6px; visibility: visible; transition: max-height 0.45s var(--x-ease), padding 0.3s; }
+        .x-navlink { font-size: 1rem; padding: 0 18px; }
+      }
+      .x-menu__fs { display: none; }
+      @media (max-width: 560px) {
+        .x-tools > .x-fs { display: none; }
+        .x-menu__fs { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 18px 0; color: var(--x-muted); font-size: 0.9rem; }
+        .x-menu__fs .x-fs button { min-width: 52px; }
+        .x-tools .x-btn--sm span { display: none; }
+        .x-tools .x-btn--sm { padding: 0 12px; }
+      }
+
+      /* ═════ ۵. دکمه‌ها، چیپ‌ها، کارت شیشه‌ای ═════ */
+      .x-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-card); color: var(--x-text); font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: transform 0.3s var(--x-ease), box-shadow 0.3s, border-color 0.3s, background 0.3s; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .x-btn:hover { transform: translateY(-3px); border-color: var(--x-gold); box-shadow: 0 10px 28px var(--x-glow); }
+      .x-btn--primary { border: 0; color: #fff; background: linear-gradient(120deg, var(--x-em), var(--x-em2) 55%, #0d9488); background-size: 200% 100%; animation: x-shift 7s ease infinite; box-shadow: 0 8px 26px rgba(15, 118, 110, 0.35); }
+      .x-btn--gold { border: 0; color: var(--x-navy); background: linear-gradient(120deg, var(--x-gold), var(--x-gold2)); box-shadow: 0 8px 26px rgba(212, 175, 55, 0.35); }
+      .x-btn--sm { min-height: 44px; padding: 0 16px; font-size: 0.88rem; }
+      .x-btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+      .x-btn svg { width: 18px; height: 18px; flex: none; }
+      @keyframes x-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+      .x-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-card); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--x-text); transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--x-ease); }
+      .x-chip:hover { border-color: var(--x-em2); transform: translateY(-2px); }
+      .x-chip[aria-pressed="true"], .x-chip.is-active { background: var(--x-em); border-color: var(--x-em); color: #fff; }
+      .x-tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(15, 118, 110, 0.12); color: var(--x-accent); }
+      .x-tag--gold { background: linear-gradient(120deg, var(--x-gold), var(--x-gold2)); color: var(--x-navy); }
+      .x-tag--muted { background: var(--x-line); color: var(--x-muted); }
+      .x-tag--test { background: rgba(234, 88, 12, 0.14); color: #c2410c; }
+      [data-theme="dark"] .x-tag--test { color: #fdba74; }
+      .x-card { position: relative; border-radius: var(--x-r); background: var(--x-card); border: 1px solid var(--x-line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--x-shadow); }
+      .x-muted { color: var(--x-muted); }
+      .x-small { font-size: 0.82rem; }
+
+      /* tilt + glow (کارت‌های سه‌بعدی) */
+      .x-tilt { transform-style: preserve-3d; transition: transform 0.5s var(--x-ease), box-shadow 0.4s, border-color 0.4s; will-change: transform; }
+      .x-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--x-glow), transparent 60%); }
+      .x-tilt:hover { border-color: var(--x-gold); box-shadow: var(--x-shadow), 0 0 40px var(--x-glow); }
+      .x-tilt:hover::after { opacity: 1; }
+
+      /* ═════ ۶. نمایش‌ها، انتقال و ظاهرشدن با اسکرول ═════ */
+      .x-view { outline: none; }
+      .x-view[hidden] { display: none; }
+      .x-view.is-entering { animation: x-viewin 0.6s var(--x-ease) both; }
+      .x-view.is-leaving { animation: x-viewout 0.22s ease both; }
+      @keyframes x-viewin { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+      @keyframes x-viewout { to { opacity: 0; transform: translateY(-12px); } }
+      .x-reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--x-ease), transform 0.9s var(--x-ease); transition-delay: var(--d, 0s); }
+      .x-reveal.is-in { opacity: 1; transform: none; }
+      .x-section { padding-block: clamp(48px, 8vw, 96px) 0; }
+      .x-head { margin-bottom: 28px; max-width: 720px; }
+      .x-head__eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--x-goldtext); font-weight: 700; font-size: 0.9rem; }
+      .x-head__eyebrow::before { content: ""; width: 22px; height: 2px; background: linear-gradient(90deg, var(--x-gold), transparent); }
+      .x-head h2, .x-pagehead h1 { margin-top: 4px; font-size: clamp(1.7rem, 4.4vw, 2.6rem); font-weight: 900; line-height: 1.4; }
+      .x-head h2 span, .x-pagehead h1 span { background: linear-gradient(90deg, var(--x-em), var(--x-em2) 60%, var(--x-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .x-head p, .x-pagehead p { margin-top: 8px; color: var(--x-muted); }
+      .x-pagehead { position: relative; padding: clamp(28px, 5vw, 56px); border-radius: 28px; overflow: hidden; margin-bottom: 8px; }
+      .x-pagehead::before { content: ""; position: absolute; inset: 0; background-image: var(--x-pattern); background-size: 66px; opacity: 0.12; pointer-events: none; }
+      .x-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+
+      /* ═════ ۷. صفحه‌ی اصلی: هیرو، تاریخ، کارت ذکر روز ═════ */
+      .x-hero { position: relative; min-height: min(82vh, 700px); border-radius: 32px; overflow: hidden; display: grid; align-items: center; isolation: isolate; color: var(--x-cream); }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.06); animation: x-kenburns 22s ease-in-out infinite alternate; }
+      @keyframes x-kenburns { to { transform: scale(1.14) translateX(-2%); } }
+      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(10, 22, 40, 0.94) 0%, rgba(11, 30, 58, 0.8) 45%, rgba(15, 118, 110, 0.45) 100%), radial-gradient(60% 60% at 80% 30%, rgba(212, 175, 55, 0.22), transparent 70%); }
+      .x-hero__copy { padding: clamp(28px, 6vw, 72px); max-width: 760px; }
+      .x-hero__eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(233, 196, 106, 0.45); background: rgba(233, 196, 106, 0.1); color: var(--x-gold2); font-size: 0.85rem; }
+      .x-hero__eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--x-gold2); box-shadow: 0 0 10px var(--x-gold2); animation: x-pulse 1.8s ease-in-out infinite; }
+      @keyframes x-pulse { 50% { opacity: 0.3; transform: scale(0.7); } }
+      .x-hero h1 { margin-top: 10px; font-size: clamp(4rem, 14vw, 8.5rem); font-weight: 900; line-height: 1.15; background: linear-gradient(100deg, #fff3c4, var(--x-gold2) 40%, var(--x-gold) 70%, #fff3c4); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.35)); animation: x-rise 1s var(--x-ease) both, x-sheen 8s linear 1s infinite; }
+      @keyframes x-sheen { to { background-position: -200% 0; } }
+      @keyframes x-rise { from { opacity: 0; transform: translateY(36px); filter: blur(10px); } to { opacity: 1; transform: none; } }
+      .x-hero__sub { font-size: clamp(1.1rem, 2.6vw, 1.5rem); font-weight: 500; color: #efe6d2; animation: x-rise 1s var(--x-ease) 0.25s both; }
+      .x-typer { margin-top: 8px; min-height: 1.9em; font-size: clamp(1rem, 2.2vw, 1.3rem); color: #cdd6e3; animation: x-rise 1s var(--x-ease) 0.45s both; }
+      .x-typer b { color: var(--x-gold2); font-weight: 700; }
+      .x-typer i { display: inline-block; width: 2px; height: 1.1em; margin-inline-start: 3px; vertical-align: -0.15em; background: var(--x-gold2); animation: x-blink 0.9s steps(1) infinite; }
+      @keyframes x-blink { 50% { opacity: 0; } }
+      .x-hero__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; animation: x-rise 1s var(--x-ease) 0.6s both; }
+      .x-hero .x-btn:not(.x-btn--primary):not(.x-btn--gold) { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); }
+
+      .x-datebar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 16px; padding: 6px; }
+      .x-datebar > div { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+      .x-datebar > div + div { border-inline-start: 1px solid var(--x-line); }
+      .x-datebar svg { width: 34px; height: 34px; flex: none; color: var(--x-gold); }
+      .x-datebar small { display: block; color: var(--x-muted); font-size: 0.78rem; }
+      .x-datebar strong { font-size: 1.02rem; }
+      .x-datebar .x-small { grid-column: 1 / -1; padding: 2px 16px 8px; color: var(--x-muted); text-align: center; border: 0; display: block; }
+      @media (max-width: 640px) { .x-datebar { grid-template-columns: 1fr; } .x-datebar > div + div { border-inline-start: 0; border-top: 1px solid var(--x-line); } }
+
+      .x-daily { margin-top: 20px; padding: clamp(22px, 4vw, 44px); text-align: center; overflow: hidden; border-color: rgba(212, 175, 55, 0.4); }
+      .x-daily::before { content: ""; position: absolute; inset: 0; background-image: var(--x-pattern); background-size: 70px; opacity: 0.08; pointer-events: none; border-radius: inherit; }
+      .x-daily__top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+      .x-daily h2 { margin-top: 8px; font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 900; }
+      .x-daily__title { margin-top: 6px; font-size: 1.15rem; font-weight: 700; color: var(--x-accent); }
+      .x-daily__desc { margin: 6px auto 0; max-width: 620px; color: var(--x-muted); }
+      .x-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px auto; max-width: 420px; color: var(--x-gold); }
+      .x-orn::before, .x-orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--x-gold), transparent); }
+      .x-orn svg { width: 22px; height: 22px; }
+      .x-arabic { font-family: var(--x-naskh); font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 2.1; font-weight: 700; color: var(--x-text); direction: rtl; }
+      .x-daily__fa { margin-top: 4px; font-size: 1.05rem; color: var(--x-muted); }
+      .x-daily__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 14px; font-size: 0.88rem; color: var(--x-muted); }
+      .x-audio { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 18px auto 0; padding: 8px 10px 8px 16px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-solid); }
+      .x-audio__bar { flex: 1; height: 6px; border-radius: 6px; background: var(--x-line); overflow: hidden; }
+      .x-audio__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--x-em), var(--x-gold)); }
+      .x-audio--none { justify-content: center; padding: 10px 18px; color: var(--x-muted); font-size: 0.88rem; }
+      .x-days { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; }
+      .x-days .x-chip { min-width: 72px; justify-content: center; font-size: 0.85rem; }
+
+      /* کارت‌های معرفی بخش‌ها */
+      .x-feats { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      @media (max-width: 900px) { .x-feats { grid-template-columns: 1fr; } }
+      .x-feat { display: flex; flex-direction: column; gap: 10px; padding: 28px; min-height: 280px; text-decoration: none; color: inherit; overflow: hidden; }
+      .x-feat__icon { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--x-em), var(--x-em2)); box-shadow: 0 10px 26px rgba(15, 118, 110, 0.35); transform: translateZ(30px); }
+      .x-feat__icon svg { width: 32px; height: 32px; }
+      .x-feat--gold .x-feat__icon { background: linear-gradient(135deg, #b8901f, var(--x-gold2)); box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35); }
+      .x-feat h3 { font-size: 1.35rem; font-weight: 900; transform: translateZ(20px); }
+      .x-feat p { color: var(--x-muted); flex: 1; }
+      .x-feat__go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--x-accent); }
+      .x-feat__go svg { width: 18px; height: 18px; transition: transform 0.3s var(--x-ease); }
+      .x-feat:hover .x-feat__go svg { transform: translateX(-6px); }
+      .x-feat--kids { padding: 0; background: linear-gradient(160deg, #fff6d6, #d9f3ff); color: #2b2d42; border-color: #ffd23f; }
+      .x-feat--kids img { width: 100%; height: 170px; object-fit: cover; }
+      .x-feat--kids > div { display: flex; flex-direction: column; gap: 8px; padding: 18px 24px 24px; flex: 1; }
+      .x-feat--kids h3 { font-family: "Lalezar", var(--x-font); font-weight: 400; font-size: 1.7rem; color: #ff6b6b; }
+      .x-feat--kids p, .x-feat--kids .x-feat__go { color: #3d405b; }
+      .x-feat--kids:hover img { animation: x-wiggle 0.8s ease; }
+      @keyframes x-wiggle { 25% { transform: rotate(-1.5deg) scale(1.03); } 75% { transform: rotate(1.5deg) scale(1.03); } }
+
+      /* اعتماد: مدرسان و شمارنده‌ها */
+      .x-teacher { padding: 24px; text-align: center; }
+      .x-avatar { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; color: var(--x-navy); background: radial-gradient(circle at 30% 30%, #fff3c4, var(--x-gold2) 45%, var(--x-gold)); box-shadow: 0 0 0 4px var(--x-solid), 0 0 0 6px rgba(212, 175, 55, 0.5), 0 0 30px var(--x-glow); }
+      .x-teacher h3 { font-size: 1.1rem; font-weight: 700; }
+      .x-teacher p { color: var(--x-muted); font-size: 0.9rem; }
+      .x-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+      .x-stat { padding: 22px; text-align: center; }
+      .x-stat__fig { display: block; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; background: linear-gradient(90deg, var(--x-em), var(--x-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .x-stat__label { color: var(--x-muted); }
+      @media (max-width: 560px) { .x-stats { grid-template-columns: 1fr; } }
+      .x-blurb { margin-top: 18px; padding: clamp(22px, 4vw, 36px); font-size: 1.08rem; line-height: 2.1; }
+
+      /* ═════ ۸. دوره‌ها و پخش‌کننده ═════ */
+      .x-filters { display: grid; gap: 12px; margin-bottom: 22px; padding: 16px; }
+      .x-filters__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .x-filters__label { font-size: 0.82rem; color: var(--x-muted); min-width: 56px; }
+      .x-input { width: 100%; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--x-line); background: var(--x-solid); color: var(--x-text); transition: border-color 0.2s, box-shadow 0.2s; }
+      textarea.x-input { padding: 12px 16px; min-height: 120px; resize: vertical; line-height: 1.8; }
+      .x-input:focus { outline: none; border-color: var(--x-em2); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+      .x-search { position: relative; flex: 1; min-width: 220px; }
+      .x-search svg { position: absolute; top: 50%; right: 14px; width: 20px; height: 20px; transform: translateY(-50%); color: var(--x-muted); }
+      .x-search .x-input { padding-right: 44px; }
+      .x-course { display: flex; flex-direction: column; overflow: hidden; }
+      .x-course.is-entering { animation: x-pop 0.5s var(--x-ease) both; }
+      .x-course.is-hiding { animation: x-unpop 0.35s ease both; }
+      .x-course.is-hidden { display: none; }
+      @keyframes x-pop { from { opacity: 0; transform: scale(0.9) translateY(20px); } }
+      @keyframes x-unpop { to { opacity: 0; transform: scale(0.9); } }
+      .x-course__thumb { position: relative; height: 140px; display: grid; place-items: center; color: rgba(255, 255, 255, 0.92); background: linear-gradient(135deg, var(--c1, #0f766e), var(--c2, #0b1e3a)); }
+      .x-course__thumb::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3C/g%3E%3C/svg%3E"); opacity: 0.18; }
+      .x-course__thumb svg { width: 52px; height: 52px; position: relative; }
+      .x-course__badges { position: absolute; top: 12px; inset-inline: 12px; display: flex; justify-content: space-between; }
+      .x-course__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+      .x-course h3 { font-size: 1.12rem; font-weight: 900; line-height: 1.6; }
+      .x-course p { color: var(--x-muted); font-size: 0.9rem; flex: 1; }
+      .x-course__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; color: var(--x-muted); }
+      .x-course__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+      .x-price { font-weight: 900; color: var(--x-accent); }
+      .x-empty { display: none; padding: 40px; text-align: center; color: var(--x-muted); }
+      .x-player { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+      @media (max-width: 900px) { .x-player { grid-template-columns: 1fr; } }
+      .x-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: radial-gradient(70% 90% at 70% 20%, rgba(212, 175, 55, 0.25), transparent 70%), linear-gradient(135deg, #0b1e3a, #0f766e); color: #fff; display: grid; place-items: center; box-shadow: var(--x-shadow); }
+      .x-screen video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+      .x-screen::before { content: ""; position: absolute; inset: 0; background-image: var(--x-pattern); background-size: 70px; opacity: 0.12; filter: brightness(3); }
+      .x-screen__ph { position: relative; display: grid; justify-items: center; gap: 10px; text-align: center; padding: 20px; }
+      .x-screen__play { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: x-ring 2.4s ease-out infinite; }
+      .x-screen__play svg { width: 32px; height: 32px; margin-inline-start: -4px; }
+      @keyframes x-ring { 0% { box-shadow: 0 0 0 0 rgba(233, 196, 106, 0.5); } 100% { box-shadow: 0 0 0 26px rgba(233, 196, 106, 0); } }
+      .x-lessons { padding: 16px; }
+      .x-lessons ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+      .x-lesson { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: 1px solid transparent; background: transparent; cursor: pointer; text-align: start; color: var(--x-text); transition: background 0.2s, border-color 0.2s; }
+      .x-lesson:hover { background: var(--x-card); border-color: var(--x-line); }
+      .x-lesson.is-current { background: rgba(15, 118, 110, 0.12); border-color: var(--x-em2); }
+      .x-lesson__ic { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--x-line); font-size: 0.8rem; font-weight: 700; }
+      .x-lesson__ic svg { width: 16px; height: 16px; }
+      .x-lesson.is-done .x-lesson__ic { background: var(--x-em2); color: #fff; }
+      .x-lesson.is-locked .x-lesson__ic { background: rgba(212, 175, 55, 0.2); color: var(--x-goldtext); }
+      .x-lesson__t { flex: 1; font-size: 0.92rem; line-height: 1.6; }
+      .x-lesson__t small { display: block; color: var(--x-muted); font-size: 0.76rem; }
+      .x-progress { height: 8px; border-radius: 8px; background: var(--x-line); overflow: hidden; }
+      .x-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--x-em), var(--x-em2), var(--x-gold)); transition: width 0.8s var(--x-ease); }
+      .x-lessonbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+      .x-lessonbar h2 { font-size: 1.2rem; font-weight: 900; }
+      .x-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 8px; color: var(--x-accent); font-weight: 700; text-decoration: none; }
+      .x-back svg { width: 18px; height: 18px; transform: scaleX(-1); }
+
+      /* ═════ ۹. پرسش و پاسخ احکام ═════ */
+      .x-notice { padding: 22px 24px; border-inline-start: 4px solid var(--x-gold); }
+      .x-notice h2 { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .x-notice h2 svg { width: 22px; height: 22px; color: var(--x-gold); }
+      .x-notice ul { margin: 8px 0 0; padding-inline-start: 20px; color: var(--x-muted); }
+      .x-maraje { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 14px; }
+      .x-marja { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--x-line); background: var(--x-solid); cursor: pointer; text-align: start; color: var(--x-text); transition: border-color 0.2s, transform 0.3s var(--x-ease), box-shadow 0.3s; }
+      .x-marja:hover { border-color: var(--x-gold); transform: translateY(-2px); box-shadow: 0 8px 22px var(--x-glow); }
+      .x-marja[aria-checked="true"] { border-color: var(--x-em2); background: rgba(16, 185, 129, 0.1); }
+      .x-marja__dot { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--x-line); display: grid; place-items: center; }
+      .x-marja[aria-checked="true"] .x-marja__dot { border-color: var(--x-em2); }
+      .x-marja[aria-checked="true"] .x-marja__dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--x-em2); }
+      .x-chat { display: flex; flex-direction: column; margin-top: 18px; overflow: hidden; }
+      .x-chat__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--x-line); }
+      .x-chat__log { display: flex; flex-direction: column; gap: 12px; min-height: 320px; max-height: 60vh; overflow-y: auto; padding: 18px 16px; scroll-behavior: smooth; }
+      .x-bubble { max-width: min(88%, 620px); padding: 12px 16px; border-radius: 20px; line-height: 1.9; animation: x-pop 0.4s var(--x-ease) both; }
+      .x-bubble--user { align-self: flex-start; background: linear-gradient(135deg, var(--x-em), #0d9488); color: #fff; border-start-start-radius: 6px; }
+      .x-bubble--bot { align-self: flex-end; background: var(--x-solid); border: 1px solid var(--x-line); border-start-end-radius: 6px; }
+      .x-bubble__meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 0.8rem; color: var(--x-muted); }
+      .x-bubble__src { margin-top: 8px; font-size: 0.8rem; color: var(--x-muted); }
+      .x-bubble__fixed { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--x-line); font-size: 0.8rem; font-weight: 700; color: var(--x-goldtext); }
+      .x-typing { display: inline-flex; gap: 4px; padding: 6px 2px; }
+      .x-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--x-muted); animation: x-dots 1.2s infinite ease-in-out; }
+      .x-typing i:nth-child(2) { animation-delay: 0.15s; } .x-typing i:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes x-dots { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-5px); } }
+      .x-chat__form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--x-line); }
+      .x-chat__form .x-input { flex: 1; }
+      .x-chat.is-disabled .x-chat__form { opacity: 0.5; }
+      .x-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px; }
+      .x-suggest .x-chip { font-size: 0.82rem; }
+
+      /* ═════ ۱۰. بخش کودکان (پوسته‌ی جدا: .kids-theme) ═════ */
+      .kids-theme { --k-yellow: #ffd23f; --k-sky: #4cc9f0; --k-mint: #80ed99; --k-coral: #ff6b6b; --k-lav: #b8a1ff; --k-ink: #2b2d42; --k-ink2: #4a4e69; color: var(--k-ink); position: relative; padding: clamp(14px, 3vw, 28px); border-radius: 36px; background: linear-gradient(180deg, #e6f7ff 0%, #fff8e1 55%, #fdeef4 100%); overflow: hidden; }
+      .kids-theme h1, .kids-theme h2, .kids-theme h3 { font-family: "Lalezar", var(--x-font); font-weight: 400; letter-spacing: 0; }
+      .kids-theme :focus-visible { outline-color: var(--k-coral); }
+      .k-cloud { position: absolute; color: #fff; opacity: 0.95; pointer-events: none; animation: k-drift 14s ease-in-out infinite alternate; }
+      .k-star { position: absolute; color: var(--k-yellow); pointer-events: none; animation: k-twinkle 2.6s ease-in-out infinite; }
+      @keyframes k-drift { to { transform: translateX(-40px); } }
+      @keyframes k-twinkle { 50% { transform: scale(0.7) rotate(20deg); opacity: 0.6; } }
+      .k-banner { position: relative; border-radius: 30px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 14px 0 rgba(76, 201, 240, 0.25), 0 20px 40px rgba(43, 45, 66, 0.15); }
+      .k-banner img { width: 100%; height: clamp(220px, 40vw, 420px); object-fit: cover; }
+      .k-banner__copy { position: absolute; inset-inline: 0; bottom: 0; padding: 18px clamp(16px, 4vw, 36px); background: linear-gradient(0deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.75) 70%, transparent); }
+      .k-banner h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.3; color: var(--k-coral); text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(255, 210, 63, 0.7); animation: k-bounce 2.4s ease-in-out infinite; transform-origin: bottom center; display: inline-block; }
+      .k-banner p { font-size: 1.1rem; font-weight: 700; color: var(--k-ink2); }
+      @keyframes k-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px) rotate(-1deg); } }
+      .k-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 8px; }
+      .k-ages { display: flex; flex-wrap: wrap; gap: 10px; }
+      .k-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer; font-family: "Lalezar", var(--x-font); font-size: 1.2rem; color: var(--k-ink); background: #fff; box-shadow: 0 6px 0 rgba(43, 45, 66, 0.18); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s; }
+      .k-btn:hover { transform: translateY(-3px) scale(1.04); }
+      .k-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(43, 45, 66, 0.18); }
+      .k-btn[aria-pressed="true"] { background: var(--k-yellow); }
+      .k-btn--sky { background: var(--k-sky); color: #0b2a3a; } .k-btn--coral { background: var(--k-coral); color: #fff; } .k-btn--mint { background: var(--k-mint); } .k-btn--lav { background: var(--k-lav); }
+      .k-btn--parent { min-height: 48px; font-family: var(--x-font); font-weight: 700; font-size: 0.95rem; background: var(--k-ink); color: #fff; }
+      .k-section { margin-top: 26px; }
+      .k-section h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--k-ink); display: flex; align-items: center; gap: 10px; }
+      .k-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); margin-top: 12px; }
+      .k-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; min-height: 210px; border-radius: 28px; border: 4px solid #fff; background: var(--kc, var(--k-sky)); color: var(--k-ink); text-align: start; cursor: pointer; box-shadow: 0 8px 0 rgba(43, 45, 66, 0.12); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .k-card:hover { transform: translateY(-6px) rotate(-1.2deg) scale(1.02); }
+      .k-card:nth-child(even):hover { transform: translateY(-6px) rotate(1.2deg) scale(1.02); }
+      .k-card__art { height: 96px; display: grid; place-items: center; border-radius: 20px; background: rgba(255, 255, 255, 0.55); }
+      .k-card__art svg { height: 82px; width: auto; }
+      .k-card__t { font-family: "Lalezar", var(--x-font); font-size: 1.45rem; line-height: 1.5; }
+      .k-card__d { font-size: 0.92rem; color: var(--k-ink2); font-weight: 500; }
+      .k-card__age { align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 700; }
+      .k-privacy { display: flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 18px; border-radius: 22px; background: #fff; font-weight: 700; color: var(--k-ink2); }
+      .k-privacy svg { width: 28px; height: 28px; color: #2a9d8f; flex: none; }
+      .k-empty { padding: 30px; text-align: center; font-weight: 700; color: var(--k-ink2); background: rgba(255, 255, 255, 0.7); border-radius: 24px; }
+      /* بازی‌ها و رنگ‌آمیزی داخل مودال کودک */
+      .k-modal .x-modal__box { background: linear-gradient(180deg, #fffdf2, #eaf8ff); color: #2b2d42; border: 5px solid #fff; box-shadow: 0 20px 60px rgba(43, 45, 66, 0.35); }
+      .k-modal .x-modal__box h3 { font-family: "Lalezar", var(--x-font); font-weight: 400; font-size: 1.8rem; color: #ff6b6b; }
+      .k-modal .x-muted { color: #4a4e69; }
+      .k-story { min-height: 300px; display: grid; gap: 14px; align-content: start; text-align: center; }
+      .k-story__art { height: 170px; display: grid; place-items: center; border-radius: 24px; background: linear-gradient(180deg, #bde9ff, #e9fbff); overflow: hidden; }
+      .k-story__art svg { height: 150px; width: auto; animation: k-bob 3.5s ease-in-out infinite; }
+      @keyframes k-bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+      .k-story__text { font-size: clamp(1.2rem, 3.4vw, 1.5rem); line-height: 2.1; font-weight: 500; }
+      .k-story__nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .k-dots { display: flex; gap: 6px; } .k-dots i { width: 10px; height: 10px; border-radius: 50%; background: #d7d9e6; } .k-dots i.is-on { background: #ff6b6b; transform: scale(1.3); }
+      .k-palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+      .k-swatch { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #fff; cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15); transition: transform 0.2s; }
+      .k-swatch[aria-pressed="true"] { transform: scale(1.18); box-shadow: 0 0 0 3px #2b2d42; }
+      .k-color svg { width: 100%; max-height: 52vh; display: block; margin: 0 auto; background: #fff; border-radius: 22px; touch-action: manipulation; }
+      .k-color [data-region] { cursor: pointer; transition: fill 0.25s; stroke: #2b2d42; stroke-width: 3; stroke-linejoin: round; }
+      .k-memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; perspective: 800px; }
+      .k-tile { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); min-height: 56px; }
+      .k-tile.is-up, .k-tile.is-match { transform: rotateY(180deg); }
+      .k-tile span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; font-size: clamp(1.6rem, 6vw, 2.4rem); }
+      .k-tile__back { background: linear-gradient(135deg, #4cc9f0, #b8a1ff); color: #fff; box-shadow: 0 4px 0 rgba(43, 45, 66, 0.15); }
+      .k-tile__front { background: #fff; transform: rotateY(180deg); box-shadow: 0 4px 0 rgba(43, 45, 66, 0.12); }
+      .k-tile.is-match .k-tile__front { background: #d8fbe0; }
+      .k-quiz__q { font-size: 1.35rem; font-weight: 700; margin: 10px 0 14px; text-align: center; }
+      .k-quiz__opts { display: grid; gap: 10px; }
+      .k-quiz__opts .k-btn { width: 100%; font-size: 1.3rem; min-height: 64px; }
+      .k-quiz__opts .is-right { background: #80ed99; } .k-quiz__opts .is-wrong { background: #ffc2c2; animation: k-shake 0.4s; }
+      @keyframes k-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+      .k-confetti { position: fixed; inset: 0; z-index: 140; pointer-events: none; width: 100%; height: 100%; }
+      .k-rest { text-align: center; padding: 30px 10px; }
+      .k-rest h2 { font-size: 2rem; color: #ff6b6b; }
+
+      /* ═════ ۱۱. مودال‌ها، فرم‌ها، اعلان ═════ */
+      .x-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(5, 12, 26, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; overflow-y: auto; }
+      .x-modal.is-open { opacity: 1; visibility: visible; }
+      .x-modal__box { position: relative; width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 28px; border-radius: 26px; background: var(--x-solid); color: var(--x-text); border: 1px solid rgba(212, 175, 55, 0.35); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 0 50px var(--x-glow); transform: translateY(30px) scale(0.95); transition: transform 0.45s var(--x-ease); }
+      .x-modal.is-open .x-modal__box { transform: none; }
+      .x-modal__box--wide { width: min(720px, 100%); }
+      .x-modal h3 { font-size: 1.3rem; font-weight: 900; padding-inline-end: 40px; }
+      .x-modal__x { position: absolute; top: 14px; left: 14px; }
+      .x-form { display: grid; gap: 12px; margin-top: 14px; }
+      .x-form label { display: grid; gap: 4px; font-size: 0.88rem; font-weight: 500; }
+      .x-form .x-err { color: #dc2626; font-size: 0.82rem; min-height: 1.2em; }
+      [data-theme="dark"] .x-form .x-err { color: #fca5a5; }
+      .x-demo { padding: 10px 14px; border-radius: 14px; background: rgba(212, 175, 55, 0.14); color: var(--x-goldtext); font-size: 0.85rem; font-weight: 500; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .x-plans { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 14px; }
+      .x-plan { padding: 18px; border-radius: 18px; border: 1px solid var(--x-line); background: var(--x-card); display: grid; gap: 6px; }
+      .x-plan--pick { border-color: var(--x-gold); box-shadow: 0 0 30px var(--x-glow); }
+      .x-plan strong { font-size: 1.4rem; font-weight: 900; color: var(--x-accent); }
+      .x-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 0; border-bottom: 1px solid var(--x-line); cursor: pointer; }
+      .x-switch input { appearance: none; -webkit-appearance: none; width: 52px; height: 30px; border-radius: 30px; background: var(--x-line); position: relative; cursor: pointer; transition: background 0.25s; flex: none; }
+      .x-switch input::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); transition: transform 0.25s var(--x-ease); }
+      .x-switch input:checked { background: var(--x-em2); }
+      .x-switch input:checked::after { transform: translateX(-22px); }
+      .x-dash { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin-top: 14px; }
+      @media (max-width: 640px) { .x-dash { grid-template-columns: 1fr; } }
+      .x-dash h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 900; }
+      .x-history { margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.88rem; color: var(--x-muted); max-height: 160px; overflow-y: auto; }
+      .x-toast { position: fixed; bottom: 22px; left: 50%; z-index: 150; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 999px; background: var(--x-navy); color: var(--x-cream); border: 1px solid rgba(212, 175, 55, 0.5); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); transform: translate(-50%, 140%); transition: transform 0.45s var(--x-ease); }
+      .x-toast.is-on { transform: translate(-50%, 0); }
+      .x-toast svg { width: 20px; height: 20px; color: var(--x-gold2); flex: none; }
+
+      /* درباره، تماس، حریم خصوصی */
+      .x-values { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+      .x-value { padding: 22px; }
+      .x-value h3 { font-size: 1.1rem; font-weight: 900; margin-top: 8px; }
+      .x-value p { color: var(--x-muted); font-size: 0.92rem; }
+      .x-value svg { width: 34px; height: 34px; color: var(--x-gold); }
+      .x-contact { display: grid; gap: 18px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+      @media (max-width: 860px) { .x-contact { grid-template-columns: 1fr; } }
+      .x-info { padding: 22px; display: grid; gap: 12px; }
+      .x-info li { display: flex; gap: 10px; align-items: center; }
+      .x-info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .x-info svg { width: 20px; height: 20px; color: var(--x-accent); flex: none; }
+      .x-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-badge-ph { display: grid; place-items: center; width: 110px; height: 110px; padding: 8px; border-radius: 16px; border: 2px dashed var(--x-line); text-align: center; font-size: 0.75rem; color: var(--x-muted); }
+      .x-legal { padding: clamp(22px, 4vw, 40px); }
+      .x-legal h2 { font-size: 1.25rem; font-weight: 900; margin-top: 22px; color: var(--x-accent); }
+      .x-legal h2:first-child { margin-top: 0; }
+      .x-legal ul { padding-inline-start: 20px; color: var(--x-muted); }
+      .x-legal p { color: var(--x-muted); }
+
+      /* ═════ ۱۲. پانویس، حرکت کاهش‌یافته ═════ */
+      .x-foot { margin-top: clamp(48px, 8vw, 96px); padding: 28px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: start; }
+      @media (max-width: 820px) { .x-foot { grid-template-columns: 1fr; } }
+      .x-foot nav { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+      .x-foot nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px; color: var(--x-muted); text-decoration: none; font-size: 0.9rem; }
+      .x-foot nav a:hover { color: var(--x-accent); background: var(--x-card); }
+      .x-foot__copy { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--x-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.85rem; color: var(--x-muted); }
+      /* ═════ ۱۳. خوانایی: پس‌زمینه‌ی یکدست پشت متن و رنگ ثابت به‌جای متن گرادیانی ═════ */
+      .x-btn--primary, .x-bubble--user { background-color: var(--x-em); }
+      .x-btn--gold, .x-tag--gold { background-color: #e0b84a; }
+      .x-avatar { background-color: var(--x-gold2); }
+      .x-tag { background: var(--x-tagbg); color: var(--x-tagfg); }
+      .x-tag--gold { background: #e0b84a linear-gradient(120deg, var(--x-gold), var(--x-gold2)); color: var(--x-navy); }
+      .x-chip[aria-pressed="true"], .x-chip.is-active { background: #0b5f58; border-color: #0b5f58; color: #fff; }
+      .x-days .x-chip { transition: transform 0.25s var(--x-ease), border-color 0.25s; }
+      :root:not([data-theme="dark"]) { --x-goldtext: #6f5409; }
+      .x-tag--muted { background: var(--x-line); color: var(--x-muted); }
+      .x-tag--test, [data-theme="dark"] .x-tag--test { background: var(--x-testbg); color: var(--x-testfg); }
+      .x-tag--onthumb { background: rgba(5, 12, 26, 0.55); color: #fff; }
+      .x-demo { background: var(--x-demobg); }
+      .x-lesson.is-current, .x-marja[aria-checked="true"] { background: var(--x-tagbg); }
+      .x-lesson.is-locked .x-lesson__ic { background: var(--x-demobg); }
+      .x-head h2 span, .x-pagehead h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--x-accent); }
+      .x-stat__fig { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--x-accent); }
+      .x-loader__name { background: none; color: var(--x-gold2); }
+      .x-hero { background-color: var(--x-navy2); }
+      .x-hero h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--x-gold2); animation: x-rise 1s var(--x-ease) both; text-shadow: 0 0 36px rgba(212, 175, 55, 0.45); filter: none; }
+      .x-hero__eyebrow { background: rgba(10, 22, 40, 0.6); }
+      .x-hero .x-btn:not(.x-btn--primary):not(.x-btn--gold) { background: rgba(10, 22, 40, 0.55); }
+      .x-course__thumb { background-color: var(--c2, #0b1e3a); }
+      .x-screen { background-color: #0b1e3a; }
+      .x-feat--kids { background-color: #fff6d6; }
+      .x-feat--kids h3 { color: #c7362f; }
+      .kids-theme { background-color: #eaf7ff; }
+      .k-banner__copy { background-color: rgba(255, 255, 255, 0.88); }
+      .k-banner h1 { color: #d63c3c; }
+      .k-modal .x-modal__box h3 { color: #d63c3c; }
+      .k-btn--coral { color: #2b2d42; }
+      /* اهداف لمسی ≥ ۴۴px و مودال بدون کوچک‌نمایی */
+      .x-modal__box, .x-modal.is-open .x-modal__box { transform: translateY(30px); }
+      .x-modal.is-open .x-modal__box { transform: none; }
+      .x-modal__x { width: 46px; height: 46px; }
+      .x-modal .x-btn--sm { min-height: 46px; }
+      .x-btn--sm { min-width: 44px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        .x-reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body class="x-locked">
+    <a class="x-skip" href="#app">پرش به محتوا</a>
+    <!-- لودر کوتاه آغازین -->
+    <div class="x-loader" id="loader" aria-hidden="true">
+      <div>
+        <div class="x-loader__mark"><span class="x-loader__ring"></span><svg class="x-loader__star" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg></div>
+        <p class="x-loader__name">نور</p>
+      </div>
+    </div>
+    <div class="x-pattern" aria-hidden="true"></div>
+    <div class="x-glow x-glow--a" aria-hidden="true"></div>
+    <div class="x-glow x-glow--b" aria-hidden="true"></div>
+    <canvas class="x-bgcanvas" id="bg" aria-hidden="true"></canvas>
+
+    <div class="page" id="top">
+      <!-- ناوبری شیشه‌ای -->
+      <header class="x-nav" id="nav">
+        <a class="x-logo" href="#/home" aria-label="نور، صفحه‌ی اصلی"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg>نور</a>
+        <nav aria-label="منوی اصلی" style="display:contents">
+          <ul class="x-menu" id="menu">
+            <li><a class="x-navlink" href="#/home" data-r="home">صفحه‌ی اصلی</a></li>
+            <li><a class="x-navlink" href="#/courses" data-r="courses">آموزش قرآن و معارف</a></li>
+            <li><a class="x-navlink" href="#/ahkam" data-r="ahkam">پرسش و پاسخ احکام</a></li>
+            <li><a class="x-navlink" href="#/kids" data-r="kids">بخش کودکان</a></li>
+            <li><a class="x-navlink" href="#/about" data-r="about">درباره‌ی ما / تماس با ما</a></li>
+            <li class="x-menu__fs"><span>اندازه‌ی متن</span>
+              <div class="x-fs" role="group" aria-label="اندازه‌ی متن">
+                <button type="button" data-fs="-1" aria-label="کوچک‌کردن متن">A−</button>
+                <button type="button" data-fs="0" aria-label="اندازه‌ی عادی متن">A</button>
+                <button type="button" data-fs="1" aria-label="بزرگ‌کردن متن">A+</button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <div class="x-tools">
+          <div class="x-fs" role="group" aria-label="اندازه‌ی متن">
+            <button type="button" data-fs="-1" aria-label="کوچک‌کردن متن">A−</button>
+            <button type="button" data-fs="0" aria-label="اندازه‌ی عادی متن">A</button>
+            <button type="button" data-fs="1" aria-label="بزرگ‌کردن متن">A+</button>
+          </div>
+          <button class="x-ibtn" type="button" id="theme-toggle" aria-label="حالت تاریک" aria-pressed="false"></button>
+          <button class="x-btn x-btn--sm x-btn--primary" type="button" id="auth-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="auth-label">ورود / ثبت‌نام</span></button>
+          <button class="x-ibtn x-burger" type="button" id="burger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </header>
+
+      <main class="main" id="app" tabindex="-1">
+        <!-- ═════ نمای ۱: صفحه‌ی اصلی (#/home) ═════ -->
+        <section class="x-view" data-view="home" hidden>
+          <div class="x-hero">
+            <img class="x-hero__img" src="hero.jpg" alt="" />
+            <div class="x-hero__copy">
+              <p class="x-hero__eyebrow">به نام خداوند نور</p>
+              <h1>نور</h1>
+              <p class="x-hero__sub">آموزش قرآن، احکام و معارف برای همه‌ی خانواده</p>
+              <p class="x-typer" aria-live="off"><b id="typer">آموزش روخوانی و تجوید</b><i aria-hidden="true"></i></p>
+              <div class="x-hero__btns">
+                <a class="x-btn x-btn--gold" href="#/courses">شروع یادگیری</a>
+                <a class="x-btn" href="#/ahkam">پرسیدن سؤال شرعی</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="x-card x-datebar x-reveal" aria-label="تاریخ امروز">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+              <p><small>تاریخ شمسی</small><strong id="date-shamsi">—</strong></p>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+              <p><small>تاریخ قمری</small><strong id="date-hijri">—</strong></p>
+            </div>
+            <p class="x-small">تاریخ قمری ممکن است با رؤیت هلال یک روز اختلاف داشته باشد</p>
+          </div>
+
+          <article class="x-card x-daily x-reveal" id="daily" aria-labelledby="daily-h">
+            <div class="x-daily__top"><span class="x-tag" id="daily-day">امروز</span><span id="daily-badge"></span></div>
+            <h2 id="daily-h">دعا، زیارت و ذکر امروز</h2>
+            <p class="x-daily__title" id="daily-title"></p>
+            <p class="x-daily__desc" id="daily-desc"></p>
+            <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
+            <p class="x-arabic" id="daily-ar" lang="ar"></p>
+            <p class="x-daily__fa" id="daily-fa"></p>
+            <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
+            <div class="x-daily__meta" id="daily-meta"></div>
+            <div id="daily-audio"></div>
+            <div class="x-days" role="tablist" aria-label="روزهای دیگر هفته" id="daily-days"></div>
+          </article>
+
+          <section class="x-section" aria-labelledby="feat-h">
+            <div class="x-head x-reveal">
+              <p class="x-head__eyebrow">بخش‌های نور</p>
+              <h2 id="feat-h">سه راه برای <span>نزدیک‌تر شدن</span></h2>
+            </div>
+            <div class="x-feats">
+              <a class="x-card x-feat x-tilt x-reveal" href="#/courses">
+                <span class="x-feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg></span>
+                <h3>آموزش قرآن و معارف</h3>
+                <p>روخوانی، تجوید، حفظ و تدبر، و دوره‌های نماز، اخلاق و سیره؛ قدم‌به‌قدم و با مدرس.</p>
+                <span class="x-feat__go">مشاهده‌ی دوره‌ها <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
+              </a>
+              <a class="x-card x-feat x-feat--gold x-tilt x-reveal" href="#/ahkam" style="--d: 0.1s">
+                <span class="x-feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg></span>
+                <h3>پرسش و پاسخ احکام</h3>
+                <p>پاسخ‌ها فقط از بانک تأییدشده و بر اساس مرجع تقلید خودتان، همراه با منبع.</p>
+                <span class="x-feat__go">پرسیدن سؤال <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
+              </a>
+              <a class="x-card x-feat x-feat--kids x-tilt x-reveal" href="#/kids" style="--d: 0.2s">
+                <img src="kids-hero.jpg" alt="مسجد کارتونی با ماه خندان، رنگین‌کمان و شتر" loading="lazy" />
+                <div>
+                  <h3>دنیای شاد کودکان</h3>
+                  <p>قصه‌ی پیامبران، رنگ‌آمیزی و بازی‌های آموزشی؛ امن و بدون تبلیغ.</p>
+                  <span class="x-feat__go">بزن بریم! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <section class="x-section" aria-labelledby="free-h">
+            <div class="x-head x-reveal">
+              <p class="x-head__eyebrow">رایگان شروع کنید</p>
+              <h2 id="free-h">دوره‌های <span>رایگان برجسته</span></h2>
+            </div>
+            <div class="x-grid" id="featured"></div>
+          </section>
+
+          <section class="x-section" aria-labelledby="why-h">
+            <div class="x-head x-reveal">
+              <p class="x-head__eyebrow">اعتماد</p>
+              <h2 id="why-h">چرا <span>نور</span>؟</h2>
+              <p>مدرسان باتجربه، محتوای دقیق و فضایی آرام برای یادگیری.</p>
+            </div>
+            <div class="x-grid" id="teachers"></div>
+            <!-- مقادیر شمارنده‌ها نمونه (placeholder) هستند؛ بعداً با آمار واقعی جایگزین شوند -->
+            <div class="x-stats">
+              <div class="x-card x-stat x-reveal"><span class="x-stat__fig" data-to="20">+۰</span><span class="x-stat__label">دوره</span></div>
+              <div class="x-card x-stat x-reveal" style="--d: 0.1s"><span class="x-stat__fig" data-to="1000">+۰</span><span class="x-stat__label">قرآن‌آموز</span></div>
+              <div class="x-card x-stat x-reveal" style="--d: 0.2s"><span class="x-stat__fig" data-to="5">+۰</span><span class="x-stat__label">مدرس</span></div>
+            </div>
+            <p class="x-card x-blurb x-reveal">«نور» خانه‌ای آرام برای انس با قرآن و معارف اهل‌بیت (ع) است؛ برای بزرگ‌ترها، نوجوانان و کودکان. همه‌چیز بدون تبلیغ، با احترام و با دقت در منبع.</p>
+          </section>
+        </section>
+
+        <!-- ═════ نمای ۲: دوره‌ها (#/courses) ═════ -->
+        <section class="x-view" data-view="courses" hidden>
+          <div class="x-card x-pagehead">
+            <p class="x-head__eyebrow">آموزش قرآن و معارف</p>
+            <h1>دوره‌های <span>آموزشی</span></h1>
+            <p>دوره را بر اساس موضوع و سطح انتخاب کنید. درس اول همه‌ی دوره‌ها رایگان است.</p>
+          </div>
+          <div class="x-card x-filters" role="search">
+            <div class="x-filters__row">
+              <div class="x-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="x-input" type="search" id="c-search" placeholder="جست‌وجوی دوره…" aria-label="جست‌وجوی دوره" /></div>
+            </div>
+            <div class="x-filters__row" role="group" aria-label="دسته‌بندی" id="c-cats"></div>
+            <div class="x-filters__row" role="group" aria-label="زیرشاخه‌ی معارف" id="c-subs" hidden></div>
+            <div class="x-filters__row" role="group" aria-label="سطح" id="c-levels"></div>
+          </div>
+          <div class="x-grid" id="course-grid"></div>
+          <p class="x-empty" id="c-empty">دوره‌ای با این فیلترها پیدا نشد.</p>
+        </section>
+
+        <!-- ═════ نمای ۲ب: صفحه‌ی دوره (#/course/<id>) ═════ -->
+        <section class="x-view" data-view="course" hidden>
+          <a class="x-back" href="#/courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>همه‌ی دوره‌ها</a>
+          <div id="course-page"></div>
+        </section>
+
+        <!-- ═════ نمای ۳: پرسش و پاسخ احکام (#/ahkam) ═════ -->
+        <section class="x-view" data-view="ahkam" hidden>
+          <div class="x-card x-pagehead">
+            <p class="x-head__eyebrow">پرسش و پاسخ احکام</p>
+            <h1>احکام بر اساس <span>مرجع تقلید شما</span></h1>
+            <p>پاسخ‌ها فقط از بانک پرسش‌وپاسخ سایت نمایش داده می‌شود؛ هیچ پاسخی ساخته نمی‌شود.</p>
+          </div>
+          <div class="x-card x-notice">
+            <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>پیش از پرسیدن بخوانید</h2>
+            <ul>
+              <li>اول مرجع تقلید خود را انتخاب کنید؛ پاسخ‌ها فقط از بانک همان مرجع می‌آید.</li>
+              <li>هر پاسخ نام مرجع و منبع (کتاب و شماره‌ی مسئله) را نشان می‌دهد.</li>
+              <li>اگر پاسخی در بانک نباشد، «پاسخ قطعی ندارم» می‌بینید و به دفتر رسمی مرجع راهنمایی می‌شوید.</li>
+              <li>سؤال‌های مشاوره‌ی خانوادگی و روانی اینجا پاسخ داده نمی‌شود.</li>
+            </ul>
+          </div>
+          <div class="x-card x-notice" style="margin-top: 16px; border-inline-start-color: var(--x-em2)">
+            <h2><span class="x-tag">گام ۱</span> مرجع تقلید خود را انتخاب کنید</h2>
+            <div class="x-maraje" role="radiogroup" aria-label="مرجع تقلید" id="maraje"></div>
+          </div>
+          <div class="x-card x-chat is-disabled" id="chat">
+            <div class="x-chat__head">
+              <p><strong>گام ۲: پرسش</strong> <span class="x-muted x-small" id="chat-marja">— ابتدا مرجع را انتخاب کنید</span></p>
+              <button class="x-btn x-btn--sm" type="button" id="change-marja" hidden>تغییر مرجع</button>
+            </div>
+            <div class="x-chat__log" id="chat-log" aria-live="polite" role="log"></div>
+            <div class="x-suggest" id="chat-suggest" aria-label="پرسش‌های پیشنهادی"></div>
+            <form class="x-chat__form" id="chat-form">
+              <label class="x-sr" for="chat-input">پرسش شرعی</label>
+              <input class="x-input" id="chat-input" type="text" autocomplete="off" placeholder="پرسش خود را بنویسید…" disabled />
+              <button class="x-btn x-btn--primary" type="submit" disabled id="chat-send">ارسال</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ═════ نمای ۴: کودکان (#/kids) — پوسته‌ی کاملاً جدا ═════ -->
+        <section class="x-view" data-view="kids" hidden>
+          <div class="kids-theme" id="kids">
+            <svg class="k-cloud" style="top: 14px; right: 6%; width: 120px" viewBox="0 0 120 60" aria-hidden="true"><path fill="currentColor" d="M30 55a22 22 0 0 1 2-44 28 28 0 0 1 52 4 20 20 0 0 1 6 40z"/></svg>
+            <svg class="k-cloud" style="top: 44%; left: 3%; width: 90px; animation-delay: -6s" viewBox="0 0 120 60" aria-hidden="true"><path fill="currentColor" d="M30 55a22 22 0 0 1 2-44 28 28 0 0 1 52 4 20 20 0 0 1 6 40z"/></svg>
+            <svg class="k-star" style="top: 30px; left: 18%; width: 34px" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 7 7 .6-5.3 4.6 1.6 7.3L12 17.8 5.7 21.5l1.6-7.3L2 9.6 9 9z"/></svg>
+            <svg class="k-star" style="bottom: 120px; right: 4%; width: 26px; animation-delay: -1s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 7 7 .6-5.3 4.6 1.6 7.3L12 17.8 5.7 21.5l1.6-7.3L2 9.6 9 9z"/></svg>
+            <div class="k-banner">
+              <img src="kids-hero.jpg" alt="مسجد کارتونی شاد با ماه خندان، رنگین‌کمان و شتر" />
+              <div class="k-banner__copy">
+                <h1>دنیای شاد کودکان</h1>
+                <p>قصه، بازی و رنگ‌آمیزی برای بچه‌های مهربان</p>
+              </div>
+            </div>
+            <div class="k-bar">
+              <div class="k-ages" role="group" aria-label="گروه سنی" id="k-ages"></div>
+              <button class="k-btn k-btn--parent" type="button" id="parent-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>بخش والدین</button>
+            </div>
+            <div id="k-content"></div>
+            <p class="k-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>امنیت و حریم کودک اولویت اول ماست. اینجا تبلیغ، گفت‌وگوی آزاد و پیوند به بیرون وجود ندارد و هیچ اطلاعاتی از کودک ثبت نمی‌شود.</p>
+          </div>
+        </section>
+
+        <!-- ═════ نمای ۵: درباره‌ی ما و تماس (#/about، #/contact) ═════ -->
+        <section class="x-view" data-view="about" hidden>
+          <div class="x-card x-pagehead">
+            <p class="x-head__eyebrow">درباره‌ی ما</p>
+            <h1>نوری برای <span>همه‌ی خانواده</span></h1>
+            <p>«نور» با این آرزو ساخته شد که یادگیری قرآن و معارف دینی برای هر خانه‌ای ساده، آرام و قابل اعتماد باشد. ما می‌کوشیم با احترام به مخاطب و دقت در منبع، از نخستین آشنایی کودکان با قصه‌های قرآن تا تدبر بزرگ‌ترها در آیات، همراه شما باشیم.</p>
+          </div>
+          <div class="x-values" style="margin-top: 18px">
+            <div class="x-card x-value x-tilt x-reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><h3>امانت‌داری در منبع</h3><p>هر متن و پاسخ با منبع روشن؛ چیزی ساخته و افزوده نمی‌شود.</p></div>
+            <div class="x-card x-value x-tilt x-reveal" style="--d: 0.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>مهربانی و احترام</h3><p>فضایی آرام، بی‌قضاوت و مناسب همه‌ی سنین.</p></div>
+            <div class="x-card x-value x-tilt x-reveal" style="--d: 0.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><h3>حریم خصوصی</h3><p>بدون تبلیغ و بدون جمع‌آوری داده از کودکان.</p></div>
+            <div class="x-card x-value x-tilt x-reveal" style="--d: 0.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>یادگیری پیوسته</h3><p>دوره‌های کوتاه و منظم، با ثبت پیشرفت.</p></div>
+          </div>
+
+          <section class="x-section" id="contact" aria-labelledby="contact-h">
+            <div class="x-head x-reveal">
+              <p class="x-head__eyebrow">تماس با ما</p>
+              <h2 id="contact-h">با ما <span>در ارتباط باشید</span></h2>
+            </div>
+            <div class="x-contact">
+              <form class="x-card x-form x-reveal" id="contact-form" novalidate style="padding: 24px; margin-top: 0">
+                <p class="x-demo">فرم نمایشی است؛ پیامی ارسال یا ذخیره نمی‌شود.</p>
+                <label>نام<input class="x-input" name="name" autocomplete="name" required /></label>
+                <label>ایمیل<input class="x-input" name="email" type="email" autocomplete="email" dir="ltr" required /></label>
+                <label>پیام<textarea class="x-input" name="msg" required></textarea></label>
+                <p class="x-err" id="contact-err" role="alert"></p>
+                <button class="x-btn x-btn--primary" type="submit">ارسال پیام</button>
+              </form>
+              <div class="x-card x-info x-reveal" style="--d: 0.1s">
+                <h3 style="font-weight: 900">راه‌های ارتباطی</h3>
+                <ul id="contact-info"></ul>
+                <p class="x-small x-muted">نمادهای اعتماد</p>
+                <div class="x-badges">
+                  <div class="x-badge-ph">جای نماد اعتماد الکترونیکی (اینماد)</div>
+                  <div class="x-badge-ph">جای نشان ساماندهی</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ═════ نمای ۵ب: قوانین و حریم خصوصی (#/privacy) ═════ -->
+        <section class="x-view" data-view="privacy" hidden>
+          <div class="x-card x-pagehead">
+            <p class="x-head__eyebrow">شفافیت</p>
+            <h1>قوانین و <span>حریم خصوصی</span></h1>
+            <p>آخرین به‌روزرسانی: ۱۴۰۵</p>
+          </div>
+          <article class="x-card x-legal" style="margin-top: 18px">
+            <h2>قوانین استفاده</h2>
+            <ul>
+              <li>محتوای سایت برای آموزش است و استفاده‌ی تجاری بدون اجازه مجاز نیست.</li>
+              <li>حساب کاربری شخصی است؛ از گذاشتن آن در اختیار دیگران خودداری کنید.</li>
+              <li>خرید دوره و اشتراک در این نسخه نمایشی است و پولی دریافت نمی‌شود.</li>
+            </ul>
+            <h2>حریم خصوصی</h2>
+            <p>در این نسخه هیچ اطلاعاتی به سرور ارسال نمی‌شود. نام، ایمیل و پیشرفت دوره فقط در حافظه‌ی همین مرورگر می‌ماند و با بستن صفحه پاک می‌شود. سایت تبلیغ ندارد و از ابزارهای ردیابی تبلیغاتی استفاده نمی‌کند.</p>
+            <h2>حریم خصوصی کودکان</h2>
+            <ul>
+              <li>از کودکان هیچ اطلاعاتی گرفته یا ذخیره نمی‌شود.</li>
+              <li>بخش کودکان تبلیغ، گفت‌وگوی آزاد و پیوند به سایت‌های دیگر ندارد.</li>
+              <li>تنظیمات بخش کودکان فقط با رمز والدین تغییر می‌کند.</li>
+            </ul>
+            <h2>درباره‌ی پاسخ‌های احکام</h2>
+            <p>پاسخ‌های بخش احکام فقط از بانک پرسش‌وپاسخ سایت و با ذکر منبع نمایش داده می‌شود و جایگزین استفتا از دفتر مرجع تقلید نیست. داده‌های فعلی آزمایشی‌اند و باید پیش از انتشار با رساله‌ی رسمی هر مرجع جایگزین و تأیید شوند. برای مسائل خاص، مستقیماً با دفتر رسمی مرجع خود تماس بگیرید.</p>
+          </article>
+        </section>
+      </main>
+      <!-- ═════ پانویس ═════ -->
+      <footer class="x-card x-foot">
+        <div>
+          <a class="x-logo" href="#/home" style="padding: 0"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="5" fill="currentColor"/></svg>نور</a>
+          <p class="x-muted x-small">آموزش قرآن، احکام و معارف برای همه‌ی خانواده. بدون تبلیغ.</p>
+        </div>
+        <nav aria-label="پیوندهای پانویس">
+          <a href="#/home">صفحه‌ی اصلی</a><a href="#/courses">آموزش قرآن و معارف</a><a href="#/ahkam">پرسش و پاسخ احکام</a><a href="#/kids">بخش کودکان</a><a href="#/about">درباره‌ی ما</a><a href="#/contact">تماس با ما</a><a href="#/privacy">قوانین و حریم خصوصی</a>
+        </nav>
+        <div class="x-badges">
+          <div class="x-badge-ph" style="width: 88px; height: 88px">اینماد</div>
+          <div class="x-badge-ph" style="width: 88px; height: 88px">ساماندهی</div>
+        </div>
+        <div class="x-foot__copy">
+          <p>© ۱۴۰۵ نور — تمامی حقوق محفوظ است</p>
+          <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ═════ مودال‌ها ═════ -->
+    <!-- ورود / ثبت‌نام (نمایشی، در حافظه) -->
+    <div class="x-modal" id="m-auth" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="x-modal__box">
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="auth-title">ورود به نور</h3>
+        <div class="x-row" role="tablist" style="margin-top: 12px">
+          <button class="x-chip is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">ورود</button>
+          <button class="x-chip" type="button" role="tab" aria-selected="false" data-auth-tab="register">ثبت‌نام</button>
+        </div>
+        <form class="x-form" id="auth-form" novalidate>
+          <p class="x-demo">نسخه‌ی نمایشی: اطلاعات فقط در حافظه‌ی همین صفحه می‌ماند و به جایی ارسال نمی‌شود.</p>
+          <label data-reg hidden>نام<input class="x-input" name="name" autocomplete="name" /></label>
+          <label>ایمیل<input class="x-input" name="email" type="email" autocomplete="email" dir="ltr" /></label>
+          <label>رمز عبور<input class="x-input" name="password" type="password" autocomplete="current-password" dir="ltr" /></label>
+          <p class="x-err" id="auth-err" role="alert"></p>
+          <button class="x-btn x-btn--primary" type="submit" id="auth-submit">ورود</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- پروفایل من -->
+    <div class="x-modal" id="m-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="x-modal__box x-modal__box--wide">
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="profile-title">پروفایل من</h3>
+        <div id="profile-body"></div>
+        <div class="x-row"><button class="x-btn x-btn--sm" type="button" id="logout-btn">خروج از حساب</button></div>
+      </div>
+    </div>
+
+    <!-- خرید درس قفل‌شده -->
+    <div class="x-modal" id="m-pricing" role="dialog" aria-modal="true" aria-labelledby="pricing-title">
+      <div class="x-modal__box x-modal__box--wide">
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="pricing-title">باز کردن درس‌های این دوره</h3>
+        <p class="x-muted" id="pricing-sub"></p>
+        <div class="x-plans" id="pricing-plans"></div>
+        <p class="x-demo" style="margin-top: 14px">پرداخت نمایشی است و هیچ مبلغی کسر نمی‌شود.</p>
+      </div>
+    </div>
+
+    <!-- مودال عمومی بخش کودکان (قصه، کتاب صوتی، انیمیشن، رنگ‌آمیزی، بازی) -->
+    <div class="x-modal k-modal" id="m-kids" role="dialog" aria-modal="true" aria-labelledby="kids-title">
+      <div class="x-modal__box x-modal__box--wide">
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن" style="color: #2b2d42; border-color: #d7d9e6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="kids-title"></h3>
+        <div id="kids-body"></div>
+      </div>
+    </div>
+
+    <!-- ورود والدین -->
+    <div class="x-modal" id="m-parent" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+      <form class="x-modal__box" id="parent-form" novalidate>
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="parent-title">ورود والدین</h3>
+        <p class="x-muted">برای تغییر تنظیمات بخش کودکان، رمز والدین را وارد کنید.</p>
+        <div class="x-form">
+          <label>رمز والدین<input class="x-input" type="password" id="parent-pass" autocomplete="off" dir="ltr" /></label>
+          <p class="x-err" id="parent-err" role="alert"></p>
+          <button class="x-btn x-btn--primary" type="submit">ورود</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- داشبورد والدین -->
+    <div class="x-modal" id="m-dash" role="dialog" aria-modal="true" aria-labelledby="dash-title">
+      <div class="x-modal__box x-modal__box--wide">
+        <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 id="dash-title">داشبورد والدین</h3>
+        <p class="x-muted x-small">تغییرها فوراً روی بخش کودکان اعمال می‌شود.</p>
+        <div class="x-dash">
+          <div><h4>محتوای قابل نمایش</h4><div id="dash-types"></div></div>
+          <div><h4>گروه‌های سنی</h4><div id="dash-ages"></div>
+            <h4 style="margin-top: 16px">سقف زمان روزانه (نمایشی)</h4>
+            <select class="x-input" id="dash-limit" aria-label="سقف زمان روزانه">
+              <option value="0">بدون محدودیت</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option>
+            </select>
+            <p class="x-small x-muted" id="dash-used"></p>
+          </div>
+        </div>
+        <h4 style="margin: 18px 0 0; font-weight: 900">تاریخچه‌ی بازدید در این نشست</h4>
+        <ol class="x-history" id="dash-history"></ol>
+        <p class="x-demo" style="margin-top: 14px">امنیت و حریم کودک اولویت اول ماست؛ این تاریخچه فقط در همین صفحه است و جایی ذخیره نمی‌شود.</p>
+        <div class="x-row"><button class="x-btn x-btn--sm" type="button" id="dash-lock">قفل کردن و خروج</button></div>
+      </div>
+    </div>
+
+    <div class="x-toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="toast-text"></span></div>
+    <canvas class="k-confetti" id="confetti" aria-hidden="true"></canvas>
+    <script src="hark.js"></script>
+    <!-- ═══════════════════════════════════════════════════════════
+         بلوک‌های داده (JSON). در میزبانی واقعی هرکدام را در /data/<name>.json بگذارید.
+         DataLoader اول فایل /data را می‌خواند و اگر نبود، از همین بلوک‌ها استفاده می‌کند.
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- پیکربندی سایت: این مقادیر نمونه‌اند و باید جایگزین شوند (REPLACE ME) -->
+    <script>
+      var SITE_CONFIG = {
+        email: "info@example.ir",            /* جایگزین شود */
+        phone: "۰۲۱-۰۰۰۰۰۰۰۰",               /* جایگزین شود */
+        address: "نشانی دفتر — جایگزین شود",  /* جایگزین شود */
+        socials: [                            /* نام شبکه و نشانی صفحه — جایگزین شود */
+          { name: "ایتا", handle: "@example" },
+          { name: "بله", handle: "@example" }
+        ]
+      };
+    </script>
+
+    <!-- دعا/زیارت/ذکر ایام هفته — فقط همین ۷ مورد. audio: مسیر فایل صوتی یا null -->
+    <script type="application/json" id="data-duas">
+      [
+        { "day": "saturday", "title": "شنبه", "ziyarat": "زیارت پیامبر اکرم (ص)", "zikr_arabic": "يا رَبَّ الْعالَمِينَ", "zikr_persian": "ای پروردگار جهانیان", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "sunday", "title": "یکشنبه", "ziyarat": "زیارت امیرالمؤمنین علی (ع) و حضرت فاطمه زهرا (س)", "zikr_arabic": "يا ذَا الْجَلالِ وَ الْإِكْرامِ", "zikr_persian": "ای صاحب شکوه و بزرگواری", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "monday", "title": "دوشنبه", "ziyarat": "زیارت امام حسن (ع) و امام حسین (ع)", "zikr_arabic": "يا قاضِيَ الْحاجاتِ", "zikr_persian": "ای برآورنده‌ی حاجت‌ها", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "tuesday", "title": "سه‌شنبه", "ziyarat": "زیارت امام سجاد، امام باقر و امام صادق (ع)", "zikr_arabic": "يا أَرْحَمَ الرّاحِمِينَ", "zikr_persian": "ای مهربان‌ترین مهربانان", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "wednesday", "title": "چهارشنبه", "ziyarat": "زیارت امام کاظم، امام رضا، امام جواد و امام هادی (ع)", "zikr_arabic": "يا حَيُّ يا قَيُّومُ", "zikr_persian": "ای زنده، ای پاینده", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "thursday", "title": "پنجشنبه", "ziyarat": "زیارت امام حسن عسکری (ع)", "zikr_arabic": "لا إِلٰهَ إِلَّا اللهُ الْمَلِكُ الْحَقُّ الْمُبِينُ", "zikr_persian": "معبودی جز خدا نیست، فرمانروای حق و آشکار", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null },
+        { "day": "friday", "title": "جمعه", "ziyarat": "زیارت امام زمان (عج)", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ وَ عَجِّلْ فَرَجَهُمْ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست و در فرجشان شتاب کن", "zikr_count": "۱۰۰ مرتبه", "source": "مفاتیح‌الجنان، بخش زیارات و اذکار ایام هفته", "audio": null }
+      ]
+    </script>
+
+    <!-- مناسبت‌ها.
+         Schema: {"type":"hijri_month"|"hijri_date"|"shamsi_date","month":عدد ماه,"day":عدد روز یا null,
+                  "title","description","zikr_arabic","zikr_persian","source","audio":null}
+         اولویت: hijri_date > shamsi_date > hijri_month > ذکر روز هفته.
+         افزودن ولادت‌ها و شهادت‌ها: یک مورد {"type":"hijri_date","month":ماه قمری,"day":روز,...} اضافه کنید؛
+         برای مناسبت‌های شمسی {"type":"shamsi_date","month":ماه شمسی,"day":روز,...}.
+         فقط متن‌های عربی معتبر و منبع‌دار وارد کنید. -->
+    <script type="application/json" id="data-occasions">
+      [
+        { "type": "hijri_month", "month": 7, "day": null, "title": "ماه رجب", "description": "ماه استغفار و آمادگی برای ماه‌های شعبان و رمضان.", "zikr_arabic": "أَسْتَغْفِرُ اللهَ وَ أَسْأَلُهُ التَّوْبَةَ", "zikr_persian": "از خدا آمرزش می‌خواهم و توبه را از او درخواست می‌کنم", "source": "مفاتیح‌الجنان، اعمال ماه رجب", "audio": null },
+        { "type": "hijri_month", "month": 8, "day": null, "title": "ماه شعبان", "description": "ماه پیامبر اکرم (ص)؛ فرصت فرستادن صلوات بسیار.", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست", "source": "مفاتیح‌الجنان، اعمال ماه شعبان", "audio": null },
+        { "type": "hijri_month", "month": 9, "day": null, "title": "ماه مبارک رمضان", "description": "ماه مهمانی خدا و بهار قرآن.", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست", "source": "مفاتیح‌الجنان، اعمال ماه مبارک رمضان", "audio": null },
+        { "type": "hijri_date", "month": 7, "day": 13, "title": "ولادت امام علی (ع)", "description": "سالروز ولادت امیرالمؤمنین علی (ع) مبارک باد.", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست", "source": "مفاتیح‌الجنان", "audio": null }
+      ]
+    </script>
+
+    <!-- دوره‌ها. اولین درس هر دوره همیشه free:true است. price به تومان (فقط دوره‌های غیررایگان) -->
+    <script type="application/json" id="data-courses">
+      [
+        { "id": "rokhani-1", "title": "روخوانی قرآن از صفر", "description": "آشنایی با حروف، حرکات و خواندن روان کلمات قرآنی برای شروع.", "category": "rokhani", "subcategory": null, "level": "beginner", "teacherId": "t1", "duration": "۶ ساعت", "isFree": true, "price": 0,
+          "lessons": [ { "id": "l1", "title": "آشنایی با حروف الفبای قرآنی", "duration": "۱۴ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "حرکات: فتحه، کسره، ضمه", "duration": "۱۸ دقیقه", "videoUrl": null, "free": true }, { "id": "l3", "title": "سکون و تشدید", "duration": "۱۶ دقیقه", "videoUrl": null, "free": true }, { "id": "l4", "title": "تنوین و حروف مدّ", "duration": "۲۰ دقیقه", "videoUrl": null, "free": true }, { "id": "l5", "title": "تمرین خواندن سوره‌های کوتاه", "duration": "۲۵ دقیقه", "videoUrl": null, "free": true } ] },
+        { "id": "tajvid-1", "title": "تجوید مقدماتی: مخارج حروف", "description": "تلفظ درست حروف و صفات آن‌ها، با تمرین شنیداری.", "category": "tajvid", "subcategory": null, "level": "beginner", "teacherId": "t2", "duration": "۴ ساعت", "isFree": true, "price": 0,
+          "lessons": [ { "id": "l1", "title": "تجوید چیست و چرا مهم است؟", "duration": "۱۰ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "حروف حلقی", "duration": "۱۷ دقیقه", "videoUrl": null, "free": true }, { "id": "l3", "title": "حروف زبانی و لبی", "duration": "۱۹ دقیقه", "videoUrl": null, "free": true }, { "id": "l4", "title": "تمرین و جمع‌بندی", "duration": "۲۲ دقیقه", "videoUrl": null, "free": true } ] },
+        { "id": "tajvid-2", "title": "تجوید پیشرفته: وقف و ابتدا", "description": "قواعد وقف، ابتدا و احکام نون ساکن برای قرائت دقیق.", "category": "tajvid", "subcategory": null, "level": "advanced", "teacherId": "t2", "duration": "۸ ساعت", "isFree": false, "price": 390000,
+          "lessons": [ { "id": "l1", "title": "مقدمه‌ی وقف و ابتدا", "duration": "۱۵ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "انواع وقف", "duration": "۲۲ دقیقه", "videoUrl": null, "free": false }, { "id": "l3", "title": "علامت‌های وقف در مصحف", "duration": "۲۰ دقیقه", "videoUrl": null, "free": false }, { "id": "l4", "title": "احکام نون ساکن و تنوین", "duration": "۲۶ دقیقه", "videoUrl": null, "free": false }, { "id": "l5", "title": "ادغام، اقلاب و اخفا", "duration": "۲۴ دقیقه", "videoUrl": null, "free": false }, { "id": "l6", "title": "قرائت نمونه و تحلیل", "duration": "۳۰ دقیقه", "videoUrl": null, "free": false } ] },
+        { "id": "hefz-30", "title": "حفظ جزء سی", "description": "روش گام‌به‌گام حفظ و مرور سوره‌های جزء سی، با برنامه‌ی روزانه.", "category": "hefz", "subcategory": null, "level": "intermediate", "teacherId": "t3", "duration": "۱۰ ساعت", "isFree": false, "price": 350000,
+          "lessons": [ { "id": "l1", "title": "روش‌های حفظ پایدار", "duration": "۱۸ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "برنامه‌ی مرور روزانه", "duration": "۱۵ دقیقه", "videoUrl": null, "free": false }, { "id": "l3", "title": "حفظ سوره‌های کوتاه پایانی", "duration": "۲۸ دقیقه", "videoUrl": null, "free": false }, { "id": "l4", "title": "حفظ سوره‌های بلندتر جزء", "duration": "۳۲ دقیقه", "videoUrl": null, "free": false }, { "id": "l5", "title": "آزمون و تثبیت", "duration": "۲۰ دقیقه", "videoUrl": null, "free": false } ] },
+        { "id": "tadabor-1", "title": "تدبر در سوره‌های کوتاه", "description": "تأمل در پیام سوره‌های کوتاه و پیوند آن با زندگی روزمره.", "category": "hefz", "subcategory": null, "level": "beginner", "teacherId": "t3", "duration": "۳ ساعت", "isFree": true, "price": 0,
+          "lessons": [ { "id": "l1", "title": "تدبر یعنی چه؟", "duration": "۱۲ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "سوره‌ی حمد", "duration": "۲۰ دقیقه", "videoUrl": null, "free": true }, { "id": "l3", "title": "سوره‌ی توحید", "duration": "۱۸ دقیقه", "videoUrl": null, "free": true }, { "id": "l4", "title": "سوره‌ی عصر", "duration": "۱۶ دقیقه", "videoUrl": null, "free": true } ] },
+        { "id": "namaz-1", "title": "آموزش نماز برای نوجوانان", "description": "از وضو تا سلام نماز، ساده و تصویری برای نوجوانان.", "category": "maaref", "subcategory": "namaz", "level": "beginner", "teacherId": "t1", "duration": "۳ ساعت", "isFree": false, "price": 190000,
+          "lessons": [ { "id": "l1", "title": "چرا نماز می‌خوانیم؟", "duration": "۱۰ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "آموزش وضو", "duration": "۱۴ دقیقه", "videoUrl": null, "free": false }, { "id": "l3", "title": "اجزای نماز", "duration": "۱۸ دقیقه", "videoUrl": null, "free": false }, { "id": "l4", "title": "نماز با حضور قلب", "duration": "۱۵ دقیقه", "videoUrl": null, "free": false } ] },
+        { "id": "akhlagh-1", "title": "اخلاق در خانواده", "description": "مهربانی، احترام و گفت‌وگوی خوب در خانه، در پرتو آموزه‌های اهل‌بیت (ع).", "category": "maaref", "subcategory": "akhlagh", "level": "intermediate", "teacherId": "t2", "duration": "۵ ساعت", "isFree": false, "price": 250000,
+          "lessons": [ { "id": "l1", "title": "خانه، نخستین مدرسه", "duration": "۱۶ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "احترام به پدر و مادر", "duration": "۲۰ دقیقه", "videoUrl": null, "free": false }, { "id": "l3", "title": "مهربانی با همسر و فرزند", "duration": "۲۲ دقیقه", "videoUrl": null, "free": false }, { "id": "l4", "title": "مدیریت خشم", "duration": "۱۸ دقیقه", "videoUrl": null, "free": false }, { "id": "l5", "title": "صله‌ی رحم", "duration": "۱۵ دقیقه", "videoUrl": null, "free": false } ] },
+        { "id": "sire-1", "title": "سیره‌ی پیامبر اکرم (ص)", "description": "مروری بر زندگی و رفتار پیامبر رحمت، از کودکی تا رحلت.", "category": "maaref", "subcategory": "sire", "level": "advanced", "teacherId": "t3", "duration": "۷ ساعت", "isFree": false, "price": 320000,
+          "lessons": [ { "id": "l1", "title": "مکه پیش از بعثت", "duration": "۲۰ دقیقه", "videoUrl": null, "free": true }, { "id": "l2", "title": "بعثت و دعوت آشکار", "duration": "۲۴ دقیقه", "videoUrl": null, "free": false }, { "id": "l3", "title": "هجرت به مدینه", "duration": "۲۲ دقیقه", "videoUrl": null, "free": false }, { "id": "l4", "title": "اخلاق پیامبر با مردم", "duration": "۲۶ دقیقه", "videoUrl": null, "free": false }, { "id": "l5", "title": "واپسین سال‌ها", "duration": "۲۰ دقیقه", "videoUrl": null, "free": false } ] }
+      ]
+    </script>
+
+    <!-- مدرسان (نام‌ها نمونه‌اند) -->
+    <script type="application/json" id="data-teachers">
+      [
+        { "id": "t1", "name": "استاد محمد رضایی (نمونه)", "initials": "م‌ر", "specialty": "مدرس روخوانی و احکام نماز", "bio": "سابقه‌ی آموزش قرآن به کودکان و بزرگسالان (متن نمونه)." },
+        { "id": "t2", "name": "استاد زهرا احمدی (نمونه)", "initials": "ز‌ا", "specialty": "مدرس تجوید و اخلاق", "bio": "قاری و مربی تجوید (متن نمونه)." },
+        { "id": "t3", "name": "استاد علی حسینی (نمونه)", "initials": "ع‌ح", "specialty": "مدرس حفظ، تدبر و سیره", "bio": "حافظ قرآن و پژوهشگر سیره (متن نمونه)." }
+      ]
+    </script>
+
+    <!-- مراجع تقلید. office توسط مدیر سایت با نشانی و سایت رسمی دفتر تکمیل شود -->
+    <script type="application/json" id="data-maraje">
+      [
+        { "id": "khamenei", "name": "آیت‌الله العظمی خامنه‌ای", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" },
+        { "id": "sistani", "name": "آیت‌الله العظمی سیستانی", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" },
+        { "id": "makarem", "name": "آیت‌الله العظمی مکارم شیرازی", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" },
+        { "id": "vahid", "name": "آیت‌الله العظمی وحید خراسانی", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" },
+        { "id": "shobeiri", "name": "آیت‌الله العظمی شبیری زنجانی", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" },
+        { "id": "safi", "name": "آیت‌الله العظمی صافی گلپایگانی (ره)", "office": "آدرس و سایت رسمی دفتر — توسط مدیر سایت تکمیل شود" }
+      ]
+    </script>
+
+    <!-- بانک پرسش و پاسخ احکام — داده‌ی آزمایشی. پاسخ‌ها جای‌نگهدار هستند و باید با متن رسمی رساله جایگزین
+         و سپس "verified": true شوند. هیچ پاسخی خارج از این بانک نمایش داده نمی‌شود. -->
+    <script type="application/json" id="data-ahkam-bank">
+      [
+        { "id": "a1", "marjaId": "khamenei", "keywords": ["وضو", "مبطلات", "باطل"], "question": "چه چیزهایی وضو را باطل می‌کند؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false },
+        { "id": "a2", "marjaId": "khamenei", "keywords": ["روزه", "مسافر", "سفر"], "question": "حکم روزه‌ی مسافر چیست؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false },
+        { "id": "a3", "marjaId": "sistani", "keywords": ["نماز مسافر", "شکسته", "قصر", "مسافر", "سفر"], "question": "نماز مسافر در چه شرایطی شکسته است؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false },
+        { "id": "a4", "marjaId": "sistani", "keywords": ["تیمم", "بدل از وضو"], "question": "چه زمانی باید به‌جای وضو تیمم کرد؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false },
+        { "id": "a5", "marjaId": "makarem", "keywords": ["خمس", "سال خمسی"], "question": "خمس به چه چیزهایی تعلق می‌گیرد؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false },
+        { "id": "a6", "marjaId": "makarem", "keywords": ["نماز قضا", "قضا", "قضای نماز"], "question": "نماز قضا را چگونه باید خواند؟", "answer": "[متن نمونه — پاسخ رسمی از رساله‌ی توضیح‌المسائل این مرجع باید اینجا قرار گیرد]", "source": "رساله‌ی توضیح‌المسائل — مسئله‌ی [شماره، توسط مدیر تکمیل شود]", "verified": false }
+      ]
+    </script>
+
+    <!-- محتوای کودکان. type: story | audiobook | animation | coloring | game. ages: شناسه‌های گروه سنی.
+         تصویرها نمادین‌اند (کشتی، ماهی، موج) و چهره‌ی پیامبران نمایش داده نمی‌شود. -->
+    <script type="application/json" id="data-kids">
+      {
+        "ages": [ { "id": "3-6", "label": "۳ تا ۶ سال" }, { "id": "7-10", "label": "۷ تا ۱۰ سال" }, { "id": "11-13", "label": "۱۱ تا ۱۳ سال" } ],
+        "types": [
+          { "id": "story", "label": "داستان پیامبران", "color": "#4cc9f0" },
+          { "id": "audiobook", "label": "کتاب صوتی", "color": "#b8a1ff" },
+          { "id": "animation", "label": "انیمیشن کوتاه", "color": "#ff9f8f" },
+          { "id": "coloring", "label": "رنگ‌آمیزی", "color": "#80ed99" },
+          { "id": "game", "label": "بازی‌های آموزشی", "color": "#ffd23f" }
+        ],
+        "items": [
+          { "id": "story-nuh", "type": "story", "ages": ["3-6", "7-10"], "title": "کشتی حضرت نوح (ع)", "desc": "قصه‌ی صبر و اعتماد به خدا", "art": "ark",
+            "pages": [
+              { "art": "sun", "text": "سال‌ها پیش، حضرت نوح (ع) مردمش را به پرستش خدای یگانه و به مهربانی دعوت می‌کرد." },
+              { "art": "sun", "text": "او سال‌های خیلی زیادی با صبر با مردم حرف زد، اما بیشترشان گوش نکردند و فقط عده‌ی کمی ایمان آوردند." },
+              { "art": "ark", "text": "خدا به حضرت نوح فرمود کشتی بزرگی بسازد. بعضی‌ها مسخره‌اش می‌کردند، اما نوح با آرامش به کارش ادامه داد." },
+              { "art": "ark", "text": "وقتی زمانش رسید، نوح و مؤمنان سوار کشتی شدند و از هر حیوانی یک جفت هم با خود بردند." },
+              { "art": "rain", "text": "باران بارید و آب از زمین جوشید. موج‌ها مثل کوه بلند شدند، اما کشتی به لطف خدا پیش می‌رفت." },
+              { "art": "mountain", "text": "سرانجام آب فروکش کرد و کشتی روی کوه جودی آرام گرفت. نوح و همراهانش خدا را شکر کردند." },
+              { "art": "stars", "text": "درس قصه: کسی که به خدا اعتماد کند و صبور باشد، خدا نجاتش می‌دهد." }
+            ] },
+          { "id": "story-yunus", "type": "story", "ages": ["3-6", "7-10", "11-13"], "title": "حضرت یونس (ع) و ماهی بزرگ", "desc": "قصه‌ی بازگشت به خدای مهربان", "art": "whale",
+            "pages": [
+              { "art": "sun", "text": "حضرت یونس (ع) مردم شهرش را به خداپرستی دعوت می‌کرد، اما آن‌ها حرفش را نپذیرفتند." },
+              { "art": "ship", "text": "یونس ناراحت شد، از شهر رفت و سوار یک کشتی شد." },
+              { "art": "waves", "text": "در دریا طوفان شد. یونس به دریا افتاد و ماهی بزرگی او را بلعید." },
+              { "art": "whale", "text": "در تاریکیِ شکم ماهی، یونس خدا را صدا زد: «خدایا، جز تو خدایی نیست؛ تو پاکی و من اشتباه کردم.»" },
+              { "art": "plant", "text": "خدا دعایش را شنید. ماهی او را به ساحل رساند و خدا گیاهی رویاند تا به او سایه بدهد و جان بگیرد." },
+              { "art": "stars", "text": "یونس پیش مردمش برگشت؛ آن‌ها هم ایمان آورده بودند. درس قصه: هر وقت اشتباه کردیم، به خدای مهربان برگردیم." }
+            ] },
+          { "id": "audio-nuh", "type": "audiobook", "ages": ["3-6", "7-10", "11-13"], "title": "قصه‌ی صوتی: کشتی نوح", "desc": "با صدای گرم قصه‌گو", "art": "ark", "audio": null },
+          { "id": "anim-ramadan", "type": "animation", "ages": ["3-6", "7-10"], "title": "انیمیشن: ماه مهمانی خدا", "desc": "آشنایی با ماه رمضان", "art": "moon", "video": null },
+          { "id": "color-mosque", "type": "coloring", "ages": ["3-6", "7-10"], "title": "رنگ‌آمیزی مسجد و فانوس", "desc": "رنگ دلخواهت را بزن!", "art": "mosque" },
+          { "id": "game-memory", "type": "game", "game": "memory", "ages": ["3-6", "7-10", "11-13"], "title": "بازی حافظه", "desc": "جفت‌های یکسان را پیدا کن", "art": "stars" },
+          { "id": "game-quiz", "type": "game", "game": "quiz", "ages": ["3-6", "7-10", "11-13"], "title": "کدام درست است؟", "desc": "مسابقه‌ی شاد قرآنی", "art": "moon" }
+        ],
+        "memory": [ { "icon": "🌙", "name": "ماه" }, { "icon": "⭐", "name": "ستاره" }, { "icon": "🏮", "name": "فانوس" }, { "icon": "📖", "name": "کتاب" }, { "icon": "🕌", "name": "مسجد" }, { "icon": "🌷", "name": "گل" } ],
+        "quiz": [
+          { "q": "کشتی بزرگ را کدام پیامبر ساخت؟", "options": ["حضرت نوح (ع)", "حضرت یونس (ع)"], "answer": 0 },
+          { "q": "حضرت یونس (ع) در شکم چه چیزی بود؟", "options": ["یک ماهی بزرگ", "یک غار"], "answer": 0 },
+          { "q": "کتاب آسمانی ما مسلمانان چه نام دارد؟", "options": ["قرآن", "دفتر نقاشی"], "answer": 0 },
+          { "q": "در ماه رمضان چه کار می‌کنیم؟", "options": ["روزه می‌گیریم", "همیشه می‌خوابیم"], "answer": 0 },
+          { "q": "پیش از شروع غذا چه می‌گوییم؟", "options": ["بسم الله", "خداحافظ"], "answer": 0 }
+        ]
+      }
+    </script>
+    <script>
+      /* ═══════════════════════════════════════════════════════════
+         اسکریپت اصلی «نور»
+         بخش‌ها: ۱ ابزارها | ۲ DataLoader | ۳ وضعیت | ۴ رابط پایه | ۵ مسیریاب
+                 ۶ صفحه‌ی اصلی | ۷ دوره‌ها، ورود، پرداخت | ۸ احکام | ۹ کودکان | ۱۰ تماس | ۱۱ راه‌اندازی
+         ═══════════════════════════════════════════════════════════ */
+      (function () {
+        "use strict";
+
+        /* ───── ۱. ابزارها (Utilities) ───── */
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var root = document.documentElement;
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+        var fa = function (n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+        var money = function (n) { return fa(Number(n).toLocaleString("en-US")).replace(/,/g, "٬") + " تومان"; };
+        var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+        var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+        /* نرمال‌سازی متن فارسی برای جست‌وجو و تطبیق */
+        function normalizeFa(s) {
+          return String(s || "")
+            .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
+            .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+            .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+            .replace(/[\u200c\u200f]/g, " ")
+            .replace(/[؟?!،,.:؛;«»"'()\[\]\-]/g, " ")
+            .replace(/\s+/g, " ").trim().toLowerCase();
+        }
+        /* ذخیره‌سازی امن: در محیط بدون localStorage، فقط در حافظه */
+        var store = {
+          get: function (k) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+          set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable: state stays in memory */ } }
+        };
+        var ICON = {
+          play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+          pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>',
+          lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+          check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+          sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+          moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+          book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>',
+          wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>',
+          heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>',
+          star: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg>'
+        };
+        var CATS = {
+          rokhani: { label: "روخوانی", c1: "#0f766e", c2: "#0b1e3a", icon: "book" },
+          tajvid: { label: "تجوید", c1: "#a8841c", c2: "#0b1e3a", icon: "wave" },
+          hefz: { label: "حفظ و تدبر", c1: "#10b981", c2: "#123c4a", icon: "star" },
+          maaref: { label: "معارف", c1: "#1d4ed8", c2: "#0f766e", icon: "heart" }
+        };
+        var SUBS = { namaz: "نماز", akhlagh: "اخلاق", sire: "سیره" };
+        var LEVELS = { beginner: "مبتدی", intermediate: "متوسط", advanced: "پیشرفته" };
+
+        /* ───── ۲. DataLoader: اول /data/*.json، در غیر این صورت بلوک‌های داخل صفحه ───── */
+        /* روی میزبان واقعی که پوشه‌ی /data را دارد، این را true کنید تا فایل‌های JSON خوانده شوند.
+           در این نسخه‌ی تک‌فایلی false است تا درخواست ناموفق به شبکه فرستاده نشود. */
+        var USE_DATA_FOLDER = false;
+        var DataLoader = {
+          embedded: function (name) {
+            var el = document.getElementById("data-" + name);
+            try { return JSON.parse(el.textContent); } catch (e) { console.warn("داده‌ی " + name + " خوانده نشد", e); return null; }
+          },
+          load: function (name) {
+            var self = this;
+            if (!USE_DATA_FOLDER || location.protocol === "file:" || typeof fetch !== "function") return Promise.resolve(self.embedded(name));
+            var ctrl = window.AbortController ? new AbortController() : null;
+            var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 900);
+            return fetch("data/" + name + ".json", { signal: ctrl ? ctrl.signal : undefined, cache: "no-cache" })
+              .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); })
+              .catch(function () { clearTimeout(timer); return self.embedded(name); });
+          },
+          loadAll: function (names) {
+            var self = this, out = {};
+            return Promise.all(names.map(function (n) { return self.load(n).then(function (d) { out[n] = d; }); })).then(function () { return out; });
+          }
+        };
+        var D = {}; /* داده‌های بارگذاری‌شده */
+
+        /* ───── ۳. وضعیت برنامه (در حافظه؛ در صورت امکان ذخیره می‌شود) ───── */
+        var saved = store.get("noor-state") || {};
+        var S = {
+          user: saved.user || null,          /* {name, email} */
+          users: [],                         /* حساب‌های نمایشی فقط در حافظه */
+          progress: saved.progress || {},    /* courseId → {lessonId: true} */
+          enrolled: saved.enrolled || [],
+          purchased: saved.purchased || [],
+          subscribed: !!saved.subscribed,
+          marja: saved.marja || null
+        };
+        function persist() { store.set("noor-state", { user: S.user, progress: S.progress, enrolled: S.enrolled, purchased: S.purchased, subscribed: S.subscribed, marja: S.marja }); }
+
+        /* ───── ۴. رابط پایه: لودر، ذرات، ناوبری، پوسته، اندازه‌ی متن، اعلان، مودال، ظاهرشدن ───── */
+        var loaderDone = false;
+        function hideLoader() {
+          if (loaderDone) return; loaderDone = true;
+          $("#loader").classList.add("is-done"); document.body.classList.remove("x-locked");
+          setTimeout(function () { Particles.start(); }, 200); /* بوم با تأخیر روشن می‌شود */
+        }
+        setTimeout(hideLoader, 1400); /* سقف ایمنی: لودر هرگز بیش از ۱٫۵ ثانیه نمی‌ماند */
+
+        /* ذرات نور طلایی، آرام و بالارونده */
+        var Particles = (function () {
+          var c = $("#bg"), ctx, w, h, dpr, pts = [], running = false, started = false;
+          function size() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = c.width = innerWidth * dpr; h = c.height = innerHeight * dpr;
+            var n = Math.min(55, Math.round((innerWidth * innerHeight) / 26000));
+            pts = [];
+            for (var i = 0; i < n; i++) pts.push({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.6 + 0.7) * dpr, vy: -(Math.random() * 0.22 + 0.05) * dpr, vx: (Math.random() - 0.5) * 0.12 * dpr, a: Math.random() * 6.28, s: Math.random() * 0.02 + 0.006 });
+          }
+          function frame() {
+            ctx.clearRect(0, 0, w, h);
+            var dark = root.getAttribute("data-theme") === "dark", rgb = dark ? "255,222,140" : "184,144,31";
+            for (var i = 0; i < pts.length; i++) {
+              var p = pts[i];
+              if (!reduce) { p.x += p.vx; p.y += p.vy; p.a += p.s; if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; } }
+              var al = (0.3 + 0.3 * Math.sin(p.a)) * (dark ? 1 : 0.7), R = p.r * 4;
+              var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+              g.addColorStop(0, "rgba(" + rgb + "," + al + ")"); g.addColorStop(0.35, "rgba(" + rgb + "," + al * 0.4 + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
+              ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 6.283); ctx.fill();
+            }
+            if (running) requestAnimationFrame(frame);
+          }
+          function start() {
+            if (started) return; started = true;
+            ctx = c.getContext("2d"); size();
+            addEventListener("resize", function () { size(); if (reduce) frame(); });
+            if (reduce) { frame(); return; }
+            running = true; requestAnimationFrame(frame);
+            document.addEventListener("visibilitychange", function () { /* توقف وقتی زبانه پنهان است */
+              if (document.hidden) running = false; else if (!running) { running = true; requestAnimationFrame(frame); }
+            });
+          }
+          return { start: start, redraw: function () { if (started && reduce) frame(); } };
+        })();
+
+        /* ناوبری: سایه هنگام اسکرول و منوی همبرگری */
+        var nav = $("#nav"), burger = $("#burger");
+        addEventListener("scroll", function () { nav.classList.toggle("is-scrolled", scrollY > 20); }, { passive: true });
+        function setMenu(open) { nav.classList.toggle("is-open", open); burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو"); }
+        burger.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+
+        /* پوسته‌ی روشن/تاریک */
+        var themeBtn = $("#theme-toggle");
+        function syncTheme() {
+          var dark = root.getAttribute("data-theme") === "dark";
+          themeBtn.innerHTML = dark ? ICON.sun : ICON.moon;
+          themeBtn.setAttribute("aria-label", dark ? "حالت روشن" : "حالت تاریک");
+          themeBtn.setAttribute("aria-pressed", String(dark));
+          Particles.redraw();
+        }
+        themeBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("hark-theme", next); } catch (e) { /* in-memory only */ }
+        });
+        new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        syncTheme();
+
+        /* اندازه‌ی متن: A− / A / A+ روی اندازه‌ی ریشه */
+        var FS = [87.5, 100, 112.5, 125], fsIdx = store.get("noor-fs");
+        if (typeof fsIdx !== "number" || !FS[fsIdx]) fsIdx = 1;
+        function applyFs() { root.style.fontSize = FS[fsIdx] + "%"; store.set("noor-fs", fsIdx); }
+        $$("[data-fs]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var d = +b.dataset.fs;
+            fsIdx = d === 0 ? 1 : Math.min(FS.length - 1, Math.max(0, fsIdx + d));
+            applyFs(); toast("اندازه‌ی متن: " + fa(FS[fsIdx]) + "٪");
+          });
+        });
+        applyFs();
+
+        /* اعلان کوتاه */
+        var toastT;
+        function toast(msg) {
+          $("#toast-text").textContent = msg; $("#toast").classList.add("is-on");
+          clearTimeout(toastT); toastT = setTimeout(function () { $("#toast").classList.remove("is-on"); }, 2800);
+        }
+
+        /* مودال‌ها با بازگرداندن فوکوس و تله‌ی فوکوس */
+        var focusStack = [];
+        function openModal(id, focusSel) {
+          var m = document.getElementById(id);
+          focusStack.push(document.activeElement);
+          m.classList.add("is-open"); document.body.classList.add("x-locked");
+          setTimeout(function () { var f = (focusSel && m.querySelector(focusSel)) || m.querySelector("input:not([type=hidden]), button:not([data-close]), [tabindex]") || m.querySelector("button"); if (f) f.focus(); }, 60);
+        }
+        function closeModal(m) {
+          if (typeof m === "string") m = document.getElementById(m);
+          if (!m || !m.classList.contains("is-open")) return;
+          m.classList.remove("is-open");
+          if (!$(".x-modal.is-open")) document.body.classList.remove("x-locked");
+          m.dispatchEvent(new CustomEvent("modal:close"));
+          var f = focusStack.pop(); if (f && f.focus) f.focus();
+        }
+        $$(".x-modal").forEach(function (m) {
+          m.addEventListener("click", function (e) { if (e.target === m || e.target.closest("[data-close]")) closeModal(m); });
+        });
+        document.addEventListener("keydown", function (e) {
+          var open = $$(".x-modal.is-open"), m = open[open.length - 1];
+          if (e.key === "Escape") { if (m) closeModal(m); else setMenu(false); }
+          if (e.key === "Tab" && m) {
+            var f = $$("a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex='-1'])", m).filter(function (x) { return x.offsetParent !== null; });
+            if (!f.length) return;
+            if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+            else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+          }
+        });
+
+        /* ظاهرشدن با اسکرول + شمارنده‌ها */
+        var revObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); revObs.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) : null;
+        function observeReveals(scope) { $$(".x-reveal:not(.is-in)", scope).forEach(function (el) { if (revObs) revObs.observe(el); else el.classList.add("is-in"); }); }
+        var cntObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return; cntObs.unobserve(e.target);
+            var el = e.target, to = +el.dataset.to, t0 = null, dur = reduce ? 1 : 1800;
+            (function step(t) {
+              if (!t0) t0 = t;
+              var k = Math.min((t - t0) / dur, 1);
+              el.textContent = "+" + fa(Math.round(to * (1 - Math.pow(1 - k, 3))));
+              if (k < 1) requestAnimationFrame(step);
+            })(performance.now());
+          });
+        }, { threshold: 0.5 }) : null;
+        $$(".x-stat__fig").forEach(function (el) { if (cntObs) cntObs.observe(el); else el.textContent = "+" + fa(el.dataset.to); });
+
+        /* کج‌شدن سه‌بعدی و درخشش کارت‌ها (فقط با موس؛ روی لمسی غیرفعال) */
+        document.addEventListener("pointermove", function (e) {
+          if (reduce || e.pointerType !== "mouse") return;
+          var el = e.target.closest && e.target.closest(".x-tilt"); if (!el) return;
+          var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          el.style.transform = "perspective(900px) rotateX(" + (0.5 - py) * 8 + "deg) rotateY(" + (px - 0.5) * 10 + "deg) translateY(-4px)";
+          el.style.setProperty("--mx", px * 100 + "%"); el.style.setProperty("--my", py * 100 + "%");
+        }, { passive: true });
+        document.addEventListener("pointerout", function (e) {
+          var el = e.target.closest && e.target.closest(".x-tilt");
+          if (el && !el.contains(e.relatedTarget)) el.style.transform = "";
+        });
+
+        /* ───── ۵. مسیریاب هش (Hash router) با انتقال متحرک ───── */
+        var ROUTES = {
+          home: { view: "home", nav: "home", title: "نور | آموزش قرآن، احکام و معارف", desc: "نور: آموزش روخوانی، تجوید، حفظ و تدبر، احکام بر اساس مرجع تقلید و دنیای شاد کودکان." },
+          courses: { view: "courses", nav: "courses", title: "دوره‌های آموزش قرآن و معارف | نور", desc: "دوره‌های روخوانی، تجوید، حفظ و تدبر و معارف در سطح مبتدی تا پیشرفته؛ درس اول هر دوره رایگان." },
+          course: { view: "course", nav: "courses", title: "دوره | نور", desc: "" },
+          ahkam: { view: "ahkam", nav: "ahkam", title: "پرسش و پاسخ احکام | نور", desc: "پاسخ احکام فقط از بانک پرسش‌وپاسخ و بر اساس مرجع تقلید شما، همراه با منبع." },
+          kids: { view: "kids", nav: "kids", title: "دنیای شاد کودکان | نور", desc: "قصه‌ی پیامبران، کتاب صوتی، رنگ‌آمیزی و بازی‌های آموزشی امن و بدون تبلیغ برای کودکان." },
+          about: { view: "about", nav: "about", title: "درباره‌ی ما | نور", desc: "رسالت و ارزش‌های نور و راه‌های تماس با ما." },
+          contact: { view: "about", nav: "about", title: "تماس با ما | نور", desc: "راه‌های ارتباط با نور و فرم تماس." },
+          privacy: { view: "privacy", nav: "", title: "قوانین و حریم خصوصی | نور", desc: "قوانین استفاده، حریم خصوصی، حریم کودکان و توضیح درباره‌ی پاسخ‌های احکام." }
+        };
+        var currentView = null, firstRoute = true, hooks = {}, navToken = 0;
+        function parseHash() {
+          var parts = location.hash.replace(/^#\/?/, "").split("/");
+          return { name: parts[0] || "home", arg: decodeURIComponent(parts[1] || "") };
+        }
+        function route() {
+          var r = parseHash(), name = ROUTES[r.name] ? r.name : "home", cfg = ROUTES[name];
+          var meta = { title: cfg.title, desc: cfg.desc };
+          if (name === "course") {
+            var c = CoursePage.render(r.arg);
+            if (!c) { location.replace("#/courses"); return; }
+            meta = { title: c.title + " | نور", desc: c.description };
+          }
+          var next = $('[data-view="' + cfg.view + '"]'), prev = currentView;
+          setMenu(false);
+          if (prev && prev !== next && hooks[prev.dataset.view + ":leave"]) hooks[prev.dataset.view + ":leave"]();
+          var tok = ++navToken;
+          function show() {
+            if (tok !== navToken) return; /* مسیر جدیدتری در راه است */
+            $$(".x-view").forEach(function (v) { if (v !== next) { v.hidden = true; v.classList.remove("is-leaving", "is-entering"); } });
+            next.hidden = false;
+            if (prev !== next || name === "course") { next.classList.remove("is-entering"); void next.offsetWidth; next.classList.add("is-entering"); }
+            document.title = meta.title;
+            $("#meta-desc").setAttribute("content", meta.desc);
+            $$(".x-navlink").forEach(function (a) { var on = a.dataset.r === cfg.nav; a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+            if (name === "contact") setTimeout(function () { $("#contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 80);
+            else window.scrollTo({ top: 0, behavior: "auto" });
+            if (!firstRoute) $("#app").focus({ preventScroll: true });
+            firstRoute = false;
+            observeReveals(next);
+            if (hooks[cfg.view + ":enter"]) hooks[cfg.view + ":enter"]();
+          }
+          currentView = next;
+          if (prev && prev !== next && !reduce) { prev.classList.add("is-leaving"); setTimeout(show, 200); } else show();
+        }
+        addEventListener("hashchange", route);
+
+        /* ───── ۶. صفحه‌ی اصلی ───── */
+        /* ماشین‌تحریر آرام */
+        function startTyper() {
+          var words = ["آموزش روخوانی و تجوید", "حفظ و تدبر در قرآن", "احکام بر اساس مرجع تقلید شما", "دنیای شاد کودکان"];
+          var el = $("#typer"), wi = 0, ci = words[0].length, del = true;
+          if (reduce) { setInterval(function () { wi = (wi + 1) % words.length; el.textContent = words[wi]; }, 3000); return; }
+          (function tick() {
+            var wait = del ? 40 : 85;
+            if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; wait = 380; } }
+            else { ci++; if (ci >= words[wi].length) { del = true; wait = 1900; } }
+            el.textContent = words[wi].slice(0, Math.max(ci, 0)) || "\u200c";
+            setTimeout(tick, document.hidden ? 1500 : wait);
+          })();
+        }
+
+        /* تاریخ شمسی و قمری با Intl */
+        var Dates = (function () {
+          function parts(locale, opts, d) { var o = {}; new Intl.DateTimeFormat(locale, opts).formatToParts(d).forEach(function (p) { o[p.type] = p.value; }); return o; }
+          function hijri(d) {
+            var cals = ["islamic-umalqura", "islamic-civil", "islamic"];
+            for (var i = 0; i < cals.length; i++) {
+              try {
+                var p = parts("en-US-u-ca-" + cals[i], { day: "numeric", month: "numeric", year: "numeric" }, d);
+                var m = parseInt(p.month, 10), day = parseInt(p.day, 10);
+                if (m && day) {
+                  var t = parts("fa-IR-u-ca-" + cals[i] + "-nu-arabext", { day: "numeric", month: "long", year: "numeric" }, d);
+                  return { month: m, day: day, text: fa(t.day) + " " + t.month + " " + fa(t.year) + " ق" };
+                }
+              } catch (e) { /* calendar unsupported: try next */ }
+            }
+            return null;
+          }
+          function shamsi(d) {
+            try {
+              var n = parts("en-US-u-ca-persian", { day: "numeric", month: "numeric" }, d);
+              var t = parts("fa-IR-u-ca-persian-nu-arabext", { weekday: "long", day: "numeric", month: "long", year: "numeric" }, d);
+              return { month: parseInt(n.month, 10), day: parseInt(n.day, 10), text: t.weekday + "، " + fa(t.day) + " " + t.month + " " + fa(t.year) };
+            } catch (e) { return null; }
+          }
+          return { hijri: hijri, shamsi: shamsi };
+        })();
+
+        /* کارت «دعا، زیارت و ذکر امروز» — مناسبت، سپس ذکر روز هفته */
+        var DailyCard = (function () {
+          var DAY_KEYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+          var WEEK = ["saturday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday"];
+          var todayKey, occasion, audioEl = null;
+          function findOccasion(h, s) {
+            var occ = D.occasions || [];
+            var by = function (fn) { for (var i = 0; i < occ.length; i++) if (fn(occ[i])) return occ[i]; return null; };
+            return (h && by(function (o) { return o.type === "hijri_date" && o.month === h.month && o.day === h.day; })) ||
+              (s && by(function (o) { return o.type === "shamsi_date" && o.month === s.month && o.day === s.day; })) ||
+              (h && by(function (o) { return o.type === "hijri_month" && o.month === h.month; })) || null;
+          }
+          function dua(key) { return (D.duas || []).filter(function (d) { return d.day === key; })[0]; }
+          function renderAudio(src) {
+            if (audioEl) { audioEl.pause(); audioEl = null; }
+            var box = $("#daily-audio");
+            if (!src) { box.innerHTML = '<p class="x-audio x-audio--none">فایل صوتی به‌زودی</p>'; return; }
+            box.innerHTML = '<div class="x-audio"><button class="x-ibtn" type="button" aria-label="پخش صوت">' + ICON.play + '</button><div class="x-audio__bar" role="progressbar" aria-label="پیشرفت صوت" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>';
+            var btn = $("button", box), bar = $(".x-audio__bar", box), fill = $("i", bar);
+            audioEl = new Audio(); audioEl.preload = "none"; audioEl.src = src;
+            var a = audioEl;
+            btn.addEventListener("click", function () { if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () { toast("پخش صوت ممکن نشد."); }); } else a.pause(); });
+            a.addEventListener("play", function () { btn.innerHTML = ICON.pause; btn.setAttribute("aria-label", "توقف صوت"); });
+            a.addEventListener("pause", function () { btn.innerHTML = ICON.play; btn.setAttribute("aria-label", "پخش صوت"); });
+            a.addEventListener("timeupdate", function () { var k = a.duration ? (a.currentTime / a.duration) * 100 : 0; fill.style.width = k + "%"; bar.setAttribute("aria-valuenow", Math.round(k)); });
+          }
+          function show(sel) {
+            var isOcc = sel === "occasion" && occasion, e = isOcc ? occasion : dua(sel);
+            if (!e) return;
+            var dayName = isOcc ? "امروز" : (sel === todayKey ? "امروز · " : "") + e.title;
+            $("#daily-day").textContent = dayName;
+            $("#daily-badge").innerHTML = isOcc ? '<span class="x-tag x-tag--gold">مناسبت</span>' : "";
+            $("#daily-title").textContent = isOcc ? e.title : e.ziyarat;
+            $("#daily-desc").textContent = isOcc ? e.description : "متن کامل در مفاتیح‌الجنان";
+            $("#daily-ar").textContent = e.zikr_arabic;
+            $("#daily-fa").textContent = "«" + e.zikr_persian + "»";
+            $("#daily-meta").innerHTML = (e.zikr_count ? '<span class="x-tag">' + esc(e.zikr_count) + "</span>" : "") + "<span>منبع: " + esc(e.source) + "</span>";
+            renderAudio(e.audio);
+            $$("#daily-days [role=tab]").forEach(function (t) { var on = t.dataset.sel === sel; t.setAttribute("aria-selected", String(on)); t.classList.toggle("is-active", on); t.tabIndex = on ? 0 : -1; });
+            if (!reduce && $("#daily-ar").animate) [$("#daily-title"), $("#daily-ar"), $("#daily-fa")].forEach(function (el, i) { el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: i * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }); });
+          }
+          function init() {
+            var now = new Date(), h = Dates.hijri(now), s = Dates.shamsi(now);
+            $("#date-shamsi").textContent = s ? s.text : now.toLocaleDateString("fa-IR");
+            $("#date-hijri").textContent = h ? h.text : "—";
+            todayKey = DAY_KEYS[now.getDay()];
+            occasion = findOccasion(h, s);
+            var tabs = $("#daily-days"), html = "";
+            if (occasion) html += '<button class="x-chip" type="button" role="tab" data-sel="occasion">' + esc(occasion.title) + "</button>";
+            WEEK.forEach(function (k) { var d = dua(k); if (d) html += '<button class="x-chip" type="button" role="tab" data-sel="' + k + '">' + esc(d.title) + (k === todayKey ? " (امروز)" : "") + "</button>"; });
+            tabs.innerHTML = html;
+            tabs.addEventListener("click", function (e) { var t = e.target.closest("[role=tab]"); if (t) show(t.dataset.sel); });
+            tabs.addEventListener("keydown", function (e) {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+              var list = $$("[role=tab]", tabs), i = list.indexOf(document.activeElement); if (i < 0) return;
+              var n = list[(i + (e.key === "ArrowLeft" ? 1 : -1) + list.length) % list.length]; n.focus(); show(n.dataset.sel);
+            });
+            show(occasion ? "occasion" : todayKey);
+            /* تغییر خودکار در نیمه‌شب */
+            var mid = new Date(now); mid.setHours(24, 0, 5, 0);
+            setTimeout(function () { tabs.innerHTML = ""; var c = tabs.cloneNode(false); tabs.parentNode.replaceChild(c, tabs); init(); }, mid - now);
+          }
+          return { init: init };
+        })();
+
+        function teacherOf(id) { return (D.teachers || []).filter(function (t) { return t.id === id; })[0] || { name: "", initials: "" }; }
+
+        function renderHome() {
+          $("#featured").innerHTML = (D.courses || []).filter(function (c) { return c.isFree; }).slice(0, 3).map(function (c, i) { return courseCard(c, i, true); }).join("");
+          $("#teachers").innerHTML = (D.teachers || []).map(function (t, i) {
+            return '<div class="x-card x-teacher x-tilt x-reveal" style="--d:' + i * 0.08 + 's"><div class="x-avatar" aria-hidden="true">' + esc(t.initials) + "</div><h3>" + esc(t.name) + '</h3><p>' + esc(t.specialty) + '</p><p class="x-small">' + esc(t.bio) + "</p></div>";
+          }).join("");
+        }
+
+        /* ───── ۷. دوره‌ها ───── */
+        function courseProgress(c) { var p = S.progress[c.id] || {}, n = 0; c.lessons.forEach(function (l) { if (p[l.id]) n++; }); return { done: n, total: c.lessons.length, pct: c.lessons.length ? Math.round((n / c.lessons.length) * 100) : 0 }; }
+        function owns(c) { return c.isFree || S.subscribed || S.purchased.indexOf(c.id) > -1; }
+        function lessonOpen(c, l) { return l.free || owns(c); }
+        function courseCard(c, i, reveal) {
+          var cat = CATS[c.category] || CATS.rokhani, t = teacherOf(c.teacherId), pr = courseProgress(c);
+          var text = normalizeFa([c.title, c.description, cat.label, SUBS[c.subcategory] || "", t.name].join(" "));
+          return '<article class="x-card x-course x-tilt' + (reveal ? " x-reveal" : "") + '" style="--d:' + (i || 0) * 0.08 + 's" data-id="' + c.id + '" data-cat="' + c.category + '" data-sub="' + (c.subcategory || "") + '" data-level="' + c.level + '" data-text="' + esc(text) + '">' +
+            '<div class="x-course__thumb" style="--c1:' + cat.c1 + ";--c2:" + cat.c2 + '"><div class="x-course__badges"><span class="x-tag ' + (c.isFree ? "x-tag--gold" : "x-tag--onthumb") + '">' + (c.isFree ? "رایگان" : "ویژه") + '</span><span class="x-tag x-tag--onthumb">' + LEVELS[c.level] + "</span></div>" + ICON[cat.icon] + "</div>" +
+            '<div class="x-course__body"><span class="x-tag" style="align-self:flex-start">' + cat.label + (c.subcategory ? " · " + SUBS[c.subcategory] : "") + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.description) + "</p>" +
+            '<div class="x-course__meta"><span>' + esc(t.name) + "</span><span>" + esc(c.duration) + "</span><span>" + fa(c.lessons.length) + " درس</span></div>" +
+            (pr.done ? '<div class="x-progress" role="progressbar" aria-label="پیشرفت" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pr.pct + '%"></i></div>' : "") +
+            '<div class="x-course__foot"><span class="x-price">' + (c.isFree ? "رایگان" : money(c.price)) + '</span><a class="x-btn x-btn--sm x-btn--primary" href="#/course/' + c.id + '">مشاهده‌ی دوره</a></div></div></article>';
+        }
+
+        /* فهرست دوره‌ها با فیلتر متحرک */
+        var CourseList = (function () {
+          var f = { cat: "all", sub: "all", level: "all", q: "" }, grid;
+          function chips(host, items, key) {
+            host.innerHTML = items.map(function (it) { return '<button class="x-chip" type="button" aria-pressed="' + (f[key] === it[0]) + '" data-' + key + '="' + it[0] + '">' + it[1] + "</button>"; }).join("");
+            host.addEventListener("click", function (e) {
+              var b = e.target.closest("button"); if (!b) return;
+              f[key] = b.dataset[key];
+              if (key === "cat") { f.sub = "all"; $$("#c-subs button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.sub === "all")); }); $("#c-subs").hidden = f.cat !== "maaref"; }
+              $$("button", host).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+              apply();
+            });
+          }
+          function apply() {
+            var q = normalizeFa(f.q), any = false;
+            $$(".x-course", grid).forEach(function (el) {
+              var show = (f.cat === "all" || el.dataset.cat === f.cat) && (f.sub === "all" || el.dataset.sub === f.sub) && (f.level === "all" || el.dataset.level === f.level) && (!q || el.dataset.text.indexOf(q) > -1);
+              if (show) any = true;
+              if (show && el.classList.contains("is-hidden")) { el.classList.remove("is-hidden", "is-hiding"); void el.offsetWidth; el.classList.add("is-entering"); }
+              else if (!show && !el.classList.contains("is-hidden")) {
+                el.classList.add("is-hiding");
+                setTimeout(function () { if (el.classList.contains("is-hiding")) { el.classList.add("is-hidden"); el.classList.remove("is-hiding"); } }, reduce ? 0 : 340);
+              }
+            });
+            $("#c-empty").style.display = any ? "none" : "block";
+          }
+          function render() {
+            grid.innerHTML = (D.courses || []).map(function (c, i) { return courseCard(c, i, false); }).join("");
+            apply();
+          }
+          function init() {
+            grid = $("#course-grid");
+            chips($("#c-cats"), [["all", "همه"]].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k].label]; })), "cat");
+            chips($("#c-subs"), [["all", "همه‌ی معارف"]].concat(Object.keys(SUBS).map(function (k) { return [k, SUBS[k]]; })), "sub");
+            chips($("#c-levels"), [["all", "همه‌ی سطح‌ها"]].concat(Object.keys(LEVELS).map(function (k) { return [k, LEVELS[k]]; })), "level");
+            var t; $("#c-search").addEventListener("input", function (e) { clearTimeout(t); t = setTimeout(function () { f.q = e.target.value; apply(); }, 150); });
+            grid.addEventListener("animationend", function (e) { e.target.classList.remove("is-entering"); });
+            render();
+          }
+          return { init: init, render: render };
+        })();
+        hooks["courses:enter"] = function () { CourseList.render(); };
+
+        /* صفحه‌ی دوره و پخش‌کننده */
+        var CoursePage = (function () {
+          var course = null, cur = null;
+          function byId(id) { return (D.courses || []).filter(function (c) { return c.id === id; })[0]; }
+          function screen(l) {
+            var s = $("#screen");
+            if (l.videoUrl) { s.innerHTML = '<video controls preload="metadata" playsinline src="' + esc(l.videoUrl) + '"></video>'; return; }
+            s.innerHTML = '<div class="x-screen__ph"><button class="x-screen__play" type="button" aria-label="پخش ویدیوی نمونه" style="color:#fff">' + ICON.play + '</button><strong>ویدیوی نمونه</strong><span class="x-small" style="opacity:.85">' + esc(l.title) + "</span></div>";
+            $(".x-screen__play", s).addEventListener("click", function () { toast("ویدیوی این درس به‌زودی بارگذاری می‌شود."); });
+          }
+          function lessonsHTML() {
+            var p = S.progress[course.id] || {};
+            return course.lessons.map(function (l, i) {
+              var open = lessonOpen(course, l), done = !!p[l.id];
+              var cls = "x-lesson" + (cur && cur.id === l.id ? " is-current" : "") + (done ? " is-done" : "") + (open ? "" : " is-locked");
+              var ic = done ? ICON.check : open ? fa(i + 1) : ICON.lock;
+              return '<li><button class="' + cls + '" type="button" data-lesson="' + l.id + '"' + (cur && cur.id === l.id ? ' aria-current="true"' : "") + '><span class="x-lesson__ic" aria-hidden="true">' + ic + '</span><span class="x-lesson__t">' + esc(l.title) + "<small>" + esc(l.duration) + (l.free && !course.isFree ? " · رایگان" : "") + (open ? "" : " · قفل") + (done ? " · دیده‌شده" : "") + "</small></span></button></li>";
+            }).join("");
+          }
+          function refresh() {
+            var pr = courseProgress(course), p = S.progress[course.id] || {};
+            $("#lesson-list").innerHTML = lessonsHTML();
+            $("#c-prog i").style.width = pr.pct + "%";
+            $("#c-prog").setAttribute("aria-valuenow", pr.pct);
+            $("#c-prog-text").textContent = fa(pr.done) + " از " + fa(pr.total) + " درس دیده شده (" + fa(pr.pct) + "٪)";
+            var idx = course.lessons.indexOf(cur);
+            $("#lesson-num").textContent = "درس " + fa(idx + 1) + " از " + fa(course.lessons.length);
+            $("#lesson-title").textContent = cur.title;
+            var mb = $("#mark-done"), done = !!p[cur.id];
+            mb.innerHTML = done ? ICON.check + "دیده‌شده" : "علامت‌گذاری به‌عنوان دیده‌شده";
+            mb.setAttribute("aria-pressed", String(done));
+            mb.classList.toggle("x-btn--primary", done);
+            var buy = $("#buy-course"); if (buy) buy.hidden = owns(course);
+          }
+          function select(id) {
+            var l = course.lessons.filter(function (x) { return x.id === id; })[0]; if (!l) return;
+            if (!lessonOpen(course, l)) { Pricing.open(course); return; }
+            cur = l; screen(l); refresh();
+          }
+          function render(id) {
+            course = byId(id); if (!course) return null;
+            cur = course.lessons[0];
+            if (S.user && S.enrolled.indexOf(course.id) < 0) { S.enrolled.push(course.id); persist(); }
+            var cat = CATS[course.category] || CATS.rokhani, t = teacherOf(course.teacherId);
+            $("#course-page").innerHTML =
+              '<div class="x-card x-pagehead" style="margin-bottom:18px"><p class="x-head__eyebrow">' + cat.label + (course.subcategory ? " · " + SUBS[course.subcategory] : "") + "</p><h1>" + esc(course.title) + "</h1><p>" + esc(course.description) + '</p><div class="x-row" style="margin-top:12px;gap:8px"><span class="x-tag">' + LEVELS[course.level] + '</span><span class="x-tag">' + esc(course.duration) + '</span><span class="x-tag">' + fa(course.lessons.length) + ' درس</span><span class="x-tag">' + esc(t.name) + '</span><span class="x-tag ' + (course.isFree ? "x-tag--gold" : "") + '">' + (course.isFree ? "رایگان" : money(course.price)) + "</span></div></div>" +
+              '<div class="x-player"><div><div class="x-screen" id="screen"></div>' +
+              '<div class="x-lessonbar"><div><p class="x-muted x-small" id="lesson-num"></p><h2 id="lesson-title"></h2></div><button class="x-btn x-btn--sm" type="button" id="mark-done" aria-pressed="false"></button></div></div>' +
+              '<aside class="x-card x-lessons" aria-label="درس‌های دوره"><h2 style="font-size:1.1rem;font-weight:900">درس‌ها</h2><p class="x-small x-muted" id="c-prog-text"></p><div class="x-progress" id="c-prog" role="progressbar" aria-label="پیشرفت دوره" aria-valuemin="0" aria-valuemax="100"><i></i></div><ol id="lesson-list"></ol>' +
+              (course.isFree ? "" : '<button class="x-btn x-btn--gold" type="button" id="buy-course" style="width:100%;margin-top:12px">' + ICON.lock + "باز کردن همه‌ی درس‌ها</button>") + "</aside></div>";
+            screen(cur); refresh();
+            $("#lesson-list").addEventListener("click", function (e) { var b = e.target.closest("[data-lesson]"); if (b) select(b.dataset.lesson); });
+            $("#mark-done").addEventListener("click", function () {
+              var p = S.progress[course.id] = S.progress[course.id] || {};
+              if (p[cur.id]) delete p[cur.id]; else { p[cur.id] = true; toast("درس به‌عنوان دیده‌شده علامت خورد."); }
+              if (S.user && S.enrolled.indexOf(course.id) < 0) S.enrolled.push(course.id);
+              persist(); refresh();
+            });
+            var buy = $("#buy-course"); if (buy) buy.addEventListener("click", function () { Pricing.open(course); });
+            return course;
+          }
+          return { render: render, refresh: function () { if (course && !$('[data-view="course"]').hidden) refresh(); } };
+        })();
+
+        /* ورود و ثبت‌نام نمایشی (فقط در حافظه) */
+        var Auth = (function () {
+          var mode = "login", after = null;
+          function setMode(m) {
+            mode = m;
+            $$("[data-auth-tab]").forEach(function (b) { var on = b.dataset.authTab === m; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
+            $$("[data-reg]").forEach(function (el) { el.hidden = m !== "register"; });
+            $("#auth-title").textContent = m === "login" ? "ورود به نور" : "ساخت حساب در نور";
+            $("#auth-submit").textContent = m === "login" ? "ورود" : "ثبت‌نام";
+            $("#auth-form [name=password]").setAttribute("autocomplete", m === "login" ? "current-password" : "new-password");
+            $("#auth-err").textContent = "";
+          }
+          function syncBtn() { $("#auth-label").textContent = S.user ? "پروفایل من" : "ورود / ثبت‌نام"; }
+          function open(cb, m) { after = cb || null; setMode(m || "login"); openModal("m-auth"); }
+          function init() {
+            $$("[data-auth-tab]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.authTab); }); });
+            $("#auth-form").addEventListener("submit", function (e) {
+              e.preventDefault();
+              var fd = new FormData(e.target), name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim().toLowerCase(), pass = String(fd.get("password") || "");
+              var err = $("#auth-err");
+              if (mode === "register" && name.length < 2) { err.textContent = "لطفاً نام خود را وارد کنید."; return; }
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
+              if (pass.length < 6) { err.textContent = "رمز عبور باید دست‌کم ۶ نویسه باشد."; return; }
+              var u = S.users.filter(function (x) { return x.email === email; })[0];
+              if (mode === "register") {
+                if (u) { err.textContent = "این ایمیل قبلاً ثبت شده است؛ وارد شوید."; return; }
+                S.users.push({ name: name, email: email, password: pass }); /* فقط در حافظه — در نسخه‌ی واقعی سمت سرور و با هش */
+                S.user = { name: name, email: email };
+              } else {
+                if (!u || u.password !== pass) { err.textContent = "ایمیل یا رمز عبور درست نیست. (در نسخه‌ی نمایشی ابتدا ثبت‌نام کنید.)"; return; }
+                S.user = { name: u.name, email: u.email };
+              }
+              persist(); syncBtn(); e.target.reset(); closeModal("m-auth");
+              toast("خوش آمدید، " + S.user.name + "!");
+              if (after) { var cb = after; after = null; setTimeout(cb, 300); }
+            });
+            $("#auth-btn").addEventListener("click", function () { if (S.user) Profile.open(); else open(); });
+            $("#logout-btn").addEventListener("click", function () { S.user = null; persist(); syncBtn(); closeModal("m-profile"); toast("از حساب خارج شدید."); });
+            syncBtn();
+          }
+          return { init: init, open: open };
+        })();
+
+        /* پروفایل من: پیشرفت دوره‌های ثبت‌نامی */
+        var Profile = {
+          open: function () {
+            var list = (D.courses || []).filter(function (c) { return S.enrolled.indexOf(c.id) > -1 || S.purchased.indexOf(c.id) > -1 || courseProgress(c).done > 0; });
+            $("#profile-body").innerHTML = '<p class="x-muted">' + esc(S.user.name) + ' · <span dir="ltr">' + esc(S.user.email) + "</span></p>" +
+              (S.subscribed ? '<p style="margin-top:8px"><span class="x-tag x-tag--gold">اشتراک ماهانه فعال (نمایشی)</span></p>' : "") +
+              '<h4 style="margin:16px 0 8px;font-weight:900">دوره‌های من</h4>' +
+              (list.length ? '<div style="display:grid;gap:12px">' + list.map(function (c) {
+                var pr = courseProgress(c);
+                return '<a class="x-card" href="#/course/' + c.id + '" data-close style="display:grid;gap:6px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:none"><strong>' + esc(c.title) + '</strong><div class="x-progress" role="progressbar" aria-label="پیشرفت ' + esc(c.title) + '" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pr.pct + '%"></i></div><span class="x-small x-muted">' + fa(pr.done) + " از " + fa(pr.total) + " درس · " + fa(pr.pct) + "٪</span></a>";
+              }).join("") + "</div>" : '<p class="x-muted">هنوز دوره‌ای را شروع نکرده‌اید. <a href="#/courses" data-close style="color:var(--x-accent);font-weight:700">مشاهده‌ی دوره‌ها</a></p>');
+            openModal("m-profile");
+          }
+        };
+
+        /* ── PaymentGateway: ماژول پرداخت (نمایشی) ──
+           اتصال واقعی به درگاه‌های ایرانی (مثل زرین‌پال یا IDPay) باید «سمت سرور» انجام شود:
+             ۱) مرورگر فقط سفارش {courseId یا plan} را به API سرور شما می‌فرستد (مثلاً POST /api/pay/request).
+             ۲) سرور با merchant_id / کلید API (که هرگز نباید در این فایل باشد) درخواست پرداخت را به درگاه می‌فرستد
+                و شناسه‌ی پرداخت (authority / id) و نشانی صفحه‌ی پرداخت را برمی‌گرداند.
+             ۳) کاربر به صفحه‌ی پرداخت درگاه هدایت می‌شود و پس از پرداخت به callback_url سایت برمی‌گردد.
+             ۴) سرور تراکنش را با متد verify درگاه تأیید و سپس دسترسی کاربر را در پایگاه داده فعال می‌کند.
+           تا آن زمان، pay() فقط یک پرداخت موفق نمایشی برمی‌گرداند. */
+        var PaymentGateway = {
+          provider: "demo", /* "zarinpal" | "idpay" در نسخه‌ی واقعی */
+          pay: function (order) {
+            /* TODO(real gateway): return fetch("/api/pay/request", { method: "POST", body: JSON.stringify(order) }) ... سپس هدایت به درگاه */
+            return new Promise(function (resolve) { setTimeout(function () { resolve({ ok: true, demo: true, refId: "DEMO-" + Date.now() }); }, 900); });
+          }
+        };
+        var MONTHLY_PRICE = 99000; /* قیمت نمایشی اشتراک ماهانه (تومان) */
+
+        /* مودال خرید درس‌های قفل‌شده */
+        var Pricing = (function () {
+          var course = null;
+          function open(c) {
+            course = c;
+            $("#pricing-sub").textContent = "«" + c.title + "» — درس اول رایگان است؛ برای بقیه‌ی درس‌ها یکی از گزینه‌ها را انتخاب کنید.";
+            $("#pricing-plans").innerHTML =
+              '<div class="x-plan"><span class="x-tag" style="justify-self:start">خرید یک‌باره</span><strong>' + money(c.price) + '</strong><span class="x-small x-muted">دسترسی همیشگی به همین دوره</span><button class="x-btn x-btn--primary" type="button" data-plan="once">پرداخت (نمایشی)</button></div>' +
+              '<div class="x-plan x-plan--pick"><span class="x-tag x-tag--gold" style="justify-self:start">اشتراک ماهانه</span><strong>' + money(MONTHLY_PRICE) + '</strong><span class="x-small x-muted">دسترسی به همه‌ی دوره‌ها، هر ماه</span><button class="x-btn x-btn--gold" type="button" data-plan="monthly">پرداخت (نمایشی)</button></div>';
+            openModal("m-pricing");
+          }
+          function init() {
+            $("#pricing-plans").addEventListener("click", function (e) {
+              var b = e.target.closest("[data-plan]"); if (!b) return;
+              var plan = b.dataset.plan, c = course;
+              if (!S.user) { closeModal("m-pricing"); toast("برای خرید ابتدا وارد شوید."); setTimeout(function () { Auth.open(function () { open(c); }); }, 250); return; }
+              $$("#pricing-plans button").forEach(function (x) { x.disabled = true; });
+              b.textContent = "در حال پرداخت…";
+              PaymentGateway.pay({ plan: plan, courseId: c.id, amount: plan === "once" ? c.price : MONTHLY_PRICE, user: S.user.email }).then(function (res) {
+                if (!res.ok) { toast("پرداخت انجام نشد."); return; }
+                if (plan === "once") { if (S.purchased.indexOf(c.id) < 0) S.purchased.push(c.id); } else S.subscribed = true;
+                if (S.enrolled.indexOf(c.id) < 0) S.enrolled.push(c.id);
+                persist(); closeModal("m-pricing"); CoursePage.refresh();
+                toast(plan === "once" ? "دوره باز شد (پرداخت نمایشی)." : "اشتراک ماهانه فعال شد (نمایشی).");
+              });
+            });
+          }
+          return { init: init, open: open };
+        })();
+
+        /* ───── ۸. پرسش و پاسخ احکام ───── */
+        /* AhkamEngine: تطبیق کلیدواژه‌ای روی متن نرمال‌شده، فقط در بانک همان مرجع. هرگز پاسخ تولید نمی‌کند. */
+        var AhkamEngine = (function () {
+          var COUNSEL = ["افسردگی", "افسرده", "طلاق", "اختلاف خانوادگی", "دعوای خانوادگی", "اضطراب", "خودکشی", "خودزنی", "ناامیدی", "مشاوره"].map(normalizeFa);
+          var STOP = ["حکم", "چیست", "چیه", "چه", "آیا", "است", "در", "را", "به", "از", "که", "برای", "با", "یا", "و", "می", "شود", "چگونه", "چطور", "باید"].map(normalizeFa);
+          function isCounseling(q) { var n = " " + normalizeFa(q) + " "; return COUNSEL.some(function (k) { return n.indexOf(k) > -1; }); }
+          function search(q, marjaId) {
+            var n = normalizeFa(q), words = n.split(" ").filter(function (w) { return w.length > 1 && STOP.indexOf(w) < 0; });
+            if (!words.length) return null;
+            var best = null, bestScore = 0;
+            (D["ahkam-bank"] || []).forEach(function (e) {
+              if (e.marjaId !== marjaId) return; /* فقط مرجع انتخاب‌شده */
+              var score = 0;
+              e.keywords.forEach(function (k) { var nk = normalizeFa(k); if (n.indexOf(nk) > -1) score += 2 + nk.split(" ").length; });
+              var qn = normalizeFa(e.question);
+              words.forEach(function (w) { if (qn.indexOf(w) > -1) score += 0.5; });
+              if (score > bestScore) { bestScore = score; best = e; }
+            });
+            return bestScore >= 2 ? best : null; /* دست‌کم یک کلیدواژه باید تطبیق کند */
+          }
+          return { isCounseling: isCounseling, search: search };
+        })();
+
+        /* ── AIProvider: رابط آینده برای هوش مصنوعی (فعلاً غیرفعال) ──
+           قرارداد: ask(question, marjaId) → Promise<{type:"answer", entry} | {type:"none"} | {type:"counsel"}>
+           اتصال آینده:
+             • بازیابی (retrieval) فقط از بانک رسمی و تأییدشده‌ی پاسخ‌ها (پایگاه داده‌ی سرور، entries با verified:true)،
+               فیلترشده بر اساس marjaId. مدل فقط اجازه دارد متن بازیابی‌شده را بازگو کند، نه این‌که پاسخ بسازد.
+             • فراخوانی API هوش مصنوعی باید سمت سرور باشد (کلید API هرگز در مرورگر نباشد)، مثلاً POST /api/ahkam/ask.
+             • اگر بازیابی چیزی پیدا نکرد، provider باید حتماً {type:"none"} برگرداند.
+           تا آن زمان، ask() مستقیماً از AhkamEngine (بانک محلی) استفاده می‌کند. */
+        var AIProvider = {
+          enabled: false,
+          ask: function (question, marjaId) {
+            if (AhkamEngine.isCounseling(question)) return Promise.resolve({ type: "counsel" });
+            /* TODO(future AI): if (this.enabled) return fetch("/api/ahkam/ask", {...}).then(r => r.json()) — با همان قرارداد */
+            var hit = AhkamEngine.search(question, marjaId);
+            return Promise.resolve(hit ? { type: "answer", entry: hit } : { type: "none" });
+          }
+        };
+
+        var Ahkam = (function () {
+          var log, input, sendBtn, busy = false;
+          function marja() { return (D.maraje || []).filter(function (m) { return m.id === S.marja; })[0] || null; }
+          function bubble(cls, html) { var b = document.createElement("div"); b.className = "x-bubble " + cls; b.innerHTML = html; log.appendChild(b); log.scrollTop = log.scrollHeight; return b; }
+          function renderMaraje() {
+            $("#maraje").innerHTML = (D.maraje || []).map(function (m) {
+              return '<button class="x-marja" type="button" role="radio" aria-checked="' + (S.marja === m.id) + '" data-marja="' + m.id + '"><span class="x-marja__dot" aria-hidden="true"></span><span>' + esc(m.name) + "</span></button>";
+            }).join("");
+          }
+          function suggestions() {
+            var m = marja(), box = $("#chat-suggest");
+            if (!m) { box.innerHTML = ""; return; }
+            var qs = (D["ahkam-bank"] || []).filter(function (e) { return e.marjaId === m.id; }).map(function (e) { return e.question; });
+            box.innerHTML = qs.map(function (q) { return '<button class="x-chip" type="button">' + esc(q) + "</button>"; }).join("");
+          }
+          function sync() {
+            var m = marja(), on = !!m;
+            $("#chat").classList.toggle("is-disabled", !on);
+            input.disabled = !on; sendBtn.disabled = !on;
+            $("#change-marja").hidden = !on;
+            $("#chat-marja").textContent = on ? "— مرجع انتخابی: " + m.name : "— ابتدا مرجع را انتخاب کنید";
+            input.placeholder = on ? "پرسش خود را بنویسید…" : "ابتدا مرجع تقلید را انتخاب کنید";
+            suggestions();
+          }
+          function choose(id) {
+            S.marja = id; persist(); renderMaraje(); sync();
+            var m = marja();
+            bubble("x-bubble--bot", "مرجع تقلید شما: <strong>" + esc(m.name) + "</strong>. پرسش خود را بنویسید؛ پاسخ فقط از بانک پرسش‌وپاسخ همین مرجع نمایش داده می‌شود.");
+            setTimeout(function () { input.focus({ preventScroll: true }); $("#chat").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); }, 100);
+          }
+          function ask(q) {
+            q = q.trim(); if (!q || busy || !marja()) return;
+            busy = true; sendBtn.disabled = true;
+            var m = marja();
+            bubble("x-bubble--user", esc(q));
+            var typing = bubble("x-bubble--bot", '<span class="x-typing" aria-label="در حال نوشتن"><i></i><i></i><i></i></span>');
+            AIProvider.ask(q, m.id).then(function (res) {
+              setTimeout(function () {
+                typing.remove();
+                if (res.type === "counsel") {
+                  bubble("x-bubble--bot", "این پرسش به مشاوره‌ی خانوادگی یا روانی مربوط است و در این بخش پاسخ داده نمی‌شود. با مهربانی پیشنهاد می‌کنیم با یک مشاور یا متخصص دارای صلاحیت گفت‌وگو کنید. اگر احساس خطر می‌کنید، همین حالا از یک فرد مورد اعتماد یا مرکز درمانی نزدیک کمک بگیرید.");
+                } else if (res.type === "answer") {
+                  var e = res.entry;
+                  bubble("x-bubble--bot", '<div class="x-bubble__meta"><strong>' + esc(m.name) + "</strong>" + (e.verified ? "" : '<span class="x-tag x-tag--test">داده‌ی آزمایشی</span>') + '</div><p style="font-weight:700">' + esc(e.question) + "</p><p>" + esc(e.answer) + '</p><p class="x-bubble__src">منبع: ' + esc(e.source) + '</p><p class="x-bubble__fixed">این پاسخ جایگزین استفتا از دفتر مرجع نیست</p>');
+                } else {
+                  bubble("x-bubble--bot", "<strong>پاسخ قطعی ندارم.</strong><p>برای این پرسش لطفاً با دفتر رسمی " + esc(m.name) + ' تماس بگیرید:</p><p class="x-bubble__src">' + esc(m.office) + '</p><p class="x-bubble__fixed">این پاسخ جایگزین استفتا از دفتر مرجع نیست</p>');
+                }
+                busy = false; sendBtn.disabled = false; input.focus({ preventScroll: true });
+              }, reduce ? 150 : 900);
+            });
+          }
+          function init() {
+            log = $("#chat-log"); input = $("#chat-input"); sendBtn = $("#chat-send");
+            renderMaraje();
+            $("#maraje").addEventListener("click", function (e) { var b = e.target.closest("[data-marja]"); if (b) choose(b.dataset.marja); });
+            $("#maraje").addEventListener("keydown", function (e) {
+              if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) < 0) return;
+              e.preventDefault(); var l = $$("[data-marja]"), i = l.indexOf(document.activeElement), d = e.key === "ArrowLeft" || e.key === "ArrowDown" ? 1 : -1;
+              l[(i + d + l.length) % l.length].focus();
+            });
+            $("#change-marja").addEventListener("click", function () { S.marja = null; persist(); renderMaraje(); sync(); var f = $("[data-marja]"); if (f) { f.focus(); f.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } });
+            $("#chat-form").addEventListener("submit", function (e) { e.preventDefault(); var q = input.value; input.value = ""; ask(q); });
+            $("#chat-suggest").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) ask(b.textContent); });
+            bubble("x-bubble--bot", "سلام! برای شروع، مرجع تقلید خود را در بالا انتخاب کنید.");
+            sync();
+          }
+          return { init: init };
+        })();
+        /* ───── ۹. بخش کودکان ───── */
+        /* تصویرهای نمادین (بدون چهره‌ی پیامبران): کشتی، ماهی، موج، کوه، ستاره و… */
+        var ART = {
+          ark: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 112c20-8 30 8 50 0s30-8 50 0 30 8 50 0 30-8 50 0v28H0z" fill="#4cc9f0"/><path d="M30 78h140l-18 30H48z" fill="#c8814a" stroke="#7a4a26" stroke-width="3" stroke-linejoin="round"/><rect x="62" y="48" width="76" height="30" rx="4" fill="#f4c27a" stroke="#7a4a26" stroke-width="3"/><path d="M56 50 100 28l44 22z" fill="#e76f51" stroke="#7a4a26" stroke-width="3" stroke-linejoin="round"/><circle cx="82" cy="63" r="5" fill="#7a4a26"/><circle cx="100" cy="63" r="5" fill="#7a4a26"/><circle cx="118" cy="63" r="5" fill="#7a4a26"/><path d="M150 30c4-8 14-8 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+          whale: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 110c20-8 30 8 50 0s30-8 50 0 30 8 50 0 30-8 50 0v30H0z" fill="#4cc9f0"/><path d="M30 84c0-26 30-44 70-44 34 0 56 16 62 34l22-14c-2 16-6 26-12 32 6 6 10 14 12 26l-22-12c-10 14-32 22-62 22-40 0-70-16-70-44z" fill="#5e60ce" stroke="#3a3c8f" stroke-width="3" stroke-linejoin="round"/><path d="M40 96c20 12 70 14 104 2" fill="none" stroke="#c7c8ff" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="72" r="5" fill="#fff"/><circle cx="63" cy="72" r="2.5" fill="#2b2d42"/><path d="M90 40c-2-12 4-20 10-24M100 40c2-10 8-16 14-18" fill="none" stroke="#9be7ff" stroke-width="3" stroke-linecap="round"/></svg>',
+          sun: '<svg viewBox="0 0 200 140" aria-hidden="true"><circle cx="100" cy="64" r="30" fill="#ffd23f"/><g stroke="#ffb703" stroke-width="5" stroke-linecap="round"><path d="M100 18v10M100 100v10M54 64h10M136 64h10M68 32l7 7M125 89l7 7M68 96l7-7M125 39l7-7"/></g><path d="M0 124c40-16 80-16 120-4s60 10 80 0v20H0z" fill="#80ed99"/></svg>',
+          rain: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M50 50a18 18 0 0 1 4-34 26 26 0 0 1 50 2 18 18 0 0 1 12 32z" fill="#9aa5c4"/><path d="M110 56a16 16 0 0 1 4-30 22 22 0 0 1 42 4 16 16 0 0 1 8 26z" fill="#b6bfd8"/><g stroke="#4cc9f0" stroke-width="4" stroke-linecap="round"><path d="M60 64l-6 12M84 64l-6 12M108 68l-6 12M132 68l-6 12M150 66l-6 12"/></g><path d="M0 108c25-14 40 10 65 0s40-14 65 0 45 10 70 0v32H0z" fill="#3a86ff"/></svg>',
+          mountain: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 120 80 40l30 40 20-22 50 62z" fill="#8ac926" stroke="#4d7a12" stroke-width="3" stroke-linejoin="round"/><path d="M66 58 80 40l14 18-8 6-6-6-6 6z" fill="#fff"/><path d="M70 50h44l-8 12H78z" fill="#c8814a" stroke="#7a4a26" stroke-width="2.5"/><path d="M150 26c6-4 10 2 6 6M30 30a10 10 0 0 1 18-4" fill="none" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/><path d="M0 128c40-8 80-8 120 0s60 6 80 0v12H0z" fill="#4cc9f0"/></svg>',
+          stars: '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" rx="18" fill="#3d348b"/><path d="M128 30a26 26 0 1 0 22 40 22 22 0 1 1-22-40z" fill="#ffd23f"/><g fill="#fff"><path d="m50 30 3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="m80 80 2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/><path d="m40 96 2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/><path d="m170 104 2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/></g></svg>',
+          ship: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 110c20-8 30 8 50 0s30-8 50 0 30 8 50 0 30-8 50 0v30H0z" fill="#4cc9f0"/><path d="M50 90h100l-14 20H64z" fill="#e76f51" stroke="#8a3b26" stroke-width="3" stroke-linejoin="round"/><path d="M100 24v66" stroke="#7a4a26" stroke-width="4"/><path d="M104 28c26 10 34 34 34 56h-34z" fill="#fff" stroke="#c9cfe0" stroke-width="2"/><path d="M96 36c-18 10-24 30-24 48h24z" fill="#ffd23f"/></svg>',
+          waves: '<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" rx="18" fill="#cfe9ff"/><path d="M0 70c20-20 40-20 60 0s40 20 60 0 40-20 60 0 20 10 20 10v60H0z" fill="#3a86ff"/><path d="M0 96c20-14 40-14 60 0s40 14 60 0 40-14 60 0 20 6 20 6v38H0z" fill="#4cc9f0"/><path d="M40 30l10-6 4 10M120 26l14-4" fill="none" stroke="#5e6b8a" stroke-width="3" stroke-linecap="round"/></svg>',
+          plant: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M0 116c40-8 80-8 120 0s60 6 80 0v24H0z" fill="#f4d58d"/><path d="M100 116V60" stroke="#4d7a12" stroke-width="5" stroke-linecap="round"/><path d="M100 70c-30-4-46-24-46-40 26 0 44 16 46 40zM100 62c26-8 40-28 38-44-24 2-38 20-38 44z" fill="#80ed99" stroke="#4d7a12" stroke-width="3"/><circle cx="160" cy="34" r="14" fill="#ffd23f"/></svg>',
+          moon: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M110 22a44 44 0 1 0 38 66 38 38 0 1 1-38-66z" fill="#ffd23f"/><g fill="#fff"><circle cx="60" cy="40" r="3"/><circle cx="160" cy="30" r="2.5"/><circle cx="50" cy="100" r="2.5"/></g><path d="M150 96v18M144 114h12a6 6 0 0 1-12 0z" stroke="#ff6b6b" stroke-width="3" fill="#ff6b6b"/></svg>',
+          mosque: '<svg viewBox="0 0 200 140" aria-hidden="true"><path d="M60 70c0-24 18-38 40-38s40 14 40 38z" fill="#4cc9f0" stroke="#2b2d42" stroke-width="3"/><rect x="56" y="70" width="88" height="50" fill="#ffd23f" stroke="#2b2d42" stroke-width="3"/><path d="M90 120V98a10 10 0 0 1 20 0v22z" fill="#ff6b6b" stroke="#2b2d42" stroke-width="3"/><rect x="34" y="50" width="14" height="70" fill="#b8a1ff" stroke="#2b2d42" stroke-width="3"/><rect x="152" y="50" width="14" height="70" fill="#b8a1ff" stroke="#2b2d42" stroke-width="3"/><path d="M100 32v-10M96 18a5 5 0 1 0 6-4 4 4 0 1 1-6 4z" stroke="#2b2d42" stroke-width="2.5" fill="#ffd23f"/></svg>'
+        };
+
+        var Kids = (function () {
+          var K, age = "all", startedAt = null, usedMs = 0, tick = null;
+          /* تنظیمات والدین (در حافظه) — فوراً اعمال می‌شود */
+          var P = { types: {}, ages: {}, limit: 0, history: [], authed: false };
+          var TYPE_ICON = { story: "📖", audiobook: "🎧", animation: "🎬", coloring: "🖍️", game: "🧩" };
+          var BTN = ["k-btn--sky", "k-btn--mint", "k-btn--lav"];
+          function typeOf(id) { return K.types.filter(function (t) { return t.id === id; })[0]; }
+          function remainingMs() { return P.limit ? P.limit * 60000 - usedMs - (startedAt ? Date.now() - startedAt : 0) : Infinity; }
+          function renderAges() {
+            var visible = K.ages.filter(function (a) { return P.ages[a.id]; });
+            if (age !== "all" && !P.ages[age]) age = "all";
+            $("#k-ages").innerHTML = '<button class="k-btn" type="button" data-age="all" aria-pressed="' + (age === "all") + '">همه</button>' +
+              visible.map(function (a, i) { return '<button class="k-btn ' + BTN[i % 3] + '" type="button" data-age="' + a.id + '" aria-pressed="' + (age === a.id) + '">' + a.label + "</button>"; }).join("");
+          }
+          function render() {
+            renderAges();
+            var box = $("#k-content");
+            if (remainingMs() <= 0) {
+              box.innerHTML = '<div class="k-rest">' + ART.stars + '<h2>وقت استراحت است!</h2><p style="font-weight:700">زمان امروزت تمام شد. حالا برو با خانواده بازی کن یا کمی نقاشی روی کاغذ بکش 🌙</p></div>';
+              $(".k-rest svg").style.cssText = "width:200px;margin:0 auto";
+              return;
+            }
+            var html = "";
+            K.types.forEach(function (t) {
+              if (!P.types[t.id]) return;
+              var items = K.items.filter(function (it) { return it.type === t.id && it.ages.some(function (a) { return P.ages[a]; }) && (age === "all" || it.ages.indexOf(age) > -1); });
+              if (!items.length) return;
+              html += '<section class="k-section"><h2><span aria-hidden="true">' + TYPE_ICON[t.id] + "</span>" + esc(t.label) + '</h2><div class="k-grid">' + items.map(function (it) {
+                var ages = it.ages.filter(function (a) { return P.ages[a]; }).map(function (a) { return K.ages.filter(function (x) { return x.id === a; })[0].label; });
+                return '<button class="k-card" type="button" data-item="' + it.id + '" style="--kc:' + t.color + '"><span class="k-card__art">' + (ART[it.art] || ART.stars) + '</span><span class="k-card__t">' + esc(it.title) + '</span><span class="k-card__d">' + esc(it.desc) + '</span><span class="k-card__age">' + ages.join("، ") + "</span></button>";
+              }).join("") + "</div></section>";
+            });
+            box.innerHTML = html || '<p class="k-empty">فعلاً محتوایی برای نمایش نیست. از بزرگ‌ترها بخواه در «بخش والدین» محتوا را روشن کنند.</p>';
+          }
+          function logView(it) { var d = new Date(); P.history.unshift({ title: it.title, time: fa(String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0")) }); }
+          function body(html) { $("#kids-body").innerHTML = html; }
+
+          /* قصه‌خوان صفحه‌به‌صفحه */
+          function story(it) {
+            var i = 0;
+            function page() {
+              var p = it.pages[i];
+              body('<div class="k-story"><div class="k-story__art">' + (ART[p.art] || ART.stars) + '</div><p class="k-story__text" aria-live="polite">' + esc(p.text) + '</p><div class="k-story__nav"><button class="k-btn k-btn--sky" type="button" data-p="-1"' + (i === 0 ? " disabled" : "") + '>قبلی</button><div class="k-dots" aria-label="صفحه‌ی ' + fa(i + 1) + " از " + fa(it.pages.length) + '">' + it.pages.map(function (_, j) { return "<i" + (j === i ? ' class="is-on"' : "") + "></i>"; }).join("") + '</div><button class="k-btn ' + (i === it.pages.length - 1 ? "k-btn--coral" : "k-btn--mint") + '" type="button" data-p="1">' + (i === it.pages.length - 1 ? "پایان 🌟" : "بعدی") + "</button></div></div>");
+            }
+            page();
+            $("#kids-body").onclick = function (e) {
+              var b = e.target.closest("[data-p]"); if (!b) return;
+              var n = i + +b.dataset.p;
+              if (n >= it.pages.length) { closeModal("m-kids"); confetti(); return; }
+              i = Math.max(0, n); page(); var f = $("#kids-body [data-p='1']"); if (f) f.focus();
+            };
+          }
+          function media(it, kind) {
+            var has = kind === "audio" ? it.audio : it.video;
+            var player = has ? (kind === "audio" ? '<audio controls preload="none" src="' + esc(it.audio) + '" style="width:100%"></audio>' : '<video controls preload="metadata" playsinline src="' + esc(it.video) + '" style="width:100%;border-radius:20px"></video>') :
+              '<div class="k-story__art" style="height:220px">' + (ART[it.art] || ART.stars) + '</div><p class="k-story__text" style="margin-top:10px">' + (kind === "audio" ? "🎧 قصه‌ی صوتی به‌زودی اینجا پخش می‌شود" : "🎬 انیمیشن به‌زودی اینجا پخش می‌شود") + "</p>";
+            body('<div class="k-story">' + player + "</div>");
+            $("#kids-body").onclick = null;
+          }
+
+          /* رنگ‌آمیزی: لمس هر بخش = رنگ انتخاب‌شده */
+          function coloring() {
+            var colors = ["#ff6b6b", "#ffd23f", "#80ed99", "#4cc9f0", "#b8a1ff", "#ff9f1c", "#2a9d8f", "#f78fb3", "#8d6e63", "#ffffff"];
+            var names = ["قرمز", "زرد", "سبز", "آبی", "بنفش", "نارنجی", "سبزآبی", "صورتی", "قهوه‌ای", "سفید (پاک‌کن)"];
+            var cur = colors[0];
+            var R = function (id, label, d, tag) { return "<" + (tag || "path") + ' data-region="' + id + '" fill="#ffffff" role="button" tabindex="0" aria-label="' + label + '" ' + d + "/>"; };
+            var svg = '<svg viewBox="0 0 320 240" role="img" aria-label="نقاشی مسجد، فانوس و هلال ماه برای رنگ‌آمیزی">' +
+              R("sky", "آسمان", 'd="M2 2h316v196H2z"') +
+              R("ground", "زمین", 'd="M2 198h316v40H2z"') +
+              R("moon", "هلال ماه", 'd="M268 22a26 26 0 1 0 22 42 21 21 0 1 1-22-42z"') +
+              R("star1", "ستاره", 'd="m40 26 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"') +
+              R("min1", "مناره‌ی راست", 'd="M232 80h22v118h-22z"') +
+              R("min1top", "سر مناره‌ی راست", 'd="M228 80l15-26 15 26z"') +
+              R("min2", "مناره‌ی چپ", 'd="M66 80h22v118H66z"') +
+              R("min2top", "سر مناره‌ی چپ", 'd="M62 80l15-26 15 26z"') +
+              R("body", "دیوار مسجد", 'd="M100 118h120v80H100z"') +
+              R("dome", "گنبد", 'd="M106 118c0-36 24-58 54-58s54 22 54 58z"') +
+              R("door", "در مسجد", 'd="M146 198v-34a14 14 0 0 1 28 0v34z"') +
+              R("win1", "پنجره", 'd="M112 152v-14a8 8 0 0 1 16 0v14z"') +
+              R("win2", "پنجره", 'd="M192 152v-14a8 8 0 0 1 16 0v14z"') +
+              R("lamp", "فانوس", 'd="M30 128h28l-4 40H34z"') +
+              R("lamptop", "سقف فانوس", 'd="M28 128l16-14 16 14z"') +
+              '<path d="M44 114v-12M160 60V44" stroke="#2b2d42" stroke-width="3" fill="none"/><circle cx="160" cy="40" r="5" fill="#2b2d42"/></svg>';
+            body('<div class="k-color">' + svg + '<div class="k-palette" role="group" aria-label="رنگ‌ها">' + colors.map(function (c, i) { return '<button class="k-swatch" type="button" style="background:' + c + '" data-c="' + c + '" aria-label="' + names[i] + '" aria-pressed="' + (i === 0) + '"></button>'; }).join("") + '</div><div class="x-row" style="justify-content:center"><button class="k-btn k-btn--coral" type="button" data-reset>از اول</button><button class="k-btn k-btn--mint" type="button" data-done>تمام شد! 🎉</button></div></div>');
+            var host = $("#kids-body");
+            function paint(el) { el.setAttribute("fill", cur); if (!reduce && el.animate) el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 250 }); }
+            host.onclick = function (e) {
+              var r = e.target.closest("[data-region]"); if (r) { paint(r); return; }
+              var s = e.target.closest("[data-c]");
+              if (s) { cur = s.dataset.c; $$("[data-c]", host).forEach(function (x) { x.setAttribute("aria-pressed", String(x === s)); }); return; }
+              if (e.target.closest("[data-reset]")) $$("[data-region]", host).forEach(function (x) { x.setAttribute("fill", "#ffffff"); });
+              if (e.target.closest("[data-done]")) confetti();
+            };
+            host.onkeydown = function (e) { var r = e.target.closest && e.target.closest("[data-region]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); paint(r); } };
+          }
+
+          /* بازی حافظه */
+          function memory() {
+            var cards = shuffle(K.memory.concat(K.memory)), open = [], lock = false, found = 0, moves = 0;
+            body('<p class="x-muted" style="text-align:center;font-weight:700">کارت‌ها را بچرخان و جفت‌های یکسان را پیدا کن! <span id="k-moves"></span></p><div class="k-memory">' + cards.map(function (c, i) {
+              return '<button class="k-tile" type="button" data-i="' + i + '" aria-label="کارت ' + fa(i + 1) + '"><span class="k-tile__back" aria-hidden="true">⭐</span><span class="k-tile__front" aria-hidden="true">' + c.icon + "</span></button>";
+            }).join("") + '</div><div class="x-row" style="justify-content:center"><button class="k-btn k-btn--sky" type="button" data-again>بازی دوباره</button></div>');
+            var host = $("#kids-body");
+            host.onclick = function (e) {
+              if (e.target.closest("[data-again]")) { memory(); return; }
+              var t = e.target.closest(".k-tile"); if (!t || lock || t.classList.contains("is-up") || t.classList.contains("is-match")) return;
+              var c = cards[+t.dataset.i];
+              t.classList.add("is-up"); t.setAttribute("aria-label", c.name); open.push(t);
+              if (open.length < 2) return;
+              moves++; $("#k-moves").textContent = "· حرکت‌ها: " + fa(moves);
+              var a = open[0], b = open[1]; open = [];
+              if (cards[+a.dataset.i].name === cards[+b.dataset.i].name) {
+                a.classList.add("is-match"); b.classList.add("is-match"); found++;
+                if (found === K.memory.length) setTimeout(function () { confetti(); $("#k-moves").textContent = "· آفرین! همه را پیدا کردی 🎉"; }, 400);
+              } else {
+                lock = true;
+                setTimeout(function () { [a, b].forEach(function (x) { x.classList.remove("is-up"); x.setAttribute("aria-label", "کارت " + fa(+x.dataset.i + 1)); }); lock = false; }, 900);
+              }
+            };
+          }
+
+          /* مسابقه «کدام درست است؟» */
+          function quiz() {
+            var qs = shuffle(K.quiz), i = 0, score = 0;
+            function q() {
+              if (i >= qs.length) {
+                body('<div class="k-rest"><h2>آفرین قهرمان! 🏆</h2><p class="k-quiz__q">' + fa(score) + " از " + fa(qs.length) + ' پاسخ درست</p><button class="k-btn k-btn--mint" type="button" data-again>دوباره بازی کن</button></div>');
+                confetti(); return;
+              }
+              var item = qs[i], order = shuffle(item.options.map(function (o, j) { return j; }));
+              body('<p class="x-muted" style="text-align:center;font-weight:700">پرسش ' + fa(i + 1) + " از " + fa(qs.length) + '</p><p class="k-quiz__q">' + esc(item.q) + '</p><div class="k-quiz__opts">' + order.map(function (j, n) { return '<button class="k-btn ' + (n ? "k-btn--lav" : "k-btn--sky") + '" type="button" data-o="' + j + '">' + esc(item.options[j]) + "</button>"; }).join("") + "</div>");
+            }
+            q();
+            $("#kids-body").onclick = function (e) {
+              if (e.target.closest("[data-again]")) { quiz(); return; }
+              var b = e.target.closest("[data-o]"); if (!b || b.disabled) return;
+              var right = +b.dataset.o === qs[i].answer;
+              if (right) {
+                score++; b.classList.add("is-right"); b.textContent += " ✓";
+                $$("[data-o]", $("#kids-body")).forEach(function (x) { x.disabled = true; });
+                confetti(true);
+                setTimeout(function () { i++; q(); var f = $("#kids-body button"); if (f) f.focus(); }, 1100);
+              } else { b.classList.add("is-wrong"); b.disabled = true; }
+            };
+          }
+
+          function openItem(id) {
+            var it = K.items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+            if (remainingMs() <= 0) { render(); return; }
+            logView(it);
+            $("#kids-title").textContent = it.title;
+            if (it.type === "story") story(it);
+            else if (it.type === "audiobook") media(it, "audio");
+            else if (it.type === "animation") media(it, "video");
+            else if (it.type === "coloring") coloring();
+            else if (it.game === "memory") memory();
+            else quiz();
+            openModal("m-kids");
+          }
+
+          /* شمارش زمان استفاده (فقط وقتی بخش کودکان باز است و زبانه دیده می‌شود) */
+          function startClock() { if (!startedAt && !document.hidden) startedAt = Date.now(); clearInterval(tick); tick = setInterval(function () { if (remainingMs() <= 0) { stopClock(); closeModal("m-kids"); render(); } }, 15000); }
+          function stopClock() { if (startedAt) { usedMs += Date.now() - startedAt; startedAt = null; } clearInterval(tick); }
+          document.addEventListener("visibilitychange", function () { if ($('[data-view="kids"]').hidden) return; if (document.hidden) stopClock(); else startClock(); });
+
+          /* ── بخش والدین ──
+             رمز نمایشی والدین: valedin1405  (فقط در همین توضیح؛ در کد به‌صورت هش مقایسه می‌شود.
+             در نسخه‌ی واقعی، رمز باید سمت سرور و با هش امن بررسی شود.) */
+          var PARENT_HASH = "nmv15e";
+          function hash(s) { var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return x.toString(36); }
+          function dash() {
+            $("#dash-types").innerHTML = K.types.map(function (t) { return '<label class="x-switch"><span>' + esc(t.label) + '</span><input type="checkbox" data-t="' + t.id + '"' + (P.types[t.id] ? " checked" : "") + " /></label>"; }).join("");
+            $("#dash-ages").innerHTML = K.ages.map(function (a) { return '<label class="x-switch"><span>' + esc(a.label) + '</span><input type="checkbox" data-a="' + a.id + '"' + (P.ages[a.id] ? " checked" : "") + " /></label>"; }).join("");
+            $("#dash-limit").value = String(P.limit);
+            var used = Math.round((usedMs + (startedAt ? Date.now() - startedAt : 0)) / 60000);
+            $("#dash-used").textContent = "زمان استفاده در این نشست: " + fa(used) + " دقیقه";
+            $("#dash-history").innerHTML = P.history.length ? P.history.map(function (h) { return "<li>" + esc(h.title) + " — " + h.time + "</li>"; }).join("") : "<li>هنوز چیزی دیده نشده است.</li>";
+          }
+          function init() {
+            K = D.kids;
+            K.types.forEach(function (t) { P.types[t.id] = true; });
+            K.ages.forEach(function (a) { P.ages[a.id] = true; });
+            $("#k-ages").addEventListener("click", function (e) { var b = e.target.closest("[data-age]"); if (b) { age = b.dataset.age; render(); } });
+            $("#k-content").addEventListener("click", function (e) { var c = e.target.closest("[data-item]"); if (c) openItem(c.dataset.item); });
+            $("#m-kids").addEventListener("modal:close", function () { $$("#kids-body audio, #kids-body video").forEach(function (m) { m.pause(); }); setTimeout(function () { if (!$("#m-kids").classList.contains("is-open")) body(""); }, 350); });
+            $("#parent-btn").addEventListener("click", function () { if (P.authed) { dash(); openModal("m-dash"); } else { $("#parent-err").textContent = ""; openModal("m-parent"); } });
+            $("#parent-form").addEventListener("submit", function (e) {
+              e.preventDefault();
+              var v = $("#parent-pass").value;
+              if (hash(v) !== PARENT_HASH) { $("#parent-err").textContent = "رمز درست نیست."; return; }
+              P.authed = true; $("#parent-pass").value = ""; closeModal("m-parent");
+              setTimeout(function () { dash(); openModal("m-dash"); }, 250);
+            });
+            $("#m-dash").addEventListener("change", function (e) {
+              var t = e.target;
+              if (t.dataset.t) P.types[t.dataset.t] = t.checked;
+              if (t.dataset.a) P.ages[t.dataset.a] = t.checked;
+              if (t.id === "dash-limit") { P.limit = +t.value; if (P.limit && remainingMs() > 0 && !$('[data-view="kids"]').hidden) startClock(); }
+              render(); toast("تنظیمات اعمال شد.");
+            });
+            $("#dash-lock").addEventListener("click", function () { P.authed = false; closeModal("m-dash"); toast("بخش والدین قفل شد."); });
+            render();
+          }
+          return { init: init, enter: function () { startClock(); render(); }, leave: stopClock };
+        })();
+        hooks["kids:enter"] = function () { Kids.enter(); };
+        hooks["kids:leave"] = function () { Kids.leave(); };
+
+        /* کاغذرنگی جشن */
+        function confetti(small) {
+          if (reduce) return;
+          var c = $("#confetti"), ctx = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+          c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+          var cols = ["#ffd23f", "#4cc9f0", "#80ed99", "#ff6b6b", "#b8a1ff"], n = small ? 70 : 160, ps = [];
+          for (var i = 0; i < n; i++) ps.push({ x: c.width / 2 + (Math.random() - 0.5) * 120 * dpr, y: c.height * 0.55, vx: (Math.random() - 0.5) * 14 * dpr, vy: -(Math.random() * 14 + 6) * dpr, s: (Math.random() * 6 + 4) * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[i % cols.length] });
+          var t0 = performance.now();
+          (function f(t) {
+            ctx.clearRect(0, 0, c.width, c.height);
+            ps.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += 0.35 * dpr; p.vx *= 0.99; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s / 1.6); ctx.restore(); });
+            if (t - t0 < 2200) requestAnimationFrame(f); else ctx.clearRect(0, 0, c.width, c.height);
+          })(t0);
+        }
+
+        /* ───── ۱۰. تماس با ما ───── */
+        function initContact() {
+          var C = window.SITE_CONFIG || {};
+          var row = function (icon, html) { return "<li>" + icon + "<span>" + html + "</span></li>"; };
+          $("#contact-info").innerHTML =
+            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', '<span dir="ltr">' + esc(C.email) + "</span>") +
+            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>', esc(C.phone)) +
+            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>', esc(C.address)) +
+            (C.socials || []).map(function (s) { return row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>', esc(s.name) + ': <span dir="ltr">' + esc(s.handle) + "</span>"); }).join("");
+          $("#contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var f = e.target, err = $("#contact-err");
+            if (f.name.value.trim().length < 2) { err.textContent = "لطفاً نام خود را بنویسید."; f.name.focus(); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { err.textContent = "ایمیل معتبر نیست."; f.email.focus(); return; }
+            if (f.msg.value.trim().length < 5) { err.textContent = "پیام کوتاه است."; f.msg.focus(); return; }
+            err.textContent = ""; f.reset(); toast("پیام شما ثبت شد (نمایشی؛ چیزی ارسال نشد).");
+          });
+        }
+
+        /* ───── ۱۱. راه‌اندازی ───── */
+        startTyper();
+        DataLoader.loadAll(["duas", "occasions", "courses", "teachers", "ahkam-bank", "maraje", "kids"]).then(function (data) {
+          D = data;
+          try { DailyCard.init(); } catch (e) { console.error(e); }
+          renderHome(); CourseList.init(); Auth.init(); Pricing.init(); Ahkam.init(); Kids.init(); initContact();
+          route();
+          setTimeout(hideLoader, reduce ? 0 : 450);
+        });
+      })();
+    </script>
+  </body>
+</html>
