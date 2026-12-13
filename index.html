@@ -886,6 +886,263 @@
         .x-menu, .x-nav.is-open .x-menu { transition: none; }
       }
     </style>
+    <style id="story-styles">
+      /* ═════ روایت اسکرولی صفحه‌ی اصلی — بدون .st-on همه‌چیز ایستا و پشت‌سرهم است ═════ */
+      html { overflow-x: clip; }
+      .st-scene { position: relative; --p: 0; --in: 1; overflow-x: clip; }
+      .st-scene.st-paths { overflow-x: visible; }
+      .st-scene.is-target .st-label { animation: st-flash 1.2s var(--e-ease); }
+      @keyframes st-flash { 0%, 100% { box-shadow: var(--e-sh-raised); } 35% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--e-brand) 30%, transparent), var(--e-sh-raised); } }
+      .st-pin { position: relative; }
+      .st-label { display: inline-flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; margin: 0 auto 16px; padding: 4px 14px; border-radius: var(--e-pill); background: var(--e-brandsoft); color: var(--e-brand); font-size: 0.8125rem; font-weight: 600; line-height: 1.8; }
+      .st-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--x-gold); }
+      .st-scene > .st-label { display: flex; position: sticky; top: 76px; z-index: 5; box-shadow: var(--e-sh-raised); }
+      .st-deco { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; filter: blur(40px); opacity: 0.35; }
+      .st-deco--a { top: 10%; right: -6%; width: 320px; height: 320px; background: radial-gradient(circle, #e0be70, transparent 70%); }
+      .st-deco--b { top: 30%; left: -8%; width: 360px; height: 360px; background: radial-gradient(circle, #0e9a70, transparent 70%); }
+      .st-deco--c { bottom: 0; right: 20%; width: 380px; height: 380px; background: radial-gradient(circle, #e0be70, #0e9a7066 50%, transparent 72%); }
+      [data-theme="dark"] .st-deco { opacity: 0.22; }
+
+      /* ۱. آغاز */
+      .st-open { padding-top: clamp(40px, 8vw, 96px); text-align: center; }
+      .st-open .st-pin { display: grid; justify-items: center; align-content: center; gap: 8px; }
+      .st-orbwrap { position: absolute; top: 0; left: 50%; width: 360px; height: 360px; margin-left: -180px; z-index: 0; pointer-events: none; }
+      .st-orbwrap .x-orb { position: relative; top: 0; left: 0; margin: 0; opacity: 0.6; }
+      [data-theme="dark"] .st-orbwrap .x-orb { opacity: 0.45; }
+      .st-open__title, .st-open__verse, .st-hint { position: relative; z-index: 1; }
+      .st-open__h1 { margin-top: 16px; font-size: clamp(2.5rem, 8vw, 6.5rem); font-weight: 600; line-height: 1.35; color: var(--e-strong); }
+      .st-open__h1 em { font-style: normal; color: var(--e-brand); }
+      .st-w { display: inline-block; }
+      .st-open__verse { display: grid; justify-items: center; gap: 6px; max-width: 760px; padding: 0 8px; }
+      .st-verse { font-family: var(--x-naskh); font-size: clamp(1.6rem, 4.4vw, 2.6rem); line-height: 2; font-weight: 700; color: var(--x-goldtext, var(--e-gold)); direction: rtl; }
+      .st-verse__fa { font-size: 1.125rem; color: var(--e-strong); }
+      .st-verse__fa small { color: var(--e-weak); font-size: 0.875rem; }
+      .st-open .x-hero__sub { margin-top: 8px; font-size: 1.125rem; color: var(--e-weak); }
+      .st-hint { display: none; }
+
+      /* ۲. سرآغاز نور */
+      .st-light { text-align: center; }
+      .st-light .st-pin { display: grid; gap: 24px; justify-items: center; padding-top: 40px; }
+      .st-beam, .st-glow { display: none; }
+      .st-light__q { position: relative; z-index: 2; font-size: clamp(2rem, 5.5vw, 3.75rem); line-height: 1.5; color: var(--e-strong); }
+      .st-light__q span { color: var(--e-brand); }
+      .st-photo { position: relative; width: 100%; height: clamp(280px, 50vw, 520px); border-radius: var(--e-r-l); overflow: hidden; box-shadow: var(--e-sh-overlay); }
+      .st-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .st-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, #0a0d1dcc); }
+      .st-photo__copy { position: absolute; inset: auto 0 0; z-index: 1; padding: clamp(20px, 5vw, 56px); color: #fff; display: grid; gap: 8px; background-color: #0a0d1dcc; text-shadow: 0 1px 12px #0a0d1d; }
+      .st-photo__copy p { color: #ffffffd9; font-size: 1.125rem; }
+      .st-photo__copy .st-photo__big { color: #fff; font-size: clamp(1.5rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.6; }
+
+      /* ۳. مسیرها */
+      .st-paths { padding-top: clamp(56px, 8vw, 96px); }
+      .st-paths__head { max-width: 720px; margin: 0 auto 32px; text-align: center; }
+      .st-paths__head h2 { margin-top: 8px; font-size: 2rem; line-height: 1.5; }
+      .st-paths__head h2 span { color: var(--e-brand); }
+      .st-paths__head p:last-child { margin-top: 8px; color: var(--e-weak); font-size: 1.125rem; }
+      .st-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+      .st-path { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px; min-height: 300px; border-radius: var(--e-r-l); background: var(--e-raised); border: 1px solid var(--e-border); box-shadow: var(--e-sh-raised); overflow: hidden; }
+      .st-path__num { position: absolute; top: 12px; left: 20px; font-size: 4.5rem; font-weight: 600; line-height: 1; color: var(--e-brand); opacity: 0.12; }
+      .st-path__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--e-r-m); background: var(--e-brandsoft); color: var(--e-brand); font-size: 2rem; }
+      .st-path__icon svg { width: 32px; height: 32px; }
+      .st-path--gold .st-path__icon { background: var(--e-goldsoft); color: var(--e-gold); }
+      .st-path--kids { background: #fff6d6 linear-gradient(160deg, #fff6d6, #d9f3ff); border-color: #ffd23f; color: #2b2d42; }
+      .st-path--kids h3 { color: #c7362f !important; }
+      .st-path--kids .st-path__num { color: #2b2d42; }
+      .st-path--kids p { color: #3d405b !important; }
+      .st-path--kids .x-btn { color: #2b2d42; box-shadow: inset 0 0 0 1px #2b2d4240; }
+      .st-path h3 { font-size: 1.5rem; color: var(--e-strong); }
+      .st-path p { flex: 1; color: var(--e-weak); font-size: 1.0625rem; }
+      .st-path .x-btn { align-self: flex-start; }
+      .st-paths__bar { display: none; }
+
+      /* ۴. اعداد */
+      .st-nums { padding-top: clamp(56px, 8vw, 96px); overflow-x: clip; }
+      .st-nums .st-pin { display: grid; align-content: center; justify-items: center; }
+      .st-nums .x-head { position: relative; z-index: 1; margin-bottom: 32px; }
+      .st-rings { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 4vw, 48px); }
+      .st-ring { position: relative; display: grid; place-items: center; align-content: center; width: clamp(150px, 20vw, 210px); aspect-ratio: 1; --e: 1; }
+      .st-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+      .st-ring__bg, .st-ring__fg { fill: none; stroke-width: 6; }
+      .st-ring__bg { stroke: var(--e-border); }
+      .st-ring__fg { stroke: var(--e-brand); stroke-linecap: round; stroke-dasharray: 327px; stroke-dashoffset: calc(327px * (1 - var(--e))); }
+      .st-ring--gold .st-ring__fg { stroke: var(--x-gold); }
+      .st-ring__fig { position: relative; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.3; color: var(--e-brand); font-variant-numeric: tabular-nums; }
+      .st-ring__label { position: relative; color: var(--e-weak); font-size: 1rem; }
+      .st-why { margin-top: clamp(40px, 6vw, 72px) !important; padding-top: clamp(48px, 6vw, 72px); }
+      .st-why .x-blurb { margin-top: 24px; }
+
+      /* ۵. کارت روز */
+      .st-daily { padding-top: clamp(56px, 8vw, 96px); }
+      .st-daily .x-datebar { position: relative; z-index: 1; }
+      .st-stage { position: relative; z-index: 1; perspective: 1400px; perspective-origin: 50% 0; }
+      .st-tilt { transform-origin: 50% 100%; }
+      .st-sheen { inset: 0; z-index: 0; background: linear-gradient(110deg, transparent 35%, #e0be7040 48%, #fff6 50%, #e0be7040 52%, transparent 65%); opacity: 0; }
+      [data-theme="dark"] .st-sheen { background: linear-gradient(110deg, transparent 35%, #e0be7026 48%, #ffffff1f 50%, #e0be7026 52%, transparent 65%); }
+
+      /* ۶. احکام */
+      .st-ahkam { padding-top: clamp(56px, 8vw, 96px); }
+      .st-sticky { display: grid; gap: 24px; }
+      .st-steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+      .st-step { padding: 24px; border-radius: var(--e-r-m); border: 1px solid var(--e-border); background: var(--e-raised); transition: border-color 0.3s, box-shadow 0.3s, opacity 0.3s; }
+      .st-step__n { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: var(--e-brandsoft); color: var(--e-brand); font-weight: 600; }
+      .st-step h3 { font-size: 1.25rem; color: var(--e-strong); }
+      .st-step p { margin-top: 4px; color: var(--e-weak); }
+      .st-step .x-btn { margin-top: 16px; }
+      .st-phone { width: min(360px, 100%); margin: 0 auto; border-radius: 36px; border: 1px solid var(--e-stroke); background: var(--e-bg); box-shadow: var(--e-sh-overlay), 0 0 0 8px var(--e-sunken); overflow: hidden; }
+      .st-phone__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 18px; border-bottom: 1px solid var(--e-border); background: var(--e-sunken); }
+      .st-phone__bar strong { font-size: 0.9375rem; color: var(--e-strong); }
+      .st-phone__log { display: flex; flex-direction: column; gap: 12px; min-height: 380px; padding: 18px 16px; }
+      .st-msg { max-width: 86%; padding: 10px 14px; border-radius: var(--e-r-m); font-size: 0.9375rem; line-height: 1.9; transition: opacity 0.45s var(--e-ease), transform 0.45s var(--e-ease); }
+      .st-msg--sys { align-self: center; max-width: 100%; padding: 4px 12px; border-radius: var(--e-pill); background: var(--e-brandsoft); color: var(--e-brand); font-size: 0.8125rem; }
+      .st-msg--user { align-self: flex-start; background: var(--e-brandfill); color: var(--e-onbrand); border-end-start-radius: 4px; }
+      .st-msg--bot { align-self: flex-end; display: grid; gap: 10px; width: 86%; background: var(--e-sunken); border: 1px solid var(--e-border); border-end-end-radius: 4px; box-shadow: inset 0 0 0 1px #e0be7066; }
+      .st-msg--note { align-self: stretch; max-width: 100%; padding: 10px 14px; border-inline-start: 3px solid var(--x-gold); border-radius: var(--e-r-s); background: var(--e-goldsoft); color: var(--e-strong); font-size: 0.875rem; font-weight: 600; }
+      .st-blur { filter: blur(4px); user-select: none; }
+      .st-lines { display: grid; gap: 7px; }
+      .st-lines i { display: block; height: 9px; border-radius: 9px; background: var(--e-border); }
+      .st-lines i:nth-child(2) { width: 82%; }
+      .st-lines i:nth-child(3) { width: 58%; }
+      .st-cite { justify-self: start; padding: 2px 10px; border-radius: var(--e-pill); background: var(--e-goldsoft); color: var(--x-goldtext, var(--e-gold)); font-size: 0.8125rem; font-weight: 600; }
+      :root:not([data-theme="dark"]) .st-cite { color: #6f5409; }
+
+      /* ۷. کودکان */
+      .st-kids { padding-top: clamp(56px, 8vw, 96px); }
+      .st-kids__sky { position: relative; overflow: hidden; border-radius: var(--e-r-l); padding: clamp(28px, 5vw, 64px); background: #e6f7ff linear-gradient(180deg, #bfe8ff 0%, #e6f7ff 45%, #fff8e1 100%); border: 5px solid #fff; box-shadow: 0 14px 0 #4cc9f040, var(--e-sh-overlay); color: #2b2d42; isolation: isolate; }
+      [data-theme="dark"] .st-kids__sky { border-color: #2b2d42; }
+      .st-layer { position: absolute; z-index: 0; pointer-events: none; }
+      .st-stars { inset: 0; width: 100%; height: 60%; }
+      .st-moon { top: 8%; left: 8%; width: clamp(60px, 9vw, 110px); }
+      .st-cloud { opacity: 0.9; filter: drop-shadow(0 6px 10px #4cc9f033); }
+      .st-cloud--a { top: 14%; right: 30%; width: clamp(110px, 16vw, 190px); }
+      .st-cloud--b { bottom: 12%; left: 30%; width: clamp(80px, 11vw, 140px); opacity: 0.75; }
+      .st-kids__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(20px, 4vw, 48px); }
+      .st-kids__copy h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.5; color: #2b2d42; }
+      .st-kids__copy h2 span { color: #c7362f; }
+      .st-kids__copy p { margin: 12px 0 24px; font-size: 1.125rem; color: #3d405b; }
+      .st-kids__art { margin: 0; border-radius: var(--e-r-l); overflow: hidden; border: 5px solid #fff; box-shadow: 0 12px 0 #ffd23f66; }
+      .st-kids__art img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      @media (max-width: 760px) { .st-kids__grid { grid-template-columns: 1fr; } }
+
+      /* ۸. دعوت پایانی */
+      .st-close { padding-block: clamp(72px, 10vw, 140px) clamp(40px, 6vw, 72px); text-align: center; overflow-x: clip; }
+      .st-mask { position: relative; z-index: 1; display: inline-grid; margin: 8px auto 0; font-size: clamp(2.25rem, 8vw, 6rem); font-weight: 600; line-height: 1.5; }
+      .st-mask > span { grid-area: 1 / 1; }
+      .st-mask__base { color: var(--e-strong); }
+      .st-mask__fill { background: linear-gradient(270deg, var(--e-brand), #0e9a70 45%, var(--x-goldtext, var(--e-gold))); -webkit-background-clip: text; background-clip: text; color: var(--e-brand); -webkit-text-fill-color: transparent; clip-path: inset(0 0 0 0); }
+      .st-close__btns { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+      /* ناوبر فصل‌ها */
+      .st-dots { display: none; }
+
+      /* ═════ حالت متحرک (فقط وقتی موتور فعال است) ═════ */
+      .st-on .st-scene[data-pin] { height: 200svh; }
+      .st-on .st-scene[data-pin] > .st-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+      .st-on .st-scene[data-pin] .st-label--pin { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); z-index: 6; margin: 0; box-shadow: var(--e-sh-raised); }
+
+      .st-on .st-open { padding-top: 0; --rv: clamp(0, (var(--p) - 0.36) / 0.34, 1); --vs: clamp(0, (var(--p) - 0.48) / 0.32, 1); }
+      .st-on .st-open .st-pin { padding-top: 64px; }
+      .st-on .st-open .st-orbwrap { top: 50%; margin-top: -180px; transform: translateY(calc(var(--p) * -28svh)) scale(calc(1.25 - var(--p) * 0.55)); opacity: calc(1 - var(--p) * 0.5); }
+      .st-on .st-open__title { transform: translateY(calc(var(--rv) * -19svh)) scale(calc(1 - var(--rv) * 0.42)); will-change: transform; }
+      .st-on .st-w { --w: clamp(0, (var(--p) - var(--i) * 0.11 + 0.08) * 4.5, 1); opacity: calc(0.08 + var(--w) * 0.92); filter: blur(calc((1 - var(--w)) * 10px)); transform: translateY(calc((1 - var(--w)) * 0.3em)); }
+      .st-on .st-open__verse { position: absolute; left: 50%; top: 52%; width: min(760px, 92vw); transform: translate(-50%, calc((1 - var(--vs)) * 40px)); opacity: var(--vs); }
+      .st-on .st-hint { display: inline-flex; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); align-items: center; gap: 8px; color: var(--e-weak); font-size: 0.8125rem; opacity: calc(1 - var(--p) * 6); }
+      .st-on .st-hint span { width: 22px; height: 34px; border: 1.5px solid var(--e-stroke); border-radius: 12px; position: relative; }
+      .st-on .st-hint span::after { content: ""; position: absolute; top: 6px; left: 50%; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 3px; background: var(--e-brand); animation: st-wheel 1.6s ease-in-out infinite; }
+      @keyframes st-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+
+      .st-on .st-scene.st-light { height: 320svh; --g: clamp(0, var(--p) / 0.3, 1); --c: clamp(0, (var(--p) - 0.28) / 0.38, 1); --tx: clamp(0, (var(--p) - 0.7) / 0.2, 1); }
+      .st-on .st-scene.st-light, .st-on .st-scene.st-paths { margin-inline: calc(50% - 50vw); }
+      .st-on .st-light .st-pin { display: block; padding: 0; }
+      .st-on .st-beam { display: block; position: absolute; top: 0; left: 50%; width: 46vmin; height: 100%; margin-left: -23vmin; background: linear-gradient(180deg, #e0be7099, #e0be7022 60%, transparent); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); transform-origin: 50% 0; transform: scaleY(var(--g)) scaleX(calc(0.3 + var(--g) * 0.7)); opacity: calc(var(--g) * (1 - var(--c))); }
+      .st-on .st-glow { display: block; position: absolute; top: 50%; left: 50%; width: 80vmin; height: 80vmin; margin: -40vmin 0 0 -40vmin; border-radius: 50%; background: radial-gradient(circle, #fff3c4, #e0be7099 30%, #0e9a7033 55%, transparent 70%); transform: scale(calc(0.15 + var(--g) * 1.35)); opacity: calc(var(--g) * (1 - var(--c) * 0.8)); }
+      [data-theme="dark"] .st-on .st-glow { background: radial-gradient(circle, #e0be70cc, #e0be7055 30%, #77c7af22 55%, transparent 70%); }
+      .st-on .st-light__q { position: absolute; top: 50%; left: 50%; width: 92vw; transform: translate(-50%, -50%) scale(calc(0.9 + var(--g) * 0.1)); opacity: calc(clamp(0, var(--p) * 8, 1) - var(--c) * 1.6); }
+      .st-on .st-photo { position: absolute; inset: 0; height: auto; border-radius: 0; box-shadow: none; opacity: clamp(0, (var(--p) - 0.22) * 14, 1); clip-path: inset(calc((1 - var(--c)) * 31%) calc((1 - var(--c)) * 34%) round calc((1 - var(--c)) * 32px)); will-change: clip-path; }
+      .st-on .st-photo img { transform: scale(calc(1.35 - var(--c) * 0.35)); }
+      .st-on .st-photo::after { opacity: var(--tx); }
+      .st-on .st-photo__copy { inset: auto 0 0; max-width: 1200px; margin: 0 auto; padding-bottom: clamp(48px, 10svh, 112px); text-align: center; justify-items: center; opacity: var(--tx); transform: translateY(calc((1 - var(--tx)) * 40px)); }
+
+      .st-on .st-paths { padding-top: 0; }
+      .st-on .st-paths .st-pin { display: flex; flex-direction: column; justify-content: center; padding: 72px 0 24px; }
+      .st-on .st-paths__head { margin-bottom: 28px; padding-inline: var(--gutter, 16px); }
+      .st-on .st-paths__view { overflow: hidden; }
+      .st-on .st-track { display: flex; width: max-content; gap: 24px; padding-inline: max(var(--gutter, 16px), calc(50vw - 584px)); transform: translate3d(var(--tx, 0px), 0, 0); will-change: transform; }
+      .st-on .st-path { flex: none; width: clamp(280px, 30vw, 380px); min-height: 360px; }
+      .st-on .st-paths__bar { display: block; width: min(320px, 60vw); height: 4px; margin: 28px auto 0; border-radius: 4px; background: var(--e-border); overflow: hidden; }
+      .st-on .st-paths__bar i { display: block; height: 100%; background: linear-gradient(270deg, var(--e-brand), var(--x-gold)); transform-origin: 100% 50%; transform: scaleX(var(--p)); }
+      @media (max-width: 760px) {
+        .st-on .st-scene.st-paths { height: auto; margin-inline: 0; padding-top: clamp(56px, 8vw, 96px); }
+        .st-on .st-paths .st-pin { position: relative; height: auto; overflow: visible; padding: 0; }
+        .st-on .st-paths .st-label--pin { position: static; transform: none; display: flex; margin: 0 auto 16px; }
+        .st-on .st-paths__head { padding: 0; }
+        .st-on .st-paths__view { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter, 16px)); scrollbar-width: none; }
+        .st-on .st-paths__view::-webkit-scrollbar { display: none; }
+        .st-on .st-track { transform: none; will-change: auto; padding-inline: var(--gutter, 16px); gap: 14px; }
+        .st-on .st-path { width: 78vw; min-height: 300px; scroll-snap-align: center; }
+        .st-on .st-paths__bar { display: none; }
+      }
+
+      .st-on .st-nums .st-pin { padding-top: 64px; }
+      .st-on .st-nums .x-head { opacity: clamp(0, var(--p) * 6, 1); transform: translateY(calc((1 - clamp(0, var(--p) * 6, 1)) * 24px)); }
+      .st-on .st-ring { --e: clamp(0, (var(--p) - 0.1 - var(--i) * 0.08) / 0.55, 1); transform: scale(calc(0.85 + var(--e) * 0.15)); opacity: calc(0.35 + var(--e) * 0.65); }
+      .st-on .st-deco--a { transform: translate3d(0, calc((var(--p) - 0.5) * -220px), 0); }
+      .st-on .st-deco--b { transform: translate3d(0, calc((var(--p) - 0.5) * -260px), 0); }
+      .st-on .st-deco--c { transform: translate3d(0, calc((var(--p) - 0.5) * -200px), 0) scale(calc(0.8 + var(--p) * 0.4)); }
+
+      .st-on .st-daily { --t: clamp(0, (var(--in) - 0.08) / 0.62, 1); }
+      .st-on .st-tilt { transform: translate3d(0, calc((1 - var(--t)) * 140px), calc((1 - var(--t)) * -320px)) rotateX(calc((1 - var(--t)) * 42deg)); opacity: calc(0.15 + var(--t) * 0.85); will-change: transform; }
+      .st-on .st-sheen { opacity: calc(var(--t) * (1 - var(--t)) * 4); transform: translateX(calc((0.5 - var(--t)) * 140%)); }
+
+      .st-on .st-msg { opacity: 0; transform: translateY(14px) scale(0.96); }
+      .st-on .st-msg.is-on { opacity: 1; transform: none; }
+      .st-on .st-step { opacity: 0.45; }
+      .st-on .st-step.is-active { opacity: 1; border-color: var(--e-brand); box-shadow: var(--e-sh-overlay); }
+      .st-on .st-step.is-active .st-step__n { background: var(--e-brandfill); color: var(--e-onbrand); }
+      @media (min-width: 900px) {
+        .st-on .st-sticky { grid-template-columns: 1fr minmax(320px, 400px); gap: clamp(32px, 6vw, 96px); align-items: start; }
+        .st-on .st-steps { gap: 0; padding-block: 10svh 30svh; }
+        .st-on .st-step { display: flex; flex-direction: column; justify-content: center; min-height: 70svh; border: 0; background: none; box-shadow: none !important; padding-inline: 0; }
+        .st-on .st-step > * { max-width: 420px; }
+        .st-on .st-step.is-active h3 { color: var(--e-brand); }
+        .st-on .st-phone { position: sticky; top: calc(50svh - 240px + 32px); }
+      }
+      @media (max-width: 899px) {
+        .st-on .st-sticky { grid-template-columns: 1fr; }
+        .st-on .st-phone { position: sticky; top: 72px; z-index: 2; order: -1; width: min(340px, 100%); }
+        .st-on .st-phone__log { min-height: 300px; padding: 12px; }
+        .st-on .st-steps { gap: 40svh; padding-block: 20svh 10svh; position: relative; z-index: 3; }
+        .st-on .st-step { box-shadow: var(--e-sh-overlay); }
+      }
+
+      .st-on .st-kids { --k: var(--p); }
+      .st-on .st-stars { transform: translate3d(0, calc((var(--k) - 0.5) * -60px), 0); }
+      .st-on .st-moon { transform: translate3d(0, calc((var(--k) - 0.5) * -150px), 0) rotate(calc(var(--k) * 30deg)); }
+      .st-on .st-cloud--a { transform: translate3d(calc((var(--k) - 0.5) * 220px), calc((var(--k) - 0.5) * 60px), 0); }
+      .st-on .st-cloud--b { transform: translate3d(calc((var(--k) - 0.5) * -180px), calc((var(--k) - 0.5) * -90px), 0); }
+      .st-on .st-kids__art img { transform: scale(calc(1.15 - var(--k) * 0.15)); }
+      .st-on .st-kids__art { transform: translate3d(0, calc((var(--k) - 0.5) * -50px), 0) rotate(calc((0.5 - var(--k)) * 4deg)); }
+
+      .st-on .st-close { --m: clamp(0, (var(--in) - 0.25) / 0.55, 1); }
+      .st-on .st-mask__base { opacity: 0.14; }
+      .st-on .st-mask__fill { clip-path: inset(0 0 0 calc((1 - var(--m)) * 100%)); }
+      .st-on .st-close__btns { opacity: clamp(0, (var(--m) - 0.6) * 3, 1); transform: translateY(calc((1 - clamp(0, (var(--m) - 0.6) * 3, 1)) * 24px)); }
+
+      @media (min-width: 1100px) and (hover: hover) {
+        .st-on .st-dots:not([hidden]) { display: block; position: fixed; top: 50%; left: 20px; z-index: 40; transform: translateY(-50%); }
+        .st-dots ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+        .st-dots button { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 6px; border: 0; background: none; color: var(--e-weak); font: inherit; font-size: 0.8125rem; cursor: pointer; direction: ltr; }
+        .st-dots button i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--e-stroke); transition: transform 0.3s var(--e-ease), background 0.3s; }
+        .st-dots button span { opacity: 0; transform: translateX(-6px); padding: 2px 10px; border-radius: var(--e-pill); background: var(--e-bg); box-shadow: var(--e-sh-raised); transition: opacity 0.25s, transform 0.25s var(--e-ease); white-space: nowrap; }
+        .st-dots:hover button span, .st-dots button:focus-visible span, .st-dots button.is-active span { opacity: 1; transform: none; }
+        .st-dots button.is-active { color: var(--e-brand); font-weight: 600; }
+        .st-dots button.is-active i { background: var(--e-brand); transform: scale(1.6); box-shadow: 0 0 0 3px var(--e-brandsoft); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .st-hint, .st-dots { display: none !important; }
+        .st-blur { filter: none; opacity: 0.6; }
+      }
+    </style>
   </head>
   <body class="x-locked">
     <a class="x-skip" href="#app">پرش به محتوا</a>
@@ -937,15 +1194,15 @@
         </div>
       </header>
 
+      <nav class="st-dots" id="st-dots" aria-label="فصل‌های صفحه" hidden><ol></ol></nav>
       <main class="main" id="app" tabindex="-1">
         <!-- ═════ نمای ۱: صفحه‌ی اصلی (#/home) ═════ -->
         <section class="x-view" data-view="home" hidden>
-          <div class="x-hero">
-            <img class="x-hero__img" src="hero.jpg" alt="" />
-            <span class="x-fx-shape x-fx-shape--c" aria-hidden="true"></span>
-            <span class="x-fx-shape x-fx-shape--a" aria-hidden="true"></span>
-            <span class="x-fx-shape x-fx-shape--b" aria-hidden="true"></span>
-            <span class="x-fx-scroll" aria-hidden="true"></span>
+          <!-- فصل ۱: آغاز (پین‌شده) -->
+          <section class="st-scene st-open" id="ch-open" data-scene data-pin data-chapter="آغاز" aria-labelledby="ch-open-h">
+            <div class="st-pin">
+              <p class="st-label st-label--pin">فصل ۱ · آغاز</p>
+              <div class="st-orbwrap" aria-hidden="true">
             <div class="x-orb" aria-hidden="true">
               <span class="x-orb__aura"></span>
               <span class="x-orb__inner">
@@ -956,17 +1213,37 @@
                 <span class="x-orb__core"></span>
               </span>
             </div>
-            <div class="x-hero__copy">
-              <p class="x-hero__eyebrow">به نام خداوند نور</p>
-              <h1 aria-label="نور: قرآن، احکام، معارف"><span aria-hidden="true">قـرآن، احـکـام، <em>مـعـارف</em></span></h1>
-              <p class="x-hero__sub">نور؛ آموزش قرآن، احکام و معارف برای همه‌ی خانواده</p>
-              <p class="x-typer" aria-live="off"><b id="typer">آموزش روخوانی و تجوید</b><i aria-hidden="true"></i></p>
-              <div class="x-hero__btns">
-                <a class="x-btn x-btn--primary x-cta" href="#/courses"><span class="x-cta__glow" aria-hidden="true"></span><span class="x-cta__clip" aria-hidden="true"><span class="x-shine"></span></span><svg class="x-twinkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>شروع یادگیری</a>
-                <a class="x-btn" href="#/ahkam">پرسیدن سؤال شرعی</a>
+              </div>
+              <div class="st-open__title">
+                <p class="x-hero__eyebrow st-open__eyebrow">به نام خداوند نور</p>
+                <h1 id="ch-open-h" class="st-open__h1" aria-label="نور: قرآن، احکام، معارف"><span aria-hidden="true"><span class="st-w" style="--i: 0">قـرآن،</span> <span class="st-w" style="--i: 1">احـکـام،</span> <em class="st-w" style="--i: 2">مـعـارف</em></span></h1>
+              </div>
+              <div class="st-open__verse">
+                <p class="st-verse" lang="ar">إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ</p>
+                <p class="st-verse__fa">همانا این قرآن به استوارترین راه هدایت می‌کند <small>(اسراء ۹)</small></p>
+                <p class="x-hero__sub">نور؛ آموزش قرآن، احکام و معارف برای همه‌ی خانواده</p>
+                <p class="x-typer" aria-live="off"><b id="typer">آموزش روخوانی و تجوید</b><i aria-hidden="true"></i></p>
+              </div>
+              <p class="st-hint" aria-hidden="true"><span></span>اسکرول کن</p>
+            </div>
+          </section>
+
+          <!-- فصل ۲: نور از کجا شروع می‌شود؟ (پین‌شده) -->
+          <section class="st-scene st-light" id="ch-light" data-scene data-pin data-chapter="سرآغاز نور" aria-labelledby="ch-light-h">
+            <div class="st-pin">
+              <p class="st-label st-label--pin">فصل ۲ · سرآغاز نور</p>
+              <span class="st-beam" aria-hidden="true"></span>
+              <span class="st-glow" aria-hidden="true"></span>
+              <h2 class="st-light__q" id="ch-light-h">نور از کجا <span>شروع می‌شود؟</span></h2>
+              <div class="st-photo">
+                <img src="hero.jpg" alt="" />
+                <div class="st-photo__copy">
+                  <p>از یک آیه، یک پرسش، یک قدم.</p>
+                  <p class="st-photo__big">نور از دل آغاز می‌شود؛<br />و هر روز کمی نزدیک‌تر.</p>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
 
           <!-- نوار کاشی‌های متحرک موضوع‌ها (iw-tile) -->
           <div class="x-iw" aria-label="موضوع‌های نور">
@@ -1020,64 +1297,62 @@
             </div>
           </div>
 
-          <div class="x-card x-datebar x-reveal" aria-label="تاریخ امروز">
-            <div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-              <p><small>تاریخ شمسی</small><strong id="date-shamsi">—</strong></p>
-            </div>
-            <div>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
-              <p><small>تاریخ قمری</small><strong id="date-hijri">—</strong></p>
-            </div>
-            <p class="x-small">تاریخ قمری ممکن است با رؤیت هلال یک روز اختلاف داشته باشد</p>
-          </div>
-
-          <article class="x-card x-daily x-reveal" id="daily" aria-labelledby="daily-h">
-            <span class="x-fx x-fx--glow" aria-hidden="true"></span>
-            <span class="x-fx x-fx--shine" aria-hidden="true"></span>
-            <svg class="x-fx x-twinkle x-twinkle--a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
-            <svg class="x-fx x-twinkle x-twinkle--b" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
-            <svg class="x-fx x-twinkle x-twinkle--c" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
-            <div class="x-daily__top"><span class="x-tag" id="daily-day">امروز</span><span id="daily-badge"></span></div>
-            <h2 id="daily-h">دعا، زیارت و ذکر امروز</h2>
-            <p class="x-daily__title" id="daily-title"></p>
-            <p class="x-daily__desc" id="daily-desc"></p>
-            <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
-            <p class="x-arabic" id="daily-ar" lang="ar"></p>
-            <p class="x-daily__fa" id="daily-fa"></p>
-            <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
-            <div class="x-daily__meta" id="daily-meta"></div>
-            <div id="daily-audio"></div>
-            <div class="x-days" role="tablist" aria-label="روزهای دیگر هفته" id="daily-days"></div>
-          </article>
-
-          <section class="x-section" aria-labelledby="feat-h">
-            <div class="x-head x-reveal">
-              <p class="x-head__eyebrow">ویژگی‌ها</p>
-              <h2 id="feat-h">سه راه برای <span>نزدیک‌تر شدن</span></h2>
-              <p>کلاس قرآن، پاسخ احکام و دنیای کودکان؛ همه در یک‌جا.</p>
-            </div>
-            <div class="x-feats">
-              <a class="x-card x-feat x-tilt x-reveal" href="#/courses">
-                <span class="x-feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg></span>
-                <h3>آموزش قرآن و معارف</h3>
-                <p>روخوانی، تجوید، حفظ و تدبر، و دوره‌های نماز، اخلاق و سیره؛ قدم‌به‌قدم و با مدرس.</p>
-                <span class="x-feat__go">مشاهده‌ی دوره‌ها <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
-              </a>
-              <a class="x-card x-feat x-feat--gold x-tilt x-reveal" href="#/ahkam" style="--d: 0.1s">
-                <span class="x-feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg></span>
-                <h3>پرسش و پاسخ احکام</h3>
-                <p>پاسخ‌ها فقط از بانک تأییدشده و بر اساس مرجع تقلید خودتان، همراه با منبع.</p>
-                <span class="x-feat__go">پرسیدن سؤال <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
-              </a>
-              <a class="x-card x-feat x-feat--kids x-tilt x-reveal" href="#/kids" style="--d: 0.2s">
-                <img src="kids-hero.jpg" alt="مسجد کارتونی با ماه خندان، رنگین‌کمان و شتر" loading="lazy" />
-                <div>
-                  <h3>دنیای شاد کودکان</h3>
-                  <p>قصه‌ی پیامبران، رنگ‌آمیزی و بازی‌های آموزشی؛ امن و بدون تبلیغ.</p>
-                  <span class="x-feat__go">بزن بریم! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span>
-                </div>
-              </a>
+          <!-- فصل ۳: مسیرهای یادگیری (اسکرول افقی) -->
+          <section class="st-scene st-paths" id="ch-paths" data-scene data-pin data-chapter="مسیرها" aria-labelledby="feat-h">
+            <div class="st-pin">
+              <p class="st-label st-label--pin">فصل ۳ · مسیرها</p>
+              <div class="st-paths__head">
+                <p class="x-head__eyebrow">شش راه، یک مقصد</p>
+                <h2 id="feat-h">راه‌هایی برای <span>نزدیک‌تر شدن</span></h2>
+                <p>کلاس قرآن، پاسخ احکام و دنیای کودکان؛ همه در یک‌جا.</p>
+              </div>
+              <div class="st-paths__view">
+                <ul class="st-track">
+                  <li class="st-path">
+                    <span class="st-path__num" aria-hidden="true">۰۱</span>
+                    <span class="st-path__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg></span>
+                    <h3>قرآن و تجوید</h3>
+                    <p>روخوانی، تجوید، حفظ و تدبر؛ قدم‌به‌قدم و با مدرس.</p>
+                    <a class="x-btn x-btn--sm" href="#/courses">مشاهده‌ی دوره‌ها</a>
+                  </li>
+                  <li class="st-path st-path--gold">
+                    <span class="st-path__num" aria-hidden="true">۰۲</span>
+                    <span class="st-path__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg></span>
+                    <h3>احکام</h3>
+                    <p>پاسخ‌ها فقط از بانک تأییدشده و بر اساس مرجع تقلید خودتان، همراه با منبع.</p>
+                    <a class="x-btn x-btn--sm" href="#/ahkam">پرسیدن سؤال</a>
+                  </li>
+                  <li class="st-path">
+                    <span class="st-path__num" aria-hidden="true">۰۳</span>
+                    <span class="st-path__icon" aria-hidden="true">🤲</span>
+                    <h3>ادعیه و زیارات</h3>
+                    <p>دعا، زیارت و ذکر هر روز، با متن عربی و ترجمه.</p>
+                    <a class="x-btn x-btn--sm" href="#/courses">دوره‌های ادعیه</a>
+                  </li>
+                  <li class="st-path st-path--gold">
+                    <span class="st-path__num" aria-hidden="true">۰۴</span>
+                    <span class="st-path__icon" aria-hidden="true">🌙</span>
+                    <h3>مهدویت</h3>
+                    <p>شناخت امام زمان (عج) و معنای انتظار، به زبان ساده.</p>
+                    <a class="x-btn x-btn--sm" href="#/courses">دوره‌های مهدویت</a>
+                  </li>
+                  <li class="st-path">
+                    <span class="st-path__num" aria-hidden="true">۰۵</span>
+                    <span class="st-path__icon" aria-hidden="true">📜</span>
+                    <h3>معارف</h3>
+                    <p>نماز، اخلاق، سیره و نهج‌البلاغه؛ دوره‌های کوتاه و دقیق.</p>
+                    <a class="x-btn x-btn--sm" href="#/courses">دوره‌های معارف</a>
+                  </li>
+                  <li class="st-path st-path--kids">
+                    <span class="st-path__num" aria-hidden="true">۰۶</span>
+                    <span class="st-path__icon" aria-hidden="true">🧒</span>
+                    <h3>کودکان</h3>
+                    <p>قصه‌ی پیامبران، رنگ‌آمیزی و بازی‌های آموزشی؛ امن و بدون تبلیغ.</p>
+                    <a class="x-btn x-btn--sm" href="#/kids">بزن بریم!</a>
+                  </li>
+                </ul>
+              </div>
+              <span class="st-paths__bar" aria-hidden="true"><i></i></span>
             </div>
           </section>
 
@@ -1090,20 +1365,128 @@
             <div class="x-grid" id="featured"></div>
           </section>
 
-          <section class="x-section x-section--sunken" aria-labelledby="why-h">
-            <div class="x-head x-reveal">
-              <p class="x-head__eyebrow">اعتماد</p>
-              <h2 id="why-h">چرا <span>نور</span>؟</h2>
-              <p>مدرسان باتجربه، محتوای دقیق و فضایی آرام برای یادگیری.</p>
+          <!-- فصل ۴: اعداد (پین‌شده؛ شمارنده‌ها با اسکرول) -->
+          <section class="st-scene st-nums" id="ch-nums" data-scene data-pin data-chapter="اعتماد" aria-labelledby="why-h">
+            <div class="st-pin">
+              <p class="st-label st-label--pin">فصل ۴ · اعتماد</p>
+              <span class="st-deco st-deco--a" aria-hidden="true"></span>
+              <div class="x-head">
+                <p class="x-head__eyebrow">اعتماد</p>
+                <h2 id="why-h">چرا <span>نور</span>؟</h2>
+                <p>مدرسان باتجربه، محتوای دقیق و فضایی آرام برای یادگیری.</p>
+              </div>
+              <!-- مقادیر شمارنده‌ها نمونه (placeholder) هستند؛ بعداً با آمار واقعی جایگزین شوند -->
+              <div class="st-rings">
+                <div class="st-ring" style="--i: 0"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="20">+۲۰</span><span class="st-ring__label">دوره</span></div>
+                <div class="st-ring st-ring--gold" style="--i: 1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="1000">+۱۰۰۰</span><span class="st-ring__label">قرآن‌آموز</span></div>
+                <div class="st-ring" style="--i: 2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="5">+۵</span><span class="st-ring__label">مدرس</span></div>
+              </div>
             </div>
+          </section>
+          <section class="x-section x-section--sunken st-why" aria-label="مدرسان نور">
             <div class="x-grid" id="teachers"></div>
-            <!-- مقادیر شمارنده‌ها نمونه (placeholder) هستند؛ بعداً با آمار واقعی جایگزین شوند -->
-            <div class="x-stats">
-              <div class="x-card x-stat x-reveal"><span class="x-stat__fig" data-to="20">+۰</span><span class="x-stat__label">دوره</span></div>
-              <div class="x-card x-stat x-reveal" style="--d: 0.1s"><span class="x-stat__fig" data-to="1000">+۰</span><span class="x-stat__label">قرآن‌آموز</span></div>
-              <div class="x-card x-stat x-reveal" style="--d: 0.2s"><span class="x-stat__fig" data-to="5">+۰</span><span class="x-stat__label">مدرس</span></div>
-            </div>
             <p class="x-card x-blurb x-reveal">«نور» خانه‌ای آرام برای انس با قرآن و معارف اهل‌بیت (ع) است؛ برای بزرگ‌ترها، نوجوانان و کودکان. همه‌چیز بدون تبلیغ، با احترام و با دقت در منبع.</p>
+          </section>
+
+          <!-- فصل ۵: کارت روز (ورود سه‌بعدی) -->
+          <section class="st-scene st-daily" id="ch-daily" data-scene data-chapter="نور امروز" aria-label="نور امروز">
+            <p class="st-label">فصل ۵ · نور امروز</p>
+            <span class="st-deco st-deco--b" aria-hidden="true"></span>
+            <div class="x-card x-datebar x-reveal" aria-label="تاریخ امروز">
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                <p><small>تاریخ شمسی</small><strong id="date-shamsi">—</strong></p>
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+                <p><small>تاریخ قمری</small><strong id="date-hijri">—</strong></p>
+              </div>
+              <p class="x-small">تاریخ قمری ممکن است با رؤیت هلال یک روز اختلاف داشته باشد</p>
+            </div>
+            <div class="st-stage">
+              <div class="st-tilt">
+                <article class="x-card x-daily" id="daily" aria-labelledby="daily-h">
+                  <span class="x-fx x-fx--glow" aria-hidden="true"></span>
+                  <span class="x-fx x-fx--shine" aria-hidden="true"></span>
+                  <span class="x-fx st-sheen" aria-hidden="true"></span>
+                  <svg class="x-fx x-twinkle x-twinkle--a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+                  <svg class="x-fx x-twinkle x-twinkle--b" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+                  <svg class="x-fx x-twinkle x-twinkle--c" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+                  <div class="x-daily__top"><span class="x-tag" id="daily-day">امروز</span><span id="daily-badge"></span></div>
+                  <h2 id="daily-h">دعا، زیارت و ذکر امروز</h2>
+                  <p class="x-daily__title" id="daily-title"></p>
+                  <p class="x-daily__desc" id="daily-desc"></p>
+                  <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
+                  <p class="x-arabic" id="daily-ar" lang="ar"></p>
+                  <p class="x-daily__fa" id="daily-fa"></p>
+                  <div class="x-orn" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="11" width="26" height="26"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)"/></svg></div>
+                  <div class="x-daily__meta" id="daily-meta"></div>
+                  <div id="daily-audio"></div>
+                  <div class="x-days" role="tablist" aria-label="روزهای دیگر هفته" id="daily-days"></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- فصل ۶: احکام (گرافیک چسبان + گام‌ها) -->
+          <section class="st-scene st-ahkam" id="ch-ahkam" data-scene data-chapter="احکام" aria-labelledby="ch-ahkam-h">
+            <p class="st-label">فصل ۶ · احکام</p>
+            <div class="x-head">
+              <p class="x-head__eyebrow">پرسش و پاسخ احکام</p>
+              <h2 id="ch-ahkam-h">پاسخ، با <span>نام مرجع و منبع</span></h2>
+              <p>هر پاسخ فقط از بانک تأییدشده می‌آید.</p>
+            </div>
+            <div class="st-sticky">
+              <ol class="st-steps">
+                <li class="st-step" data-step="0"><span class="st-step__n">۱</span><h3>مرجع تقلیدت را انتخاب کن</h3><p>پاسخ‌ها بر اساس همان مرجع نشان داده می‌شوند.</p></li>
+                <li class="st-step" data-step="1"><span class="st-step__n">۲</span><h3>پرسشت را بنویس</h3><p>ساده و کوتاه؛ یا از پرسش‌های پیشنهادی انتخاب کن.</p></li>
+                <li class="st-step" data-step="2"><span class="st-step__n">۳</span><h3>پاسخ با نشانی دقیق</h3><p>هر پاسخ نام مرجع و منبعش را کنارش دارد.</p></li>
+                <li class="st-step" data-step="3"><span class="st-step__n">۴</span><h3>یک یادآوری همیشگی</h3><p>این پاسخ جایگزین استفتا از دفتر مرجع نیست.</p><a class="x-btn x-btn--primary" href="#/ahkam">پرسیدن سؤال شرعی</a></li>
+              </ol>
+              <div class="st-phone" aria-label="نمونه‌ی نمایشی گفت‌وگوی احکام" role="img">
+                <div class="st-phone__bar"><strong>پرسش و پاسخ احکام</strong><span class="x-tag x-tag--gold">نمونه‌ی نمایشی</span></div>
+                <div class="st-phone__log">
+                  <p class="st-msg st-msg--sys" data-at="0">مرجع انتخاب‌شده: <b>[نام مرجع]</b></p>
+                  <p class="st-msg st-msg--user" data-at="1">حکم <span class="st-blur">نمونه‌ی پرسش شما</span> چیست؟</p>
+                  <div class="st-msg st-msg--bot" data-at="2">
+                    <span class="st-lines"><i></i><i></i><i></i></span>
+                    <span class="st-cite">مرجع: … | منبع: …</span>
+                  </div>
+                  <p class="st-msg st-msg--note" data-at="3">این پاسخ جایگزین استفتا از دفتر مرجع نیست.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- فصل ۷: کودکان (لایه‌های پارالاکس) -->
+          <section class="st-scene st-kids" id="ch-kids" data-scene data-chapter="کودکان" aria-labelledby="ch-kids-h">
+            <p class="st-label">فصل ۷ · کودکان</p>
+            <div class="st-kids__sky">
+              <svg class="st-layer st-stars" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="#ffd23f"><circle cx="30" cy="30" r="2.5"/><circle cx="110" cy="70" r="2"/><circle cx="190" cy="22" r="3"/><circle cx="260" cy="90" r="2"/><circle cx="330" cy="40" r="2.5"/><circle cx="380" cy="120" r="2"/><circle cx="60" cy="150" r="2"/><circle cx="150" cy="130" r="1.6"/><circle cx="300" cy="160" r="2"/></g></svg>
+              <svg class="st-layer st-moon" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffd23f" d="M70 12a40 40 0 1 0 18 52A32 32 0 1 1 70 12z"/></svg>
+              <svg class="st-layer st-cloud st-cloud--a" viewBox="0 0 200 80" aria-hidden="true"><path fill="#fff" d="M40 70a26 26 0 0 1 4-52 34 34 0 0 1 64-6 28 28 0 0 1 52 18 22 22 0 0 1 0 40z"/></svg>
+              <svg class="st-layer st-cloud st-cloud--b" viewBox="0 0 200 80" aria-hidden="true"><path fill="#fff" d="M40 70a26 26 0 0 1 4-52 34 34 0 0 1 64-6 28 28 0 0 1 52 18 22 22 0 0 1 0 40z"/></svg>
+              <div class="st-kids__grid">
+                <div class="st-kids__copy">
+                  <h2 id="ch-kids-h">برای کوچک‌ترها هم <span>نوری هست</span></h2>
+                  <p>قصه‌ی پیامبران، رنگ‌آمیزی و بازی‌های آموزشی؛ امن و بدون تبلیغ.</p>
+                  <a class="x-btn x-btn--gold" href="#/kids">ورود به دنیای کودکان</a>
+                </div>
+                <figure class="st-kids__art"><img src="kids-hero.jpg" alt="مسجد کارتونی با ماه خندان، رنگین‌کمان و شتر" loading="lazy" /></figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- فصل ۸: دعوت پایانی -->
+          <section class="st-scene st-close" id="ch-close" data-scene data-chapter="آغاز سفر" aria-labelledby="ch-close-h">
+            <p class="st-label">فصل ۸ · آغاز سفر</p>
+            <span class="st-deco st-deco--c" aria-hidden="true"></span>
+            <h2 class="st-mask" id="ch-close-h"><span class="st-mask__base">سفر نور را آغاز کن</span><span class="st-mask__fill" aria-hidden="true">سفر نور را آغاز کن</span></h2>
+            <div class="st-close__btns">
+              <a class="x-btn x-btn--primary x-cta" href="#/courses"><span class="x-cta__glow" aria-hidden="true"></span><span class="x-cta__clip" aria-hidden="true"><span class="x-shine"></span></span><svg class="x-twinkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>شروع یادگیری</a>
+              <a class="x-btn" href="#/ahkam">پرسیدن سؤال شرعی</a>
+              <a class="x-btn" href="#/contact">تماس با ما</a>
+            </div>
           </section>
         </section>
 
@@ -2705,6 +3088,166 @@
           b.setAttribute("aria-busy", "true");
           setTimeout(function () { b.removeAttribute("aria-busy"); }, 600);
         }, true);
+      })();
+    </script>
+    <script id="story-script">
+      /* موتور روایت اسکرولی: rAF + getBoundingClientRect → متغیرهای --p و --in روی هر صحنه */
+      (function () {
+        "use strict";
+        var root = document.documentElement;
+        var home = document.querySelector('[data-view="home"]');
+        if (!home) return;
+        var reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+        var wideMq = matchMedia("(min-width: 761px)");
+        var scenes = [].slice.call(home.querySelectorAll("[data-scene]"));
+        var paths = document.getElementById("ch-paths");
+        var track = paths && paths.querySelector(".st-track");
+        var pview = paths && paths.querySelector(".st-paths__view");
+        var figs = [].slice.call(home.querySelectorAll(".st-ring__fig"));
+        var ahkam = document.getElementById("ch-ahkam");
+        var steps = ahkam ? [].slice.call(ahkam.querySelectorAll(".st-step")) : [];
+        var msgs = ahkam ? [].slice.call(ahkam.querySelectorAll(".st-msg")) : [];
+        var dotsNav = document.getElementById("st-dots");
+        var DIG = "۰۱۲۳۴۵۶۷۸۹";
+        function fa(n) { return String(n).replace(/\d/g, function (d) { return DIG.charAt(+d); }); }
+        function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+        var on = false, queued = false, vh = innerHeight, pathDist = 0, activeDot = -1, activeStep = -2;
+        var visible = [];
+        var state = scenes.map(function (s) {
+          return { el: s, pin: s.querySelector(".st-pin"), p: -1, inn: -1, pinned: false, pinH: 0 };
+        });
+
+        /* ناوبر فصل‌ها */
+        var dotBtns = [];
+        if (dotsNav) {
+          var ol = dotsNav.querySelector("ol");
+          scenes.forEach(function (s, i) {
+            var li = document.createElement("li"), b = document.createElement("button"), dot = document.createElement("i"), lab = document.createElement("span");
+            b.type = "button";
+            dot.setAttribute("aria-hidden", "true");
+            lab.textContent = s.getAttribute("data-chapter");
+            b.setAttribute("aria-label", "فصل " + fa(i + 1) + ": " + lab.textContent);
+            b.appendChild(dot); b.appendChild(lab); li.appendChild(b); ol.appendChild(li);
+            b.addEventListener("click", function () {
+              var st = state[i];
+              var y = i === 0 ? 0 : s.getBoundingClientRect().top + scrollY - (st.pinned ? 0 : 64);
+              if (s === paths && st.pinned) y += 2;
+              scrollTo({ top: Math.max(0, y), behavior: reduceMq.matches ? "auto" : "smooth" });
+              s.classList.remove("is-target"); void s.offsetWidth; s.classList.add("is-target");
+              clearTimeout(s._flash); s._flash = setTimeout(function () { s.classList.remove("is-target"); }, 1300);
+              dotBtns.forEach(function (d, k) { d.classList.toggle("is-active", k === i); });
+              activeDot = i;
+            });
+            dotBtns.push(b);
+          });
+        }
+
+        function layout() {
+          vh = innerHeight;
+          if (!on || home.hidden) return;
+          var pathsPinned = wideMq.matches;
+          if (paths) {
+            if (pathsPinned) {
+              track.style.removeProperty("--tx");
+              pathDist = Math.max(0, track.scrollWidth - pview.clientWidth);
+              paths.style.height = Math.round(pathDist * 1.1 + vh * 1.2) + "px";
+            } else { paths.style.height = ""; pathDist = 0; track.style.removeProperty("--tx"); }
+          }
+          state.forEach(function (st) {
+            st.pinned = st.el.hasAttribute("data-pin") && !(st.el === paths && !pathsPinned);
+            st.pinH = st.pinned && st.pin ? st.pin.offsetHeight : 0;
+            st.p = st.inn = -1;
+          });
+          activeStep = -2;
+        }
+
+        function queue() { if (!queued && on) { queued = true; requestAnimationFrame(update); } }
+
+        function update() {
+          queued = false;
+          if (!on || home.hidden) return;
+          /* ── خواندن ── */
+          var reads = [], i, st, r;
+          for (i = 0; i < visible.length; i++) {
+            st = visible[i]; r = st.el.getBoundingClientRect();
+            var p = st.pinned ? clamp(-r.top / Math.max(1, r.height - st.pinH)) : clamp((vh - r.top) / (vh + r.height));
+            reads.push({ st: st, top: r.top, p: p, inn: clamp((vh - r.top) / vh) });
+          }
+          var stepIdx = -1;
+          if (visible.some(function (s) { return s.el === ahkam; })) {
+            for (i = 0; i < steps.length; i++) if (steps[i].getBoundingClientRect().top < vh * 0.62) stepIdx = i;
+            stepIdx = Math.max(0, stepIdx);
+          }
+          /* ── نوشتن ── */
+          var dot = -1, dotTop = -1e9;
+          reads.forEach(function (o) {
+            var s = o.st, el = s.el;
+            if (Math.abs(o.p - s.p) > 0.0004) {
+              s.p = o.p; el.style.setProperty("--p", o.p.toFixed(4));
+              if (el === paths && s.pinned) track.style.setProperty("--tx", (pathDist * o.p).toFixed(1) + "px");
+              if (el.id === "ch-nums") figs.forEach(function (f, k) {
+                var e = clamp((o.p - 0.1 - k * 0.08) / 0.55), t = "+" + fa(Math.round(+f.getAttribute("data-to") * e));
+                if (f.textContent !== t) f.textContent = t;
+              });
+            }
+            if (Math.abs(o.inn - s.inn) > 0.0004) { s.inn = o.inn; el.style.setProperty("--in", o.inn.toFixed(4)); }
+            var idx = state.indexOf(s);
+            if (o.top <= vh * 0.45 && o.top > dotTop) { dotTop = o.top; dot = idx; }
+          });
+          if (dot < 0 && reads.length) dot = state.indexOf(reads[0].st);
+          if (dot !== activeDot && dot >= 0) {
+            activeDot = dot;
+            dotBtns.forEach(function (b, k) { b.classList.toggle("is-active", k === dot); if (k === dot) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+          }
+          if (stepIdx !== -1 && stepIdx !== activeStep) {
+            activeStep = stepIdx;
+            steps.forEach(function (s, k) { s.classList.toggle("is-active", k === stepIdx); });
+            msgs.forEach(function (m) { m.classList.toggle("is-on", +m.getAttribute("data-at") <= stepIdx); });
+          }
+        }
+
+        /* فقط صحنه‌های دیده‌شده به‌روز می‌شوند */
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              var st = state[scenes.indexOf(e.target)], at = visible.indexOf(st);
+              if (e.isIntersecting && at < 0) visible.push(st);
+              else if (!e.isIntersecting && at >= 0) visible.splice(at, 1);
+            });
+            visible.sort(function (a, b) { return state.indexOf(a) - state.indexOf(b); });
+            queue();
+          }, { rootMargin: "25% 0px 25% 0px" });
+          scenes.forEach(function (s) { io.observe(s); });
+        } else visible = state.slice();
+
+        function enable() {
+          on = !reduceMq.matches;
+          root.classList.toggle("st-on", on);
+          if (!on) {
+            if (paths) { paths.style.height = ""; track.style.removeProperty("--tx"); }
+            scenes.forEach(function (s) { s.style.removeProperty("--p"); s.style.removeProperty("--in"); });
+            figs.forEach(function (f) { f.textContent = "+" + fa(f.getAttribute("data-to")); });
+            steps.forEach(function (s) { s.classList.remove("is-active"); });
+            msgs.forEach(function (m) { m.classList.remove("is-on"); });
+          }
+          syncView();
+        }
+        function syncView() {
+          if (dotsNav) dotsNav.hidden = !on || home.hidden;
+          layout(); queue();
+        }
+
+        addEventListener("scroll", queue, { passive: true });
+        var rt = 0;
+        addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { layout(); queue(); }, 120); });
+        addEventListener("load", syncView);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncView);
+        new MutationObserver(syncView).observe(home, { attributes: true, attributeFilter: ["hidden"] });
+        function onMq(mq, fn) { if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn); }
+        onMq(reduceMq, enable);
+        onMq(wideMq, function () { layout(); queue(); });
+        enable();
       })();
     </script>
   </body>
