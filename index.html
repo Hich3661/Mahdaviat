@@ -9,7 +9,7 @@
     /index.html            ← همین فایل (بدون بلوک‌های بزرگ استایل و اسکریپت)
     /assets/css/main.css   ← محتوای بلوک استایل (بخش‌های ۱ تا ۱۲)
     /assets/js/app.js      ← محتوای اسکریپت اصلی (ماژول‌های DataLoader, Router, ...)
-    /assets/img/           ← hero.jpg, kids-hero.jpg, تصاویر دوره‌ها
+    /assets/img/           ← hero-nebula.jpg, kids-hero.jpg, تصاویر دوره‌ها
     /assets/audio/         ← فایل‌های صوتی دعا و کتاب‌های صوتی کودک
     /data/duas.json        /data/occasions.json   /data/courses.json
     /data/teachers.json    /data/ahkam-bank.json  /data/maraje.json   /data/kids.json
@@ -1215,6 +1215,60 @@
         #theme-toggle .x-tt, .x-adm-chart .line, .x-adm-chart .area, .x-adm-chart .pt, .x-adm-dev i { transition: none !important; }
       }
     </style>
+    <style id="atmo-styles">
+      /* ═════ تصویر سحابی در فصل ۲ ═════ */
+      .st-photo { background: #04050c; }
+      .st-photo img { object-fit: cover; object-position: 50% 50%; }
+      .st-photo::after { background: linear-gradient(180deg, #04050c33 0%, transparent 28%, transparent 46%, #04050ce6 100%); }
+      .st-photo__copy { color: #fff; background-color: #04050cb8; background-image: linear-gradient(180deg, #04050c00, #04050ccc 40%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 14px #04050c, 0 0 2px #04050c; }
+      .st-photo__copy p { color: #ffffffe0; }
+      .st-photo__copy .st-photo__big { color: #fff; }
+      .st-on .st-photo__copy { max-width: none; }
+      .x-photo-credit { position: absolute; bottom: 8px; left: 14px; z-index: 3; margin: 0; font-size: 0.75rem; line-height: 1.4; color: #ffffffb8; direction: ltr; text-shadow: 0 1px 4px #04050c; pointer-events: none; }
+      .st-on .x-photo-credit { bottom: 12px; left: 20px; }
+
+      /* ═════ لایه‌ی جو: ابرها، استیکرها و ذرات معلق ═════ */
+      .x-atmo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 1100px; perspective-origin: 50% 40%; contain: strict; }
+      .x-atmo__stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+      .x-atmo__it { position: absolute; top: 0; width: var(--w, 8px); opacity: var(--o, 1); will-change: transform, opacity; transform: translate3d(0, -120vh, 0); backface-visibility: hidden; }
+      .x-atmo__float { will-change: transform; animation: x-atmo-breathe var(--bob, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
+      .x-atmo__it img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+      .x-atmo__it--cloud img { filter: blur(var(--b, 0px)) drop-shadow(0 10px 18px rgba(84, 104, 138, 0.32)); }
+      .x-atmo__it--fog .x-atmo__float { animation-name: x-atmo-drift; }
+      .x-atmo__it--sticker .x-atmo__float { animation-name: x-atmo-sway; }
+      .x-atmo__it--sticker img { filter: blur(var(--b, 0px)) drop-shadow(0 8px 10px rgba(40, 30, 80, 0.28)); }
+      .x-atmo__it--dot { width: 6px; }
+      .x-atmo__it--dot .x-atmo__float { animation-name: x-atmo-twinkle; }
+      .x-atmo__it--dot span { display: block; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #ffe9a8 45%, #ffd23f00 72%); box-shadow: 0 0 8px 2px rgba(255, 214, 120, 0.7), 0 0 18px 4px rgba(123, 63, 228, 0.3); }
+      .x-atmo__it--kids { display: none; }
+      .x-atmo.is-kids .x-atmo__it--kids { display: block; }
+      .x-atmo.is-kids .x-atmo__it--sticker .x-atmo__float { animation-name: x-atmo-bounce; animation-duration: calc(var(--bob, 8s) * 0.55); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+      [data-theme="dark"] .x-atmo__it--cloud img { opacity: 0.6; filter: blur(var(--b, 0px)) sepia(0.35) hue-rotate(178deg) saturate(1.7) brightness(0.82) drop-shadow(0 0 22px rgba(110, 140, 255, 0.22)); }
+      [data-theme="dark"] .x-atmo__it--star img { filter: blur(var(--b, 0px)) drop-shadow(0 0 10px rgba(123, 63, 228, 0.85)) drop-shadow(0 0 26px rgba(34, 211, 238, 0.5)); }
+
+      @keyframes x-atmo-breathe { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(0, -14px, 0) scale(1.04); } }
+      @keyframes x-atmo-drift { from { transform: translate3d(-36px, 0, 0) scale(1); } to { transform: translate3d(44px, -8px, 0) scale(1.03); } }
+      @keyframes x-atmo-sway { from { transform: translate3d(0, 0, 0) rotate(calc(var(--rot, 0deg) - 6deg)); } to { transform: translate3d(0, -18px, 0) rotate(calc(var(--rot, 0deg) + 6deg)); } }
+      @keyframes x-atmo-bounce { 0% { transform: translate3d(0, 0, 0) rotate(calc(var(--rot, 0deg) - 10deg)) scale(1); } 100% { transform: translate3d(0, -34px, 0) rotate(calc(var(--rot, 0deg) + 10deg)) scale(1.08); } }
+      @keyframes x-atmo-twinkle { from { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0.35; } to { transform: translate3d(0, -10px, 0) scale(1.15); opacity: 1; } }
+
+      @media (max-width: 760px) {
+        .x-atmo { perspective: none; }
+        .x-atmo__it:not([data-m]) { display: none !important; }
+        .x-atmo__it { width: calc(var(--w, 8px) * 0.55); }
+        .x-atmo__it--fog { width: calc(var(--w, 8px) * 0.75); }
+        .x-atmo__it--cloud img { filter: drop-shadow(0 6px 10px rgba(84, 104, 138, 0.28)); }
+        .x-atmo__it--sticker img { filter: drop-shadow(0 5px 6px rgba(40, 30, 80, 0.25)); }
+        [data-theme="dark"] .x-atmo__it--cloud img { filter: sepia(0.35) hue-rotate(178deg) saturate(1.7) brightness(0.82); }
+        [data-theme="dark"] .x-atmo__it--star img { filter: drop-shadow(0 0 8px rgba(123, 63, 228, 0.8)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-atmo__it:not([data-rm]) { display: none !important; }
+        .x-atmo__float { animation: none !important; }
+        .x-atmo__it--sticker .x-atmo__float { transform: rotate(var(--rot, 0deg)); }
+      }
+    </style>
   </head>
   <body class="x-locked">
     <a class="x-skip" href="#app">پرش به محتوا</a>
@@ -1235,6 +1289,32 @@
     <div class="x-glow x-glow--a" aria-hidden="true"></div>
     <div class="x-glow x-glow--b" aria-hidden="true"></div>
     <canvas class="x-bgcanvas" id="bg" aria-hidden="true"></canvas>
+    <!-- لایه‌ی جو: ابرها و استیکرهای معلق با پارالاکس عمقی -->
+    <div class="x-atmo" id="atmo" aria-hidden="true">
+      <div class="x-atmo__stage" id="atmo-stage">
+        <div class="x-atmo__it x-atmo__it--cloud" data-rm data-depth="0.06" data-y="0.08" style="left:-5%;--w:340px;--o:0.5;--b:6px;--bob:11s;--dl:-3s"><div class="x-atmo__float"><img src="cloud-1.webp" alt="" width="840" height="343" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--cloud" data-depth="0.1" data-y="0.56" style="right:1%;--w:200px;--o:0.55;--b:4px;--bob:9s;--dl:-6s"><div class="x-atmo__float"><img src="cloud-3.webp" alt="" width="565" height="489" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--cloud x-atmo__it--fog" data-m data-depth="0.18" data-y="0.34" data-fog="0.257" style="left:-12%;--w:900px;--o:0.7;--b:3px;--bob:12s;--dl:-2s"><div class="x-atmo__float"><img src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--cloud" data-depth="0.3" data-y="0.2" style="right:-9%;--w:420px;--o:0.8;--b:1.5px;--bob:10s;--dl:-7s"><div class="x-atmo__float"><img src="cloud-1.webp" alt="" width="840" height="343" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--cloud" data-m data-depth="0.55" data-y="0.8" style="left:-4%;--w:260px;--o:0.92;--b:0px;--bob:8s;--dl:-1s"><div class="x-atmo__float"><img src="cloud-3.webp" alt="" width="565" height="489" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--cloud x-atmo__it--fog" data-depth="0.45" data-y="0.93" data-fog="0.257" style="right:-16%;--w:1000px;--o:0.6;--b:0px;--bob:11s;--dl:-5s"><div class="x-atmo__float"><img src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-rm data-m data-depth="0.4" data-y="0.44" style="right:4%;--w:92px;--o:1;--b:0px;--rot:12deg;--bob:7s;--dl:-2s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker" data-rm data-m data-depth="0.5" data-y="0.14" style="left:3%;--w:110px;--o:1;--b:0px;--rot:-14deg;--bob:8.5s;--dl:-4s"><div class="x-atmo__float"><img src="sticker-moon.webp" alt="" width="342" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-depth="0.15" data-y="0.64" style="left:7%;--w:40px;--o:0.75;--b:1px;--rot:-22deg;--bob:9.5s;--dl:-6s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker" data-depth="0.22" data-y="0.04" style="right:9%;--w:46px;--o:0.8;--b:0.5px;--rot:28deg;--bob:10.5s;--dl:-3s"><div class="x-atmo__float"><img src="sticker-moon.webp" alt="" width="342" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-depth="0.08" data-y="0.74" style="right:12%;--w:28px;--o:0.6;--b:1.5px;--rot:40deg;--bob:12s;--dl:-8s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star x-atmo__it--kids" data-m data-depth="0.35" data-y="0.5" style="left:2%;--w:70px;--o:1;--b:0px;--rot:-8deg;--bob:6s;--dl:-1s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--kids" data-depth="0.28" data-y="0.3" style="right:3%;--w:64px;--o:1;--b:0px;--rot:18deg;--bob:6.5s;--dl:-3s"><div class="x-atmo__float"><img src="sticker-moon.webp" alt="" width="342" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star x-atmo__it--kids" data-depth="0.6" data-y="0.97" style="left:5%;--w:84px;--o:1;--b:0px;--rot:24deg;--bob:7s;--dl:-5s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--kids" data-depth="0.12" data-y="0.86" style="right:13%;--w:38px;--o:0.85;--b:0px;--rot:-30deg;--bob:6s;--dl:-2s"><div class="x-atmo__float"><img src="sticker-moon.webp" alt="" width="342" height="360" decoding="async" /></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.05" data-y="0.26" style="left:10%;--o:0.7;--bob:6s;--dl:-1s"><div class="x-atmo__float"><span></span></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.12" data-y="0.48" style="right:7%;--o:0.8;--bob:7s;--dl:-4s"><div class="x-atmo__float"><span></span></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.2" data-y="0.69" style="left:4%;--o:0.65;--bob:8s;--dl:-2s"><div class="x-atmo__float"><span></span></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.08" data-y="0.88" style="right:16%;--o:0.6;--bob:9s;--dl:-6s"><div class="x-atmo__float"><span></span></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.32" data-y="0.12" style="right:5%;--o:0.75;--bob:6.5s;--dl:-3s"><div class="x-atmo__float"><span></span></div></div>
+        <div class="x-atmo__it x-atmo__it--dot" data-depth="0.26" data-y="0.6" style="left:13%;--o:0.7;--bob:7.5s;--dl:-5s"><div class="x-atmo__float"><span></span></div></div>
+      </div>
+    </div>
 
     <div class="page" id="top">
       <!-- ناوبری شیشه‌ای -->
@@ -1300,7 +1380,8 @@
               <span class="st-glow" aria-hidden="true"></span>
               <h2 class="st-light__q" id="ch-light-h">نجم از کجا <span>طلوع می‌کند؟</span></h2>
               <div class="st-photo">
-                <img src="hero.jpg" alt="" />
+                <img src="hero-nebula.jpg" alt="سحابی سیاره‌نمای حلقه‌ی جنوبی، حلقه‌ای نارنجی و درخشان با مرکز آبی در دل فضای تاریک" width="1920" height="1788" decoding="async" />
+                <p class="x-photo-credit">تصویر: NASA, ESA, CSA, STScI</p>
                 <div class="st-photo__copy">
                   <p>از یک آیه، یک پرسش، یک قدم.</p>
                   <p class="st-photo__big">نور از دل آغاز می‌شود؛<br />و هر روز کمی نزدیک‌تر.</p>
@@ -3596,6 +3677,134 @@
         onMq(reduceMq, enable);
         onMq(wideMq, function () { layout(); queue(); });
         enable();
+      })();
+    </script>
+    <script id="atmo-script">
+      /* لایه‌ی جو: پارالاکس عمقی، چرخش سه‌بعدی با موس، کشش در اسکرول سریع با فنر نرم؛ یک حلقه‌ی rAF که فقط هنگام حرکت می‌چرخد */
+      (function () {
+        "use strict";
+        var layer = document.getElementById("atmo"), stage = document.getElementById("atmo-stage");
+        if (!layer || !stage) return;
+        var reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+        var mobileMq = matchMedia("(max-width: 760px)");
+        var fineMq = matchMedia("(hover: hover) and (pointer: fine)");
+        var PAD = 340, H = innerHeight, span = H + PAD * 2;
+        var all = [].slice.call(layer.querySelectorAll(".x-atmo__it")).map(function (el) {
+          var c = el.classList;
+          return {
+            el: el,
+            f: parseFloat(el.getAttribute("data-depth")) || 0.1,
+            base: parseFloat(el.getAttribute("data-y")) || 0,
+            kind: c.contains("x-atmo__it--sticker") ? "s" : c.contains("x-atmo__it--dot") ? "d" : "c",
+            fog: el.hasAttribute("data-fog"),
+            o: 1, h: 100, k: 0
+          };
+        });
+        var items = [], bounds = [], measured = 0;
+        var lastY = scrollY, skew = 0, skewV = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+        var kids = false, running = false, idle = 0;
+
+        function mod(a, n) { return ((a % n) + n) % n; }
+        function tilts() { return fineMq.matches && !mobileMq.matches && !reduceMq.matches; }
+        function measure() {
+          measured = performance.now();
+          var sy = scrollY;
+          bounds = [];
+          document.querySelectorAll(".x-view:not([hidden]) section, .x-view:not([hidden]) .st-scene").forEach(function (s) {
+            var r = s.getBoundingClientRect();
+            if (r.height > 160) bounds.push(r.top + sy, r.bottom + sy);
+          });
+        }
+        function refresh() {
+          H = innerHeight;
+          span = H + PAD * 2;
+          items = all.filter(function (it) { return getComputedStyle(it.el).display !== "none"; });
+          items.forEach(function (it) {
+            it.el.style.opacity = "";
+            it.o = parseFloat(getComputedStyle(it.el).opacity) || 1;
+            it.h = it.el.offsetHeight || 100;
+          });
+          if (!tilts()) { tmx = tmy = mx = my = 0; stage.style.transform = ""; }
+          measure();
+        }
+        function frame() {
+          if (document.hidden) { running = false; return; }
+          var sy = scrollY, dy = sy - lastY, still = reduceMq.matches, mobile = mobileMq.matches;
+          lastY = sy;
+          var amp = kids ? 1.5 : 1;
+          var target = still ? 0 : Math.max(-3, Math.min(3, dy * 0.12));
+          skewV = (skewV + (target - skew) * (kids ? 0.14 : 0.09)) * (kids ? 0.86 : 0.78);
+          skew += skewV;
+          if (still) skew = skewV = 0;
+          var s = Math.max(-3, Math.min(3, skew * amp));
+          var moving = dy !== 0 || Math.abs(skew) > 0.01 || Math.abs(skewV) > 0.01;
+
+          if (tilts()) {
+            mx += (tmx - mx) * 0.06;
+            my += (tmy - my) * 0.06;
+            if (Math.abs(tmx - mx) > 0.001 || Math.abs(tmy - my) > 0.001) moving = true;
+            stage.style.transform = "rotateX(" + (my * -3).toFixed(3) + "deg) rotateY(" + (mx * 4).toFixed(3) + "deg)";
+          }
+          if (performance.now() - measured > 1500) measure();
+
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            var y = still ? it.base * span - PAD : mod(it.base * span - sy * it.f, span) - PAD;
+            var z = mobile ? 0 : (it.f - 0.25) * 160;
+            var t = "translate3d(0," + y.toFixed(1) + "px," + z.toFixed(1) + "px)";
+            if (it.kind === "c") t += " skewY(" + s.toFixed(2) + "deg) scale(1," + (1 + Math.abs(s) * 0.02).toFixed(3) + ")";
+            else if (it.kind === "s") t += " rotate(" + (s * 3).toFixed(2) + "deg)";
+            else t += " scale(1," + (1 + Math.abs(s) * 0.5).toFixed(3) + ")";
+            if (it.fog) {
+              var cy = y + it.h / 2, reach = H * 0.3, kk = 0;
+              for (var j = 0; j < bounds.length; j++) {
+                var d = Math.abs(bounds[j] - sy - cy);
+                if (d < reach) kk = Math.max(kk, 1 - d / reach);
+              }
+              if (still) kk = 0;
+              var dk = kk - it.k;
+              it.k += dk * 0.08;
+              if (Math.abs(dk) > 0.003) moving = true;
+              t += " scale(" + (1 + it.k * 0.08).toFixed(3) + "," + (1 + it.k * 0.3).toFixed(3) + ")";
+              it.el.style.opacity = Math.min(1, it.o * (0.65 + it.k * 0.5)).toFixed(3);
+            }
+            it.el.style.transform = t;
+          }
+
+          idle = moving ? 0 : idle + 1;
+          if (idle > 4 || still) running = false;
+          else requestAnimationFrame(frame);
+        }
+        function start() {
+          if (running || document.hidden) return;
+          running = true;
+          idle = 0;
+          requestAnimationFrame(frame);
+        }
+        function syncKids() {
+          var on = /^#\/?kids(\/|$)/.test(location.hash);
+          if (on !== kids) { kids = on; layer.classList.toggle("is-kids", on); }
+          refresh();
+          start();
+        }
+
+        addEventListener("scroll", function () { if (!reduceMq.matches) start(); }, { passive: true });
+        addEventListener("resize", function () { refresh(); start(); });
+        addEventListener("load", function () { refresh(); start(); });
+        addEventListener("hashchange", function () { syncKids(); setTimeout(function () { measure(); start(); }, 450); });
+        document.addEventListener("mousemove", function (e) {
+          if (!tilts()) return;
+          tmx = (e.clientX / innerWidth) * 2 - 1;
+          tmy = (e.clientY / innerHeight) * 2 - 1;
+          start();
+        }, { passive: true });
+        document.documentElement.addEventListener("mouseleave", function () { tmx = tmy = 0; start(); });
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) { lastY = scrollY; start(); } });
+        [reduceMq, mobileMq, fineMq].forEach(function (mq) {
+          var fn = function () { refresh(); start(); };
+          if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn);
+        });
+        syncKids();
       })();
     </script>
   </body>
