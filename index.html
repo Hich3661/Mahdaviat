@@ -1230,13 +1230,13 @@
       /* ═════ لایه‌ی جو: ابرها، استیکرها و ذرات معلق ═════ */
       .x-atmo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 1100px; perspective-origin: 50% 40%; contain: strict; }
       .x-atmo__mist { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
-      .x-atmo__mist-layer { position: absolute; display: block; width: min(74vw, 980px); height: auto; opacity: 0.3; filter: blur(2px) drop-shadow(0 18px 34px rgba(95, 116, 153, 0.28)); }
-      .x-atmo__mist-layer--left-a { top: 5%; left: -44%; }
-      .x-atmo__mist-layer--left-b { top: 42%; left: -48%; width: min(68vw, 900px); opacity: 0.22; filter: blur(8px); transform: scaleX(-1); }
-      .x-atmo__mist-layer--left-c { bottom: -9%; left: -50%; opacity: 0.2; filter: blur(5px); }
-      .x-atmo__mist-layer--right-a { top: 18%; right: -44%; transform: scaleX(-1); }
-      .x-atmo__mist-layer--right-b { top: 57%; right: -48%; width: min(68vw, 900px); opacity: 0.22; filter: blur(8px); }
-      .x-atmo__mist-layer--right-c { right: -50%; bottom: -12%; opacity: 0.2; filter: blur(5px); transform: scaleX(-1); }
+      /* مه حجمی WebGL در گوشه‌های بالا راست و چپ */
+      .x-atmo__fog { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; }
+      .x-atmo__fog.is-ready { opacity: 1; }
+      .x-atmo__mist.no-gl::before, .x-atmo__mist.no-gl::after { content: ""; position: absolute; top: -18vh; width: 62vw; height: 62vh; border-radius: 50%; filter: blur(48px); background: radial-gradient(ellipse at center, rgba(200, 214, 238, 0.55), rgba(200, 214, 238, 0) 68%); }
+      .x-atmo__mist.no-gl::before { left: -22vw; }
+      .x-atmo__mist.no-gl::after { right: -22vw; }
+      [data-theme="dark"] .x-atmo__mist.no-gl::before, [data-theme="dark"] .x-atmo__mist.no-gl::after { background: radial-gradient(ellipse at center, rgba(120, 146, 196, 0.32), rgba(120, 146, 196, 0) 68%); }
       .x-atmo__stage { position: absolute; z-index: 1; inset: 0; transform-style: preserve-3d; will-change: transform; }
       .x-atmo__it { position: absolute; top: 0; width: var(--w, 8px); opacity: var(--o, 1); will-change: transform, opacity; transform: translate3d(0, -120vh, 0); backface-visibility: hidden; }
       .x-atmo__float { will-change: transform; animation: x-atmo-breathe var(--bob, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
@@ -1250,7 +1250,6 @@
       .x-atmo.is-kids .x-atmo__it--kids { display: block; }
       .x-atmo.is-kids .x-atmo__it--sticker .x-atmo__float { animation-name: x-atmo-bounce; animation-duration: calc(var(--bob, 8s) * 0.55); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-      [data-theme="dark"] .x-atmo__mist-layer { opacity: 0.38; filter: blur(1px) drop-shadow(0 18px 38px rgba(110, 140, 255, 0.2)); }
       [data-theme="dark"] .x-atmo__it--star img { filter: blur(var(--b, 0px)) drop-shadow(0 0 10px rgba(123, 63, 228, 0.85)) drop-shadow(0 0 26px rgba(34, 211, 238, 0.5)); }
 
       @keyframes x-atmo-breathe { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(0, -14px, 0) scale(1.04); } }
@@ -1262,14 +1261,8 @@
         .x-atmo { perspective: none; }
         .x-atmo__it:not([data-m]) { display: none !important; }
         .x-atmo__it { width: calc(var(--w, 8px) * 0.55); }
-        .x-atmo__mist-layer { width: min(105vw, 580px); opacity: 0.2; }
-        .x-atmo__mist-layer--left-a, .x-atmo__mist-layer--left-c { left: -53%; }
-        .x-atmo__mist-layer--left-b { left: -57%; width: min(98vw, 540px); }
-        .x-atmo__mist-layer--right-a, .x-atmo__mist-layer--right-c { right: -53%; }
-        .x-atmo__mist-layer--right-b { right: -57%; width: min(98vw, 540px); }
         .x-atmo__it--sticker img { filter: drop-shadow(0 5px 6px rgba(40, 30, 80, 0.25)); }
-        [data-theme="dark"] .x-atmo__mist-layer { opacity: 0.3; filter: blur(1px) drop-shadow(0 14px 28px rgba(110, 140, 255, 0.18)); }
-        [data-theme="dark"] .x-atmo__it--star img { filter: drop-shadow(0 0 8px rgba(123, 63, 228, 0.8)); }
+          [data-theme="dark"] .x-atmo__it--star img { filter: drop-shadow(0 0 8px rgba(123, 63, 228, 0.8)); }
       }
       @media (prefers-reduced-motion: reduce) {
         .x-atmo__it:not([data-rm]) { display: none !important; }
@@ -1299,13 +1292,8 @@
     <canvas class="x-bgcanvas" id="bg" aria-hidden="true"></canvas>
     <!-- مه ثابت در حاشیه‌ها و استیکرهای معلق با پارالاکس عمقی -->
     <div class="x-atmo" id="atmo" aria-hidden="true">
-      <div class="x-atmo__mist">
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-a" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-b" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-c" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-a" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-b" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
-        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-c" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+      <div class="x-atmo__mist" id="atmo-mist">
+        <canvas class="x-atmo__fog" id="atmo-fog"></canvas>
       </div>
       <div class="x-atmo__stage" id="atmo-stage">
         <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-rm data-m data-depth="0.4" data-y="0.44" style="right:4%;--w:92px;--o:1;--b:0px;--rot:12deg;--bob:7s;--dl:-2s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
@@ -3784,6 +3772,118 @@
           if (mq.addEventListener) mq.addEventListener("change", fn); else if (mq.addListener) mq.addListener(fn);
         });
         syncKids();
+      })();
+    </script>
+    <script id="fog-script">
+      /* مه حجمی (WebGL) فقط در گوشه‌های بالا راست و بالا چپ؛ هماهنگ با تم روشن و تیره */
+      (function () {
+        "use strict";
+        var canvas = document.getElementById("atmo-fog"), wrap = document.getElementById("atmo-mist");
+        if (!canvas || !wrap) return;
+        var root = document.documentElement;
+        var motion = matchMedia("(prefers-reduced-motion: reduce)");
+        var gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: "low-power" });
+        var failed = false, stopped = motion.matches, time = 0, last = 0, raf = 0, program, buffer, uniforms = {};
+        var scale = innerWidth < 760 ? 0.4 : 0.55, frames = 0, elapsed = 0, qualityChanges = 0;
+        var mouse = { x: 0, y: 0 }, target = { x: 0, y: 0 }, scrollK = 0;
+        function fallback() { failed = true; cancelAnimationFrame(raf); raf = 0; canvas.style.display = "none"; wrap.classList.add("no-gl"); }
+        if (!gl) { fallback(); return; }
+        var vertex = "attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
+        var fragment = [
+          "precision mediump float;",
+          "varying vec2 uv;",
+          "uniform vec2 resolution;uniform vec2 mouse;uniform float clock;uniform float dark;uniform float scrollK;",
+          "float hash(vec3 p){p=fract(p*.3183099+vec3(.11,.23,.37));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}",
+          "float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);",
+          "return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),",
+          "mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}",
+          "float fbm(vec3 p){float n=.53*noise(p);p=p*2.03+7.3;n+=.27*noise(p);p=p*2.01+3.1;n+=.13*noise(p);return n/.93;}",
+          "float field(vec3 p){vec3 q=p;q.x+=clock*.12;q.z+=clock*.055;q.y+=.22*sin(q.x*.7+clock*.08);",
+          "float n=fbm(q*1.05);float band=exp(-pow((p.y-.9)*.75,2.));",
+          "float edges=smoothstep(0.,.8,p.z)*(1.-smoothstep(6.,8.,p.z));",
+          "return max(n-.5,0.)*band*edges*2.8;}",
+          "void main(){",
+          "float asp=resolution.x/resolution.y;",
+          "vec2 cl=(uv-vec2(0.,1.))*vec2(asp,1.),cr=(uv-vec2(1.,1.))*vec2(asp,1.);",
+          "float r=mix(.85,.62,step(asp,1.));",
+          "float mask=max(1.-smoothstep(r*.25,r,length(cl*vec2(1.15,.85))),1.-smoothstep(r*.25,r,length(cr*vec2(1.15,.85))));",
+          "mask*=1.-scrollK*.35;",
+          "if(mask<.01){gl_FragColor=vec4(0.);return;}",
+          "vec2 p=(uv-.5)*vec2(asp,1.);",
+          "vec3 ro=vec3(mouse.x*.16,mouse.y*.1,-3.);vec3 rd=normalize(vec3(p*1.9,1.65));",
+          "vec3 light=mix(vec3(1.,1.,1.),vec3(.72,.82,1.),dark);",
+          "vec3 shade=mix(vec3(.66,.72,.84),vec3(.2,.26,.38),dark);",
+          "float trans=1.;vec3 col=vec3(0.);",
+          "float t=3.2+hash(vec3(gl_FragCoord.xy,1.))*.19;",
+          "vec3 sun=normalize(vec3(-.7,1.,-.4));",
+          "for(int i=0;i<40;i++){vec3 pos=ro+rd*t;float d=field(pos);",
+          "if(d>.008){float sh=field(pos+sun*.55);float diff=clamp((d-sh)*1.8+.45,.12,1.);",
+          "vec3 lit=mix(shade,light,diff);float al=1.-exp(-d*.27);col+=trans*al*lit;trans*=1.-al;}",
+          "t+=.23;if(trans<.035)break;}",
+          "float alpha=(1.-trans)*mask*mix(.95,.8,dark);",
+          "col*=mask*mix(.95,.8,dark);",
+          "gl_FragColor=vec4(col,alpha);}"
+        ].join("\n");
+        function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error("shader"); return s; }
+        function isDark() { return root.getAttribute("data-theme") === "dark" ? 1 : 0; }
+        function resize() {
+          if (failed) return;
+          var dpr = Math.min(devicePixelRatio || 1, 1.5);
+          canvas.width = Math.max(1, Math.round(innerWidth * dpr * scale));
+          canvas.height = Math.max(1, Math.round(innerHeight * dpr * scale));
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          if (stopped) draw();
+        }
+        function draw() {
+          if (failed || !program) return;
+          gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+          gl.uniform2f(uniforms.mouse, mouse.x, mouse.y);
+          gl.uniform1f(uniforms.clock, time);
+          gl.uniform1f(uniforms.dark, isDark());
+          gl.uniform1f(uniforms.scrollK, scrollK);
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        function tick(now) {
+          if (failed || stopped || document.hidden) { raf = 0; return; }
+          var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
+          time += dt;
+          mouse.x += (target.x - mouse.x) * Math.min(1, dt * 3);
+          mouse.y += (target.y - mouse.y) * Math.min(1, dt * 3);
+          draw();
+          frames++; elapsed += dt;
+          if (elapsed > 4) {
+            if (frames / elapsed < 26 && scale > 0.27 && qualityChanges < 3) { scale = Math.max(0.26, scale * 0.8); qualityChanges++; resize(); }
+            frames = 0; elapsed = 0;
+          }
+          raf = requestAnimationFrame(tick);
+        }
+        function start() { if (!failed && !stopped && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(tick); } }
+        try {
+          var vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, fragment);
+          program = gl.createProgram(); gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error("link");
+          gl.useProgram(program);
+          buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+          var a = gl.getAttribLocation(program, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+          ["resolution", "mouse", "clock", "dark", "scrollK"].forEach(function (k) { uniforms[k] = gl.getUniformLocation(program, k); });
+          time = 20; resize(); draw(); start();
+          requestAnimationFrame(function () { canvas.classList.add("is-ready"); });
+        } catch (e) { fallback(); return; }
+        addEventListener("resize", resize);
+        addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse" || innerWidth < 760 || motion.matches) return;
+          target.x = e.clientX / innerWidth - 0.5; target.y = 0.5 - e.clientY / innerHeight;
+        }, { passive: true });
+        addEventListener("scroll", function () {
+          scrollK = Math.min(1, (scrollY || 0) / Math.max(1, innerHeight));
+          if (stopped) draw();
+        }, { passive: true });
+        document.addEventListener("visibilitychange", function () { cancelAnimationFrame(raf); raf = 0; last = 0; if (!document.hidden) start(); });
+        new MutationObserver(function () { if (stopped) draw(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        motion.addEventListener && motion.addEventListener("change", function () { stopped = motion.matches; mouse.x = mouse.y = target.x = target.y = 0; cancelAnimationFrame(raf); raf = 0; draw(); start(); });
+        canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fallback(); });
       })();
     </script>
   </body>
