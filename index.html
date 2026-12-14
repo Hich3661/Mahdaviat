@@ -746,6 +746,35 @@
       @keyframes event-banner-twinkle { 0% { opacity: 0; transform: scale(0.2) rotate(0); } 22% { opacity: 1; transform: scale(1) rotate(45deg); } 44%, to { opacity: 0; transform: scale(0.2) rotate(90deg); } }
       @keyframes event-banner-cta-glow { 0%, to { opacity: 0.45; } 50% { opacity: 0.8; } }
 
+
+      /* ارتباط — پیام‌رسان‌ها (مثل پروفایلینو) */
+      .nm-msgs { position: relative; z-index: 31; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 40px); margin: 8px 0 40px; }
+      .nm-msg { --c: #067a57; position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .nm-msg__ico { width: clamp(64px, 8vw, 88px); height: clamp(64px, 8vw, 88px); display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22px; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; filter: drop-shadow(0 8px 22px color-mix(in srgb, var(--c) 35%, transparent)); -webkit-tap-highlight-color: transparent; }
+      .nm-msg__ico img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
+      .nm-msg__ico:hover, .nm-msg.is-open .nm-msg__ico { transform: translateY(-6px) scale(1.06); filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--c) 60%, transparent)); }
+      .nm-msg__ico:active { transform: scale(.94); }
+      .nm-msg__name { font-size: 14px; font-weight: 600; color: var(--e-weak); }
+      .nm-msg.is-open { z-index: 21; }
+      .nm-msg.is-open .nm-msg__name { color: var(--e-strong); }
+      .nm-msg__pop { position: absolute; bottom: calc(100% + 12px); left: 50%; z-index: 20; width: max-content; min-width: 190px; max-width: calc(100vw - 20px); padding: 10px; border-radius: 18px; background: var(--e-bg); color: var(--e-strong); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 20px 50px rgba(20, 20, 50, .22); display: none; gap: 6px; transform: translate(calc(-50% + var(--sx, 0px)), 0); }
+      .nm-msg__pop::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: calc(-7px - var(--sx, 0px)); border: 7px solid transparent; border-top-color: color-mix(in srgb, var(--c) 55%, transparent); }
+      .nm-msg.is-open .nm-msg__pop { display: grid; animation: nm-pop-in .3s cubic-bezier(.2,.8,.2,1); }
+      @keyframes nm-pop-in { from { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), 8px) scale(.96); } }
+      .nm-msg__id { direction: ltr; text-align: center; font-size: 14px; font-weight: 600; padding: 2px 6px 6px; border-bottom: 1px solid var(--e-border); margin-bottom: 2px; }
+      .nm-msg__act { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; text-align: right; transition: background .2s; }
+      .nm-msg__act:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
+      .nm-msg__act svg { width: 18px; height: 18px; flex: none; color: var(--c); }
+      .nm-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      .nm-city { display: flex; align-items: center; gap: 16px; padding: 22px; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+      .nm-city:hover { transform: translateY(-6px); box-shadow: var(--e-sh-raised); }
+      .nm-city h3 { font-size: 19px; font-weight: 700; }
+      .nm-city p { color: var(--e-weak); font-size: 14px; }
+      .nm-pin { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 16px; color: var(--e-brand); background: var(--e-brandsoft); }
+      .nm-pin svg { width: 26px; height: 26px; animation: nm-drop 2.4s ease-in-out infinite; }
+      @keyframes nm-drop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+      @media (prefers-reduced-motion: reduce) { .nm-pin svg { animation: none; } }
+
       /* نوار کاشی‌های متحرک (iw-tile / iw-marquee) */
       .x-iw { display: grid; gap: 8px; margin: clamp(32px, 5vw, 56px) 0 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
       .x-iw__row { overflow: hidden; direction: ltr; }
@@ -1737,25 +1766,17 @@
             <div class="x-head x-reveal">
               <p class="x-head__eyebrow">تماس با ما</p>
               <h2 id="contact-h">با ما <span>در ارتباط باشید</span></h2>
-              <p>پرسش، پیشنهاد یا همکاری؛ خوشحال می‌شویم بشنویم.</p>
+              <p>از پیام‌رسان‌ها پیام بدید؛ آیدی رو کپی کنید یا مستقیم وارد صفحه بشید.</p>
             </div>
-            <div class="x-contact">
-              <form class="x-card x-form x-reveal" id="contact-form" novalidate style="padding: 24px; margin-top: 0">
-                <p class="x-demo">فرم نمایشی است؛ پیامی ارسال یا ذخیره نمی‌شود.</p>
-                <label>نام<input class="x-input" name="name" autocomplete="name" required /></label>
-                <label>ایمیل<input class="x-input" name="email" type="email" autocomplete="email" dir="ltr" required /></label>
-                <label>پیام<textarea class="x-input" name="msg" required></textarea></label>
-                <p class="x-err" id="contact-err" role="alert"></p>
-                <button class="x-btn x-btn--primary" type="submit">ارسال پیام</button>
-              </form>
-              <div class="x-card x-info x-reveal" style="--d: 0.1s">
-                <h3 style="font-weight: 900">راه‌های ارتباطی</h3>
-                <ul id="contact-info"></ul>
-                <p class="x-small x-muted">نمادهای اعتماد</p>
-                <div class="x-badges">
-                  <div class="x-badge-ph">جای نماد اعتماد الکترونیکی (اینماد)</div>
-                  <div class="x-badge-ph">جای نشان ساماندهی</div>
-                </div>
+            <div class="nm-msgs" id="nm-msgs"></div>
+            <div class="nm-cities">
+              <div class="x-card nm-city x-reveal" style="--d: 0.16s">
+                <span class="nm-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <div><h3>قم</h3><p>محل فعالیت</p></div>
+              </div>
+              <div class="x-card nm-city x-reveal" style="--d: 0.24s">
+                <span class="nm-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <div><h3>زاهدان</h3><p>محل فعالیت</p></div>
               </div>
             </div>
           </section>
@@ -3260,21 +3281,41 @@
 
         /* ───── ۱۰. تماس با ما ───── */
         function initContact() {
-          var C = window.SITE_CONFIG || {};
-          var row = function (icon, html) { return "<li>" + icon + "<span>" + html + "</span></li>"; };
-          $("#contact-info").innerHTML =
-            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', '<span dir="ltr">' + esc(C.email) + "</span>") +
-            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>', esc(C.phone)) +
-            row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>', esc(C.address)) +
-            (C.socials || []).map(function (s) { return row('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>', esc(s.name) + ': <span dir="ltr">' + esc(s.handle) + "</span>"); }).join("");
-          $("#contact-form").addEventListener("submit", function (e) {
-            e.preventDefault();
-            var f = e.target, err = $("#contact-err");
-            if (f.name.value.trim().length < 2) { err.textContent = "لطفاً نام خود را بنویسید."; f.name.focus(); return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { err.textContent = "ایمیل معتبر نیست."; f.email.focus(); return; }
-            if (f.msg.value.trim().length < 5) { err.textContent = "پیام کوتاه است."; f.msg.focus(); return; }
-            err.textContent = ""; f.reset(); toast("پیام شما ثبت شد (نمایشی؛ چیزی ارسال نشد).");
+          var box = $("#nm-msgs"); if (!box) return;
+          var MESSENGERS = [
+            { name: "ویراستی", id: "Hichgraph", color: "#1c9df0", url: "https://virasty.com/", icon: "icons/virasty.webp" },
+            { name: "ایتا", id: "hich3661", color: "#ff7534", url: "https://eitaa.com/", icon: "icons/eitaa.webp" },
+            { name: "روبیکا", id: "HICH3661", color: "#9b3cf0", url: "https://rubika.ir/", icon: "icons/rubika.webp" },
+            { name: "بله", id: "Hich366", color: "#0cbc8d", url: "https://ble.ir/", icon: "icons/bale.webp" },
+            { name: "سروش پلاس", id: "hich3661", color: "#1f8fe5", url: "https://splus.ir/", icon: "icons/soroush.webp" },
+            { name: "گپ", id: "hich3661", color: "#7b4ff0", url: "https://gap.im/", icon: "icons/gap.webp" },
+            { name: "آی‌گپ", id: "hich3661", color: "#8cc63f", url: "https://igap.net/", icon: "icons/igap.webp" }
+          ];
+          var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+          var ICON_GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+          function copy(v, name) {
+            var ok = function () { toast("آیدی " + name + " کپی شد"); };
+            function fallback() { var ta = document.createElement("textarea"); ta.value = v; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); ok(); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, fallback); else fallback();
+          }
+          box.innerHTML = MESSENGERS.map(function (m, i) {
+            return '<div class="nm-msg" style="--c:' + m.color + ';--d:' + (i * 0.06) + 's">' +
+              '<button class="nm-msg__ico" type="button" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(m.name) + '"><img src="' + esc(m.icon) + '" alt="" width="88" height="88" loading="lazy" /></button>' +
+              '<span class="nm-msg__name">' + esc(m.name) + '</span>' +
+              '<div class="nm-msg__pop" role="menu"><div class="nm-msg__id">@' + esc(m.id) + '</div>' +
+              '<a class="nm-msg__act" role="menuitem" href="' + esc(m.url + encodeURIComponent(m.id)) + '" target="_blank" rel="noopener">' + ICON_GO + 'رفتن به صفحه در ' + esc(m.name) + '</a>' +
+              '<button class="nm-msg__act" role="menuitem" type="button" data-copy="' + esc(m.id) + '" data-name="' + esc(m.name) + '">' + ICON_COPY + 'کپی آیدی</button></div></div>';
+          }).join("");
+          function closeAll(except) { Array.prototype.forEach.call(box.querySelectorAll(".nm-msg.is-open"), function (el) { if (el !== except) { el.classList.remove("is-open"); el.querySelector(".nm-msg__ico").setAttribute("aria-expanded", "false"); } }); }
+          box.addEventListener("click", function (e) {
+            var c = e.target.closest("[data-copy]");
+            if (c) { copy("@" + c.dataset.copy, c.dataset.name); closeAll(); return; }
+            if (e.target.closest(".nm-msg__act")) { closeAll(); return; }
+            var ic = e.target.closest(".nm-msg__ico");
+            if (ic) { var it = ic.parentNode, open = !it.classList.contains("is-open"); closeAll(it); var pop = it.querySelector(".nm-msg__pop"); pop.style.setProperty("--sx", "0px"); it.classList.toggle("is-open", open); if (open) { var r = pop.getBoundingClientRect(), vw = document.documentElement.clientWidth, sx = r.left < 10 ? 10 - r.left : (r.right > vw - 10 ? vw - 10 - r.right : 0); pop.style.setProperty("--sx", sx + "px"); } ic.setAttribute("aria-expanded", open ? "true" : "false"); }
           });
+          document.addEventListener("click", function (e) { if (!e.target.closest(".nm-msg")) closeAll(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
         }
 
         /* ───── ۱۱. راه‌اندازی ───── */
