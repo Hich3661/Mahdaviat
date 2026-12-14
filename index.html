@@ -990,7 +990,8 @@
       .st-rings { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(16px, 4vw, 48px); }
       .st-ring { position: relative; display: grid; place-items: center; align-content: center; width: clamp(150px, 20vw, 210px); aspect-ratio: 1; --e: 1; }
       .st-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-      .st-ring__bg, .st-ring__fg { fill: none; stroke-width: 6; }
+      .st-ring__bg, .st-ring[hidden] { display: none !important; }
+      .st-ring__fg { fill: none; stroke-width: 6; }
       .st-ring__bg { stroke: var(--e-border); }
       .st-ring__fg { stroke: var(--e-brand); stroke-linecap: round; stroke-dasharray: 327px; stroke-dashoffset: calc(327px * (1 - var(--e))); }
       .st-ring--gold .st-ring__fg { stroke: var(--x-gold); }
@@ -1548,13 +1549,13 @@
               <div class="x-head">
                 <p class="x-head__eyebrow">اعتماد</p>
                 <h2 id="why-h">چرا <span>نجم</span>؟</h2>
-                <p>مدرسان باتجربه، محتوای دقیق و فضایی آرام برای یادگیری.</p>
+                <p>محتوای دقیق، منابع معتبر و فضایی آرام برای یادگیری.</p>
               </div>
               <!-- مقادیر شمارنده‌ها نمونه (placeholder) هستند؛ بعداً با آمار واقعی جایگزین شوند -->
               <div class="st-rings">
                 <div class="st-ring" style="--i: 0"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="20">+۲۰</span><span class="st-ring__label">دوره</span></div>
                 <div class="st-ring st-ring--gold" style="--i: 1"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="1000">+۱۰۰۰</span><span class="st-ring__label">قرآن‌آموز</span></div>
-                <div class="st-ring" style="--i: 2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="5">+۵</span><span class="st-ring__label">مدرس</span></div>
+                <div class="st-ring st-ring--teachers" style="--i: 2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="st-ring__bg" cx="60" cy="60" r="52"/><circle class="st-ring__fg" cx="60" cy="60" r="52"/></svg><span class="st-ring__fig" data-to="5">+۵</span><span class="st-ring__label">مدرس</span></div>
               </div>
             </div>
           </section>
@@ -2660,10 +2661,13 @@
           return { init: init };
         })();
 
-        function teacherOf(id) { return (D.teachers || []).filter(function (t) { return t.id === id; })[0] || { name: "", initials: "" }; }
+        /* مدرسان موقتاً مخفی — برای نمایش دوباره، true کنید و data-teachers را با مدرسان واقعی پر کنید */
+        var SHOW_TEACHERS = false;
+        function teacherOf(id) { if (!SHOW_TEACHERS) return { name: "", initials: "" }; return (D.teachers || []).filter(function (t) { return t.id === id; })[0] || { name: "", initials: "" }; }
 
         function renderHome() {
           $("#featured").innerHTML = (D.courses || []).filter(function (c) { return c.isFree; }).slice(0, 3).map(function (c, i) { return courseCard(c, i, true); }).join("");
+          $("#teachers").hidden = !SHOW_TEACHERS; $$(".st-ring--teachers").forEach(function (el) { el.hidden = !SHOW_TEACHERS; });
           $("#teachers").innerHTML = (D.teachers || []).map(function (t, i) {
             return '<div class="x-card x-teacher x-tilt x-reveal" style="--d:' + i * 0.08 + 's"><div class="x-avatar" aria-hidden="true">' + esc(t.initials) + "</div><h3>" + esc(t.name) + '</h3><p>' + esc(t.specialty) + '</p><p class="x-small">' + esc(t.bio) + "</p></div>";
           }).join("");
@@ -2679,7 +2683,7 @@
           return '<article class="x-card x-course x-tilt' + (reveal ? " x-reveal" : "") + '" style="--d:' + (i || 0) * 0.08 + 's" data-id="' + c.id + '" data-cat="' + c.category + '" data-sub="' + (c.subcategory || "") + '" data-level="' + c.level + '" data-text="' + esc(text) + '">' +
             '<div class="x-course__thumb" style="--c1:' + cat.c1 + ";--c2:" + cat.c2 + '"><div class="x-course__badges"><span class="x-tag ' + (c.isFree ? "x-tag--gold" : "x-tag--onthumb") + '">' + (c.isFree ? "رایگان" : "ویژه") + '</span><span class="x-tag x-tag--onthumb">' + LEVELS[c.level] + "</span></div>" + ICON[cat.icon] + "</div>" +
             '<div class="x-course__body"><span class="x-tag" style="align-self:flex-start">' + cat.label + (c.subcategory ? " · " + SUBS[c.subcategory] : "") + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.description) + "</p>" +
-            '<div class="x-course__meta"><span>' + esc(t.name) + "</span><span>" + esc(c.duration) + "</span><span>" + fa(c.lessons.length) + " درس</span></div>" +
+            '<div class="x-course__meta">' + (t.name ? "<span>" + esc(t.name) + "</span>" : "") + "<span>" + esc(c.duration) + "</span><span>" + fa(c.lessons.length) + " درس</span></div>" +
             (pr.done ? '<div class="x-progress" role="progressbar" aria-label="پیشرفت" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pr.pct + '%"></i></div>' : "") +
             '<div class="x-course__foot"><span class="x-price">' + (c.isFree ? "رایگان" : money(c.price)) + '</span><a class="x-btn x-btn--sm x-btn--primary" href="#/course/' + c.id + '">مشاهده‌ی دوره</a></div></div></article>';
         }
@@ -2772,7 +2776,7 @@
             if (S.user && S.enrolled.indexOf(course.id) < 0) { S.enrolled.push(course.id); persist(); }
             var cat = CATS[course.category] || CATS.rokhani, t = teacherOf(course.teacherId);
             $("#course-page").innerHTML =
-              '<div class="x-card x-pagehead" style="margin-bottom:18px"><p class="x-head__eyebrow">' + cat.label + (course.subcategory ? " · " + SUBS[course.subcategory] : "") + "</p><h1>" + esc(course.title) + "</h1><p>" + esc(course.description) + '</p><div class="x-row" style="margin-top:12px;gap:8px"><span class="x-tag">' + LEVELS[course.level] + '</span><span class="x-tag">' + esc(course.duration) + '</span><span class="x-tag">' + fa(course.lessons.length) + ' درس</span><span class="x-tag">' + esc(t.name) + '</span><span class="x-tag ' + (course.isFree ? "x-tag--gold" : "") + '">' + (course.isFree ? "رایگان" : money(course.price)) + "</span></div></div>" +
+              '<div class="x-card x-pagehead" style="margin-bottom:18px"><p class="x-head__eyebrow">' + cat.label + (course.subcategory ? " · " + SUBS[course.subcategory] : "") + "</p><h1>" + esc(course.title) + "</h1><p>" + esc(course.description) + '</p><div class="x-row" style="margin-top:12px;gap:8px"><span class="x-tag">' + LEVELS[course.level] + '</span><span class="x-tag">' + esc(course.duration) + '</span><span class="x-tag">' + fa(course.lessons.length) + ' درس</span>' + (t.name ? '<span class="x-tag">' + esc(t.name) + '</span>' : "") + '<span class="x-tag ' + (course.isFree ? "x-tag--gold" : "") + '">' + (course.isFree ? "رایگان" : money(course.price)) + "</span></div></div>" +
               '<div class="x-player"><div><div class="x-screen" id="screen"></div>' +
               '<div class="x-lessonbar"><div><p class="x-muted x-small" id="lesson-num"></p><h2 id="lesson-title"></h2></div><button class="x-btn x-btn--sm" type="button" id="mark-done" aria-pressed="false"></button></div></div>' +
               '<aside class="x-card x-lessons" aria-label="درس‌های دوره"><h2 style="font-size:1.1rem;font-weight:900">درس‌ها</h2><p class="x-small x-muted" id="c-prog-text"></p><div class="x-progress" id="c-prog" role="progressbar" aria-label="پیشرفت دوره" aria-valuemin="0" aria-valuemax="100"><i></i></div><ol id="lesson-list"></ol>' +
