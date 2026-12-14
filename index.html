@@ -751,13 +751,12 @@
       .x-iw__row { overflow: hidden; direction: ltr; }
       .x-iw__track { display: flex; width: max-content; animation: iw-marquee 40s linear infinite; will-change: transform; }
       .x-iw__row--rev .x-iw__track { animation-direction: reverse; animation-duration: 46s; }
-      .x-iw:hover .x-iw__track, .x-iw:focus-within .x-iw__track { animation-play-state: paused; }
+      .x-iw { pointer-events: none; user-select: none; }
       .x-iw__set { display: flex; margin: 0; padding: 0; list-style: none; direction: rtl; }
       .x-iw__set li { display: flex; }
       .x-iw__tile { display: flex; flex-direction: column; flex: none; align-items: center; justify-content: center; gap: 2px; width: 96px; height: 96px; margin: 0 8px 0 0; border: 1px solid var(--e-border); border-radius: var(--e-r-s); background: var(--e-bg); color: var(--e-weak); font-size: 0.75rem; font-weight: 500; line-height: 1.5; text-decoration: none; transition: color 0.12s, border-color 0.12s, box-shadow 0.2s; }
       .x-iw__tile span { font-size: 1.75rem; line-height: 1.2; }
-      .x-iw__tile:hover { color: var(--e-brand); border-color: var(--e-brand); box-shadow: var(--e-sh-raised); }
-      @keyframes iw-marquee { to { transform: translate(-50%); } }
+            @keyframes iw-marquee { to { transform: translate(-50%); } }
       @keyframes iw-scroll { to { transform: translateY(-50%); } }
       @keyframes iw-scroll-rev { 0% { transform: translateY(-50%); } to { transform: translate(0); } }
 
@@ -1397,48 +1396,48 @@
             <div class="x-iw__row">
               <div class="x-iw__track">
                 <ul class="x-iw__set">
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">📖</span>قرآن</a></li>
-                  <li><a class="x-iw__tile" href="#/ahkam"><span aria-hidden="true">⚖️</span>احکام</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🤲</span>ادعیه</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🌙</span>مهدویت</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">📜</span>نهج‌البلاغه</a></li>
-                  <li><a class="x-iw__tile" href="#/kids"><span aria-hidden="true">🧒</span>کودکان</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🎙️</span>تجوید</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🧠</span>حفظ</a></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🧠</span>حفظ</span></li>
                 </ul>
                 <ul class="x-iw__set" aria-hidden="true">
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>📖</span>قرآن</a></li>
-                  <li><a class="x-iw__tile" href="#/ahkam" tabindex="-1"><span>⚖️</span>احکام</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🤲</span>ادعیه</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🌙</span>مهدویت</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>📜</span>نهج‌البلاغه</a></li>
-                  <li><a class="x-iw__tile" href="#/kids" tabindex="-1"><span>🧒</span>کودکان</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🎙️</span>تجوید</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🧠</span>حفظ</a></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
                 </ul>
               </div>
             </div>
             <div class="x-iw__row x-iw__row--rev">
               <div class="x-iw__track">
                 <ul class="x-iw__set">
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">💡</span>تدبر</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🕌</span>نماز</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🌿</span>اخلاق</a></li>
-                  <li><a class="x-iw__tile" href="#/courses"><span aria-hidden="true">🐪</span>سیره</a></li>
-                  <li><a class="x-iw__tile" href="#/home"><span aria-hidden="true">🕋</span>زیارت</a></li>
-                  <li><a class="x-iw__tile" href="#/kids"><span aria-hidden="true">📚</span>قصه‌ها</a></li>
-                  <li><a class="x-iw__tile" href="#/kids"><span aria-hidden="true">🎨</span>رنگ‌آمیزی</a></li>
-                  <li><a class="x-iw__tile" href="#/kids"><span aria-hidden="true">🧩</span>بازی</a></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile"><span aria-hidden="true">🧩</span>بازی</span></li>
                 </ul>
                 <ul class="x-iw__set" aria-hidden="true">
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>💡</span>تدبر</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🕌</span>نماز</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🌿</span>اخلاق</a></li>
-                  <li><a class="x-iw__tile" href="#/courses" tabindex="-1"><span>🐪</span>سیره</a></li>
-                  <li><a class="x-iw__tile" href="#/home" tabindex="-1"><span>🕋</span>زیارت</a></li>
-                  <li><a class="x-iw__tile" href="#/kids" tabindex="-1"><span>📚</span>قصه‌ها</a></li>
-                  <li><a class="x-iw__tile" href="#/kids" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</a></li>
-                  <li><a class="x-iw__tile" href="#/kids" tabindex="-1"><span>🧩</span>بازی</a></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧩</span>بازی</span></li>
                 </ul>
               </div>
             </div>
