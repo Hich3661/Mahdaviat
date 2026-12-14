@@ -753,6 +753,7 @@
       .nm-hoda h2 { font-size: 1.15rem; font-weight: 900; }
       .nm-hoda h2 span { color: var(--e-brand); }
       .nm-hoda__btn { flex: none; }
+      .nm-soon { opacity: .7; cursor: default; pointer-events: none; }
       .x-bubble .nm-hoda-ask { margin-top: 8px; }
       /* ارتباط — پیام‌رسان‌ها (مثل پروفایلینو) */
       .nm-msgs { position: relative; z-index: 31; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 40px); margin: 8px 0 40px; }
@@ -1735,9 +1736,9 @@
             <div class="nm-hoda__txt">
               <h2>پاسخ مستند با <span>هدا</span></h2>
               <p>پرسشت در بانک نبود؟ «هدا»، دستیار هوشمند پژوهش در دانش اسلامی، با جستجو در احادیث، کتب و پرسش‌وپاسخ‌های شرعی، پاسخ را با ارجاع به منبع می‌دهد.</p>
-              <p class="x-small x-muted">هدا در صفحه‌ی جدید باز می‌شود و برای استفاده، ورود با حساب نجم لازم است. پاسخ‌های هوش مصنوعی جایگزین استفتا از دفتر مرجع نیست.</p>
+              <p class="x-small x-muted">این امکان به‌زودی فعال می‌شود. پاسخ‌های هوش مصنوعی جایگزین استفتا از دفتر مرجع نیست.</p>
             </div>
-            <a class="x-btn x-btn--primary nm-hoda__btn" href="https://hoda.najm.ac/chat/" target="_blank" rel="noopener">پرسش از هدا</a>
+            <span class="x-btn nm-hoda__btn nm-soon" aria-disabled="true">به‌زودی</span>
           </div>
         </section>
 
@@ -2682,8 +2683,10 @@
 
         function renderHome() {
           $("#featured").innerHTML = (D.courses || []).filter(function (c) { return c.isFree; }).slice(0, 3).map(function (c, i) { return courseCard(c, i, true); }).join("");
-          $("#teachers").hidden = !SHOW_TEACHERS; $$(".st-ring--teachers").forEach(function (el) { el.hidden = !SHOW_TEACHERS; });
-          $("#teachers").innerHTML = (D.teachers || []).map(function (t, i) {
+          var tSec = $("#teachers");
+          tSec.hidden = !SHOW_TEACHERS; tSec.style.display = SHOW_TEACHERS ? "" : "none";
+          $$(".st-ring--teachers").forEach(function (el) { el.hidden = !SHOW_TEACHERS; });
+          $("#teachers").innerHTML = (SHOW_TEACHERS ? (D.teachers || []) : []).map(function (t, i) {
             return '<div class="x-card x-teacher x-tilt x-reveal" style="--d:' + i * 0.08 + 's"><div class="x-avatar" aria-hidden="true">' + esc(t.initials) + "</div><h3>" + esc(t.name) + '</h3><p>' + esc(t.specialty) + '</p><p class="x-small">' + esc(t.bio) + "</p></div>";
           }).join("");
         }
@@ -3043,7 +3046,7 @@
                   var e = res.entry;
                   bubble("x-bubble--bot", '<div class="x-bubble__meta"><strong>' + esc(m.name) + "</strong>" + (e.verified ? "" : '<span class="x-tag x-tag--test">داده‌ی آزمایشی</span>') + '</div><p style="font-weight:700">' + esc(e.question) + "</p><p>" + esc(e.answer) + '</p><p class="x-bubble__src">منبع: ' + esc(e.source) + '</p><p class="x-bubble__fixed">این پاسخ جایگزین استفتا از دفتر مرجع نیست</p>');
                 } else {
-                  bubble("x-bubble--bot", "<strong>پاسخ قطعی ندارم.</strong><p>برای این پرسش لطفاً با دفتر رسمی " + esc(m.name) + ' تماس بگیرید:</p><p class="x-bubble__src">' + esc(m.office) + '</p><p>می‌توانید همین پرسش را از دستیار هوشمند «هدا» هم بپرسید (پرسش شما کپی می‌شود):</p><button class="x-btn x-btn--sm x-btn--primary nm-hoda-ask" type="button" data-hoda-q="' + esc(q) + '">پرسش از هدا</button><p class="x-bubble__fixed">این پاسخ جایگزین استفتا از دفتر مرجع نیست</p>');
+                  bubble("x-bubble--bot", "<strong>پاسخ قطعی ندارم.</strong><p>برای این پرسش لطفاً با دفتر رسمی " + esc(m.name) + ' تماس بگیرید:</p><p class="x-bubble__src">' + esc(m.office) + '</p><p class="x-small x-muted">به‌زودی: پرسش از دستیار هوشمند «هدا».</p><p class="x-bubble__fixed">این پاسخ جایگزین استفتا از دفتر مرجع نیست</p>');
                 }
                 busy = false; sendBtn.disabled = false; input.focus({ preventScroll: true });
               }, reduce ? 150 : 900);
