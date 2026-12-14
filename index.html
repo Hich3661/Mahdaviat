@@ -1229,12 +1229,18 @@
 
       /* ═════ لایه‌ی جو: ابرها، استیکرها و ذرات معلق ═════ */
       .x-atmo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; perspective: 1100px; perspective-origin: 50% 40%; contain: strict; }
-      .x-atmo__stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+      .x-atmo__mist { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
+      .x-atmo__mist-layer { position: absolute; display: block; width: min(74vw, 980px); height: auto; opacity: 0.3; filter: blur(2px) drop-shadow(0 18px 34px rgba(95, 116, 153, 0.28)); }
+      .x-atmo__mist-layer--left-a { top: 5%; left: -44%; }
+      .x-atmo__mist-layer--left-b { top: 42%; left: -48%; width: min(68vw, 900px); opacity: 0.22; filter: blur(8px); transform: scaleX(-1); }
+      .x-atmo__mist-layer--left-c { bottom: -9%; left: -50%; opacity: 0.2; filter: blur(5px); }
+      .x-atmo__mist-layer--right-a { top: 18%; right: -44%; transform: scaleX(-1); }
+      .x-atmo__mist-layer--right-b { top: 57%; right: -48%; width: min(68vw, 900px); opacity: 0.22; filter: blur(8px); }
+      .x-atmo__mist-layer--right-c { right: -50%; bottom: -12%; opacity: 0.2; filter: blur(5px); transform: scaleX(-1); }
+      .x-atmo__stage { position: absolute; z-index: 1; inset: 0; transform-style: preserve-3d; will-change: transform; }
       .x-atmo__it { position: absolute; top: 0; width: var(--w, 8px); opacity: var(--o, 1); will-change: transform, opacity; transform: translate3d(0, -120vh, 0); backface-visibility: hidden; }
       .x-atmo__float { will-change: transform; animation: x-atmo-breathe var(--bob, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
       .x-atmo__it img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
-      .x-atmo__it--cloud img { filter: blur(var(--b, 0px)) drop-shadow(0 10px 18px rgba(84, 104, 138, 0.32)); }
-      .x-atmo__it--fog .x-atmo__float { animation-name: x-atmo-drift; }
       .x-atmo__it--sticker .x-atmo__float { animation-name: x-atmo-sway; }
       .x-atmo__it--sticker img { filter: blur(var(--b, 0px)) drop-shadow(0 8px 10px rgba(40, 30, 80, 0.28)); }
       .x-atmo__it--dot { width: 6px; }
@@ -1244,11 +1250,10 @@
       .x-atmo.is-kids .x-atmo__it--kids { display: block; }
       .x-atmo.is-kids .x-atmo__it--sticker .x-atmo__float { animation-name: x-atmo-bounce; animation-duration: calc(var(--bob, 8s) * 0.55); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
 
-      [data-theme="dark"] .x-atmo__it--cloud img { opacity: 0.6; filter: blur(var(--b, 0px)) sepia(0.35) hue-rotate(178deg) saturate(1.7) brightness(0.82) drop-shadow(0 0 22px rgba(110, 140, 255, 0.22)); }
+      [data-theme="dark"] .x-atmo__mist-layer { opacity: 0.38; filter: blur(1px) drop-shadow(0 18px 38px rgba(110, 140, 255, 0.2)); }
       [data-theme="dark"] .x-atmo__it--star img { filter: blur(var(--b, 0px)) drop-shadow(0 0 10px rgba(123, 63, 228, 0.85)) drop-shadow(0 0 26px rgba(34, 211, 238, 0.5)); }
 
       @keyframes x-atmo-breathe { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(0, -14px, 0) scale(1.04); } }
-      @keyframes x-atmo-drift { from { transform: translate3d(-36px, 0, 0) scale(1); } to { transform: translate3d(44px, -8px, 0) scale(1.03); } }
       @keyframes x-atmo-sway { from { transform: translate3d(0, 0, 0) rotate(calc(var(--rot, 0deg) - 6deg)); } to { transform: translate3d(0, -18px, 0) rotate(calc(var(--rot, 0deg) + 6deg)); } }
       @keyframes x-atmo-bounce { 0% { transform: translate3d(0, 0, 0) rotate(calc(var(--rot, 0deg) - 10deg)) scale(1); } 100% { transform: translate3d(0, -34px, 0) rotate(calc(var(--rot, 0deg) + 10deg)) scale(1.08); } }
       @keyframes x-atmo-twinkle { from { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0.35; } to { transform: translate3d(0, -10px, 0) scale(1.15); opacity: 1; } }
@@ -1257,10 +1262,13 @@
         .x-atmo { perspective: none; }
         .x-atmo__it:not([data-m]) { display: none !important; }
         .x-atmo__it { width: calc(var(--w, 8px) * 0.55); }
-        .x-atmo__it--fog { width: calc(var(--w, 8px) * 0.75); }
-        .x-atmo__it--cloud img { filter: drop-shadow(0 6px 10px rgba(84, 104, 138, 0.28)); }
+        .x-atmo__mist-layer { width: min(105vw, 580px); opacity: 0.2; }
+        .x-atmo__mist-layer--left-a, .x-atmo__mist-layer--left-c { left: -53%; }
+        .x-atmo__mist-layer--left-b { left: -57%; width: min(98vw, 540px); }
+        .x-atmo__mist-layer--right-a, .x-atmo__mist-layer--right-c { right: -53%; }
+        .x-atmo__mist-layer--right-b { right: -57%; width: min(98vw, 540px); }
         .x-atmo__it--sticker img { filter: drop-shadow(0 5px 6px rgba(40, 30, 80, 0.25)); }
-        [data-theme="dark"] .x-atmo__it--cloud img { filter: sepia(0.35) hue-rotate(178deg) saturate(1.7) brightness(0.82); }
+        [data-theme="dark"] .x-atmo__mist-layer { opacity: 0.3; filter: blur(1px) drop-shadow(0 14px 28px rgba(110, 140, 255, 0.18)); }
         [data-theme="dark"] .x-atmo__it--star img { filter: drop-shadow(0 0 8px rgba(123, 63, 228, 0.8)); }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1289,15 +1297,17 @@
     <div class="x-glow x-glow--a" aria-hidden="true"></div>
     <div class="x-glow x-glow--b" aria-hidden="true"></div>
     <canvas class="x-bgcanvas" id="bg" aria-hidden="true"></canvas>
-    <!-- لایه‌ی جو: ابرها و استیکرهای معلق با پارالاکس عمقی -->
+    <!-- مه ثابت در حاشیه‌ها و استیکرهای معلق با پارالاکس عمقی -->
     <div class="x-atmo" id="atmo" aria-hidden="true">
+      <div class="x-atmo__mist">
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-a" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-b" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--left-c" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-a" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-b" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+        <img class="x-atmo__mist-layer x-atmo__mist-layer--right-c" src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" />
+      </div>
       <div class="x-atmo__stage" id="atmo-stage">
-        <div class="x-atmo__it x-atmo__it--cloud" data-rm data-depth="0.06" data-y="0.08" style="left:-5%;--w:340px;--o:0.5;--b:6px;--bob:11s;--dl:-3s"><div class="x-atmo__float"><img src="cloud-1.webp" alt="" width="840" height="343" decoding="async" /></div></div>
-        <div class="x-atmo__it x-atmo__it--cloud" data-depth="0.1" data-y="0.56" style="right:1%;--w:200px;--o:0.55;--b:4px;--bob:9s;--dl:-6s"><div class="x-atmo__float"><img src="cloud-3.webp" alt="" width="565" height="489" decoding="async" /></div></div>
-        <div class="x-atmo__it x-atmo__it--cloud x-atmo__it--fog" data-m data-depth="0.18" data-y="0.34" data-fog="0.257" style="left:-12%;--w:900px;--o:0.7;--b:3px;--bob:12s;--dl:-2s"><div class="x-atmo__float"><img src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" /></div></div>
-        <div class="x-atmo__it x-atmo__it--cloud" data-depth="0.3" data-y="0.2" style="right:-9%;--w:420px;--o:0.8;--b:1.5px;--bob:10s;--dl:-7s"><div class="x-atmo__float"><img src="cloud-1.webp" alt="" width="840" height="343" decoding="async" /></div></div>
-        <div class="x-atmo__it x-atmo__it--cloud" data-m data-depth="0.55" data-y="0.8" style="left:-4%;--w:260px;--o:0.92;--b:0px;--bob:8s;--dl:-1s"><div class="x-atmo__float"><img src="cloud-3.webp" alt="" width="565" height="489" decoding="async" /></div></div>
-        <div class="x-atmo__it x-atmo__it--cloud x-atmo__it--fog" data-depth="0.45" data-y="0.93" data-fog="0.257" style="right:-16%;--w:1000px;--o:0.6;--b:0px;--bob:11s;--dl:-5s"><div class="x-atmo__float"><img src="cloud-2.webp" alt="" width="1400" height="360" decoding="async" /></div></div>
         <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-rm data-m data-depth="0.4" data-y="0.44" style="right:4%;--w:92px;--o:1;--b:0px;--rot:12deg;--bob:7s;--dl:-2s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
         <div class="x-atmo__it x-atmo__it--sticker" data-rm data-m data-depth="0.5" data-y="0.14" style="left:3%;--w:110px;--o:1;--b:0px;--rot:-14deg;--bob:8.5s;--dl:-4s"><div class="x-atmo__float"><img src="sticker-moon.webp" alt="" width="342" height="360" decoding="async" /></div></div>
         <div class="x-atmo__it x-atmo__it--sticker x-atmo__it--star" data-depth="0.15" data-y="0.64" style="left:7%;--w:40px;--o:0.75;--b:1px;--rot:-22deg;--bob:9.5s;--dl:-6s"><div class="x-atmo__float"><img src="sticker-star.webp" alt="" width="360" height="357" decoding="async" /></div></div>
@@ -3695,37 +3705,20 @@
             el: el,
             f: parseFloat(el.getAttribute("data-depth")) || 0.1,
             base: parseFloat(el.getAttribute("data-y")) || 0,
-            kind: c.contains("x-atmo__it--sticker") ? "s" : c.contains("x-atmo__it--dot") ? "d" : "c",
-            fog: el.hasAttribute("data-fog"),
-            o: 1, h: 100, k: 0
+            kind: c.contains("x-atmo__it--sticker") ? "s" : c.contains("x-atmo__it--dot") ? "d" : "c"
           };
         });
-        var items = [], bounds = [], measured = 0;
+        var items = [];
         var lastY = scrollY, skew = 0, skewV = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
         var kids = false, running = false, idle = 0;
 
         function mod(a, n) { return ((a % n) + n) % n; }
         function tilts() { return fineMq.matches && !mobileMq.matches && !reduceMq.matches; }
-        function measure() {
-          measured = performance.now();
-          var sy = scrollY;
-          bounds = [];
-          document.querySelectorAll(".x-view:not([hidden]) section, .x-view:not([hidden]) .st-scene").forEach(function (s) {
-            var r = s.getBoundingClientRect();
-            if (r.height > 160) bounds.push(r.top + sy, r.bottom + sy);
-          });
-        }
         function refresh() {
           H = innerHeight;
           span = H + PAD * 2;
           items = all.filter(function (it) { return getComputedStyle(it.el).display !== "none"; });
-          items.forEach(function (it) {
-            it.el.style.opacity = "";
-            it.o = parseFloat(getComputedStyle(it.el).opacity) || 1;
-            it.h = it.el.offsetHeight || 100;
-          });
           if (!tilts()) { tmx = tmy = mx = my = 0; stage.style.transform = ""; }
-          measure();
         }
         function frame() {
           if (document.hidden) { running = false; return; }
@@ -3745,7 +3738,6 @@
             if (Math.abs(tmx - mx) > 0.001 || Math.abs(tmy - my) > 0.001) moving = true;
             stage.style.transform = "rotateX(" + (my * -3).toFixed(3) + "deg) rotateY(" + (mx * 4).toFixed(3) + "deg)";
           }
-          if (performance.now() - measured > 1500) measure();
 
           for (var i = 0; i < items.length; i++) {
             var it = items[i];
@@ -3755,19 +3747,6 @@
             if (it.kind === "c") t += " skewY(" + s.toFixed(2) + "deg) scale(1," + (1 + Math.abs(s) * 0.02).toFixed(3) + ")";
             else if (it.kind === "s") t += " rotate(" + (s * 3).toFixed(2) + "deg)";
             else t += " scale(1," + (1 + Math.abs(s) * 0.5).toFixed(3) + ")";
-            if (it.fog) {
-              var cy = y + it.h / 2, reach = H * 0.3, kk = 0;
-              for (var j = 0; j < bounds.length; j++) {
-                var d = Math.abs(bounds[j] - sy - cy);
-                if (d < reach) kk = Math.max(kk, 1 - d / reach);
-              }
-              if (still) kk = 0;
-              var dk = kk - it.k;
-              it.k += dk * 0.08;
-              if (Math.abs(dk) > 0.003) moving = true;
-              t += " scale(" + (1 + it.k * 0.08).toFixed(3) + "," + (1 + it.k * 0.3).toFixed(3) + ")";
-              it.el.style.opacity = Math.min(1, it.o * (0.65 + it.k * 0.5)).toFixed(3);
-            }
             it.el.style.transform = t;
           }
 
@@ -3791,7 +3770,7 @@
         addEventListener("scroll", function () { if (!reduceMq.matches) start(); }, { passive: true });
         addEventListener("resize", function () { refresh(); start(); });
         addEventListener("load", function () { refresh(); start(); });
-        addEventListener("hashchange", function () { syncKids(); setTimeout(function () { measure(); start(); }, 450); });
+        addEventListener("hashchange", function () { syncKids(); setTimeout(start, 450); });
         document.addEventListener("mousemove", function (e) {
           if (!tilts()) return;
           tmx = (e.clientX / innerWidth) * 2 - 1;
