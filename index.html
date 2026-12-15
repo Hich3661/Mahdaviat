@@ -787,6 +787,48 @@
       .nm-msg__act { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; text-align: right; transition: background .2s; }
       .nm-msg__act:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
       .nm-msg__act svg { width: 18px; height: 18px; flex: none; color: var(--c); }
+      /* گفت‌وگوی مستقیم با مدیر */
+      .x-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .nm-dm { position: relative; z-index: 31; max-width: 760px; margin: 0 auto 32px; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+      .nm-dm__head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--e-border); }
+      .nm-dm__head h3 { font-size: 1rem; font-weight: 700; color: var(--e-strong); }
+      .nm-dm__av--logo { background: var(--e-bg); border: 1px solid var(--e-border); }
+      .nm-dm__av--logo img { width: 26px; height: 26px; }
+      .nm-dm__sub { font-size: .82rem; color: var(--e-weak); }
+      .nm-dm__av { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--e-brand), #d4af37); color: #fff; font-weight: 800; }
+      .nm-dm__log { display: flex; flex-direction: column; gap: 8px; height: 340px; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
+      .nm-dm__empty { margin: auto; text-align: center; color: var(--e-weak); font-size: .9rem; line-height: 1.9; }
+      .nm-dm__day { align-self: center; padding: 2px 12px; border-radius: 999px; background: var(--e-sunken); color: var(--e-weak); font-size: .75rem; }
+      .nm-b { max-width: min(80%, 520px); padding: 9px 14px 6px; border-radius: 18px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; animation: x-pop .3s var(--x-ease) both; }
+      .nm-b small { display: block; margin-top: 2px; font-size: .7rem; opacity: .7; text-align: left; direction: ltr; }
+      .nm-b--me { align-self: flex-start; background: var(--e-brand); color: #fff; border-start-start-radius: 6px; }
+      .nm-b--them { align-self: flex-end; background: color-mix(in srgb, var(--e-strong) 7%, var(--e-bg)); border: 1px solid var(--e-border); color: var(--e-strong); border-start-end-radius: 6px; }
+      .nm-dm__form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--e-border); }
+      textarea.x-input.nm-dm__input { flex: 1; min-height: 48px; height: 48px; max-height: 140px; padding: 12px 16px; resize: none; line-height: 1.6; }
+      .nm-dm__send { width: 48px; min-width: 48px; padding: 0; flex: none; }
+      .nm-dm__lock { position: absolute; inset: 71px 0 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--e-strong); background: color-mix(in srgb, var(--e-bg) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+      .nm-dm__lock[hidden] { display: none; }
+      .nm-dm__lock svg { color: var(--e-brand); }
+      .nm-dm.is-locked .nm-dm__log, .nm-dm.is-locked .nm-dm__form { filter: blur(2px); pointer-events: none; }
+      .nm-dm__demo { margin: 0; padding: 6px 16px; font-size: .75rem; color: var(--e-weak); background: var(--e-sunken); text-align: center; }
+      .nm-inbox { margin-bottom: 16px; padding: 0; overflow: hidden; }
+      .nm-inbox__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--e-border); }
+      .nm-inbox__head h2 { font-size: 1.1rem; font-weight: 700; }
+      .nm-inbox__body { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; min-height: 420px; }
+      .nm-inbox__list { list-style: none; margin: 0; padding: 6px; border-inline-start: 0; border-inline-end: 1px solid var(--e-border); overflow-y: auto; max-height: 520px; }
+      .nm-th { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; }
+      .nm-th:hover { background: var(--e-sunken); }
+      .nm-th[aria-selected="true"] { background: color-mix(in srgb, var(--e-brand) 14%, transparent); }
+      .nm-th__t { flex: 1; min-width: 0; }
+      .nm-th__t b { display: block; font-size: .92rem; color: var(--e-strong); }
+      .nm-th__t span { display: block; font-size: .78rem; color: var(--e-weak); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nm-th__n { min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; background: var(--e-brand); color: #fff; font-size: .72rem; font-weight: 700; }
+      .nm-th .nm-dm__av { width: 38px; height: 38px; }
+      .nm-inbox__pane { display: flex; flex-direction: column; min-width: 0; }
+      .nm-inbox__pane .nm-dm__log { flex: 1; height: auto; min-height: 300px; max-height: 460px; }
+      .nm-inbox__none { padding: 24px; text-align: center; color: var(--e-weak); font-size: .9rem; }
+      .x-navbadge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-inline-start: 6px; padding: 0 5px; border-radius: 999px; background: #e11d48; color: #fff; font-size: .7rem; font-weight: 700; vertical-align: middle; }
+      @media (max-width: 680px) { .nm-inbox__body { grid-template-columns: 1fr; } .nm-inbox__list { border-inline-end: 0; border-bottom: 1px solid var(--e-border); max-height: 200px; } }
       .nm-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
       .nm-city { display: flex; align-items: center; gap: 16px; padding: 22px; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
       .nm-city:hover { transform: translateY(-6px); box-shadow: var(--e-sh-raised); }
@@ -1884,6 +1926,23 @@
               <p>از پیام‌رسان‌ها پیام بدید؛ آیدی رو کپی کنید یا مستقیم وارد صفحه بشید.</p>
             </div>
             <div class="nm-msgs" id="nm-msgs"></div>
+            <article class="x-card nm-dm x-reveal" id="nm-dm" aria-labelledby="nm-dm-h">
+              <header class="nm-dm__head">
+                <span class="nm-dm__av nm-dm__av--logo" aria-hidden="true"><img src="najm-logo-256.png" alt="" width="26" height="26" /></span>
+                <div><h3 id="nm-dm-h">گفت‌وگوی مستقیم با مدیر سایت</h3><p class="nm-dm__sub" id="nm-dm-sub">امیرحسین میری</p></div>
+              </header>
+              <div class="nm-dm__log" id="nm-dm-log" aria-live="polite"></div>
+              <form class="nm-dm__form" id="nm-dm-form" autocomplete="off">
+                <label class="x-sr" for="nm-dm-input">پیام شما</label>
+                <textarea class="x-input nm-dm__input" id="nm-dm-input" rows="1" maxlength="2000" placeholder="پیامت را بنویس…"></textarea>
+                <button class="x-btn x-btn--primary nm-dm__send" type="submit" aria-label="ارسال"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg></button>
+              </form>
+              <div class="nm-dm__lock" id="nm-dm-lock" hidden>
+                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <p id="nm-dm-lock-t">برای گفت‌وگو با مدیر سایت وارد حساب خود شوید.</p>
+                <button class="x-btn x-btn--primary" type="button" id="nm-dm-login">ورود / ثبت‌نام</button>
+              </div>
+            </article>
             <div class="nm-cities">
               <div class="x-card nm-city x-reveal" style="--d: 0.16s">
                 <span class="nm-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
@@ -1905,6 +1964,21 @@
             <p class="x-demo">آمار این مرورگر — آمار واقعی همه‌ی بازدیدکنندگان در داشبورد GoatCounter</p>
             <div class="x-row" style="justify-content: center"><span id="adm-gc"></span><button class="x-btn x-btn--sm" type="button" id="admin-logout">خروج از حساب</button></div>
           </div>
+          <section class="x-card nm-inbox" id="adm-chat" aria-labelledby="adm-chat-h">
+            <header class="nm-inbox__head"><h2 id="adm-chat-h">پیام‌های کاربران</h2><span class="x-tag" id="adm-chat-count"></span></header>
+            <div class="nm-inbox__body">
+              <ul class="nm-inbox__list" id="adm-threads" role="listbox" aria-label="گفت‌وگوها"></ul>
+              <div class="nm-inbox__pane">
+                <div class="nm-dm__head nm-inbox__who" id="adm-who"></div>
+                <div class="nm-dm__log" id="adm-log" aria-live="polite"></div>
+                <form class="nm-dm__form" id="adm-form" autocomplete="off">
+                  <label class="x-sr" for="adm-input">پاسخ</label>
+                  <textarea class="x-input nm-dm__input" id="adm-input" rows="1" maxlength="2000" placeholder="پاسخ بنویس…" disabled></textarea>
+                  <button class="x-btn x-btn--primary nm-dm__send" type="submit" aria-label="ارسال پاسخ" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg></button>
+                </form>
+              </div>
+            </div>
+          </section>
           <div id="adm-body"></div>
         </section>
 
@@ -2061,7 +2135,9 @@
           { name: "بله", handle: "@example" }
         ],
         /* آمار واقعی همه‌ی بازدیدکنندگان: provider: "goatcounter" و کد سایت GoatCounter را بگذارید */
-        analytics: { provider: "goatcounter", goatcounterCode: "najm-mahdaviat" }
+        analytics: { provider: "goatcounter", goatcounterCode: "najm-mahdaviat" },
+        /* گفت‌وگوی مستقیم کاربر با مدیر: provider "local" = نمایشی (همین مرورگر). بعد از راه‌اندازی سرور: provider "server" و نشانی API */
+        chat: { provider: "local", apiUrl: "" }
       };
     </script>
 
@@ -2634,7 +2710,7 @@
           if (name === "admin") {
             /* فقط مدیر سایت؛ دیگران به ورود هدایت می‌شوند */
             if (!Owner.is()) { location.replace("#/home"); Auth.open(function () { if (Owner.is()) location.hash = "#/admin"; }); return; }
-            Admin.render();
+            Admin.render(); DirectChat.renderAdmin();
           } else {
             Tracker.record(name);
             GC.count();
@@ -2928,6 +3004,7 @@
             $("#auth-label").textContent = own ? "امیرحسین میری" : S.user ? "پروفایل من" : "ورود / ثبت‌نام";
             $$(".x-owner-only").forEach(function (el) { el.hidden = !own; });
             nav.classList.toggle("is-owner", own);
+            if (typeof DirectChat !== "undefined" && DirectChat) DirectChat.refresh();
           }
           function open(cb, m) { after = cb || null; setMode(m || "login"); openModal("m-auth"); }
           function shake(msg) {
@@ -3446,12 +3523,148 @@
           document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
         }
 
+
+        /* ───── گفت‌وگوی مستقیم کاربر ↔ مدیر (ذخیره روی حساب کاربر) ───── */
+        var ChatStore = (function () {
+          var cfg = (window.SITE_CONFIG && SITE_CONFIG.chat) || { provider: "local" };
+          var KEY = "najm-dm", mem = null, subs = [];
+          function readAll() { var o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* blocked */ } return o || mem || { threads: {} }; }
+          function writeAll(o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* memory only */ } subs.forEach(function (f) { f(); }); }
+          function api(path, opts) { return fetch(cfg.apiUrl.replace(/\/$/, "") + path, Object.assign({ headers: { "Content-Type": "application/json" }, credentials: "include" }, opts || {})).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+          var remote = cfg.provider === "server" && cfg.apiUrl;
+          addEventListener("storage", function (e) { if (e.key === KEY) subs.forEach(function (f) { f(); }); });
+          if (remote) setInterval(function () { if (!document.hidden) subs.forEach(function (f) { f(); }); }, 5000);
+          return {
+            demo: !remote,
+            onChange: function (f) { subs.push(f); },
+            /* پیام‌های یک حساب */
+            thread: function (email) {
+              if (remote) return api("/threads/" + encodeURIComponent(email));
+              var t = readAll().threads[email]; return Promise.resolve(t || { email: email, name: "", msgs: [] });
+            },
+            /* همه‌ی گفت‌وگوها (فقط مدیر) */
+            threads: function () {
+              if (remote) return api("/threads");
+              var all = readAll().threads; return Promise.resolve(Object.keys(all).map(function (k) { return all[k]; }));
+            },
+            send: function (email, name, from, text) {
+              if (remote) return api("/threads/" + encodeURIComponent(email), { method: "POST", body: JSON.stringify({ name: name, from: from, text: text }) });
+              var o = readAll(), t = o.threads[email] || (o.threads[email] = { email: email, name: name, msgs: [] });
+              if (from === "user" && name) t.name = name;
+              t.msgs.push({ from: from, text: text, at: Date.now(), read: false });
+              if (t.msgs.length > 500) t.msgs = t.msgs.slice(-500);
+              writeAll(o); return Promise.resolve(t);
+            },
+            markRead: function (email, reader) {
+              if (remote) return api("/threads/" + encodeURIComponent(email) + "/read", { method: "POST", body: JSON.stringify({ reader: reader }) }).catch(function () {});
+              var o = readAll(), t = o.threads[email]; if (!t) return Promise.resolve();
+              var ch = false; t.msgs.forEach(function (m) { if (!m.read && m.from !== reader) { m.read = true; ch = true; } });
+              if (ch) writeAll(o); return Promise.resolve();
+            }
+          };
+        })();
+
+        var DirectChat = (function () {
+          var ready = false, current = null;
+          function faNum(n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+          function hm(ts) { var d = new Date(ts); return faNum(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2)); }
+          function day(ts) { try { return new Date(ts).toLocaleDateString("fa-IR", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return ""; } }
+          function bubbles(msgs, me) {
+            var out = "", lastDay = "";
+            msgs.forEach(function (m) {
+              var dd = day(m.at); if (dd !== lastDay) { out += '<p class="nm-dm__day">' + esc(dd) + "</p>"; lastDay = dd; }
+              out += '<div class="nm-b ' + (m.from === me ? "nm-b--me" : "nm-b--them") + '">' + esc(m.text) + "<small>" + hm(m.at) + (m.from === me ? (m.read ? " ✓✓" : " ✓") : "") + "</small></div>";
+            });
+            return out;
+          }
+          function paint(log, html, empty) {
+            var atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+            log.innerHTML = html || '<p class="nm-dm__empty">' + empty + "</p>";
+            if (atEnd || !log.dataset.seen) { log.scrollTop = log.scrollHeight; log.dataset.seen = "1"; }
+          }
+          function grow(ta) { ta.style.height = "auto"; ta.style.height = Math.min(140, ta.scrollHeight) + "px"; }
+          function wireForm(form, ta, onSend) {
+            ta.addEventListener("input", function () { grow(ta); });
+            ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
+            form.addEventListener("submit", function (e) {
+              e.preventDefault(); var v = ta.value.trim(); if (!v) return;
+              ta.value = ""; grow(ta); onSend(v);
+            });
+          }
+          /* بخش کاربر در «تماس با ما» */
+          function userView() {
+            var box = $("#nm-dm"); if (!box) return;
+            var lock = $("#nm-dm-lock"), own = Owner.is(), u = S.user;
+            var locked = !u || own;
+            box.classList.toggle("is-locked", locked); lock.hidden = !locked;
+            $("#nm-dm-lock-t").textContent = own ? "شما مدیر سایت هستید؛ پیام‌های کاربران در پنل مدیریت است." : "برای گفت‌وگو با مدیر سایت وارد حساب خود شوید.";
+            var btn = $("#nm-dm-login"); btn.textContent = own ? "رفتن به پنل مدیریت" : "ورود / ثبت‌نام";
+            $("#nm-dm-input").disabled = locked; $("#nm-dm-form button").disabled = locked;
+            if (locked) { paint($("#nm-dm-log"), "", "سلام! پیامت مستقیم به مدیر سایت می‌رسد."); return; }
+            ChatStore.thread(u.email).then(function (t) {
+              paint($("#nm-dm-log"), bubbles(t.msgs || [], "user"), "سلام " + esc(u.name) + "! پیامت را بنویس؛ مستقیم به مدیر سایت می‌رسد و پاسخش همین‌جا روی حسابت می‌ماند.");
+              if (isVisible($("#nm-dm"))) ChatStore.markRead(u.email, "user");
+            });
+          }
+          function isVisible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !el.closest("[hidden]"); }
+          /* بخش مدیر */
+          function adminView() {
+            if (!Owner.is() || !$("#adm-threads")) return;
+            ChatStore.threads().then(function (list) {
+              list = (list || []).filter(function (t) { return t.msgs && t.msgs.length; }).sort(function (a, b) { return b.msgs[b.msgs.length - 1].at - a.msgs[a.msgs.length - 1].at; });
+              var unreadAll = 0;
+              $("#adm-threads").innerHTML = list.length ? list.map(function (t) {
+                var last = t.msgs[t.msgs.length - 1], n = t.msgs.filter(function (m) { return m.from === "user" && !m.read; }).length; unreadAll += n;
+                return '<li><button class="nm-th" type="button" role="option" aria-selected="' + (t.email === current) + '" data-th="' + esc(t.email) + '"><span class="nm-dm__av" aria-hidden="true">' + esc((t.name || t.email).charAt(0)) + '</span><span class="nm-th__t"><b>' + esc(t.name || t.email) + "</b><span>" + (last.from === "admin" ? "شما: " : "") + esc(last.text) + "</span></span>" + (n ? '<span class="nm-th__n">' + faNum(n) + "</span>" : "") + "</button></li>";
+              }).join("") : '<li class="nm-inbox__none">هنوز پیامی نرسیده است.</li>';
+              $("#adm-chat-count").textContent = unreadAll ? faNum(unreadAll) + " پیام خوانده‌نشده" : "همه خوانده شده";
+              navBadge(unreadAll);
+              if (current && !list.some(function (t) { return t.email === current; })) current = null;
+              var t = list.filter(function (x) { return x.email === current; })[0];
+              $("#adm-who").innerHTML = t ? '<span class="nm-dm__av" aria-hidden="true">' + esc((t.name || t.email).charAt(0)) + '</span><div><h3>' + esc(t.name || "کاربر") + '</h3><p class="nm-dm__sub" dir="ltr">' + esc(t.email) + "</p></div>" : '<div><h3>یک گفت‌وگو را انتخاب کنید</h3></div>';
+              $("#adm-input").disabled = !t; $("#adm-form button").disabled = !t;
+              paint($("#adm-log"), t ? bubbles(t.msgs, "admin") : "", t ? "" : "پیام‌های کاربران اینجا نمایش داده می‌شود.");
+              if (t && parseHash().name === "admin" && t.msgs.some(function (m) { return m.from === "user" && !m.read; })) ChatStore.markRead(t.email, "admin");
+            });
+          }
+          function navBadge(n) {
+            var a = document.querySelector('.x-owner-only a[href="#/admin"]'); if (!a) return;
+            var b = a.querySelector(".x-navbadge");
+            if (!n) { if (b) b.remove(); return; }
+            if (!b) { b = document.createElement("span"); b.className = "x-navbadge"; a.appendChild(b); }
+            b.textContent = faNum(n); b.setAttribute("aria-label", n + " پیام تازه");
+          }
+          function refresh() { if (!ready) return; userView(); if (Owner.is()) adminView(); else navBadge(0); }
+          function init() {
+            if (!$("#nm-dm")) return;
+            if (ChatStore.demo) {
+              ["#nm-dm", "#adm-chat"].forEach(function (sel) { var el = $(sel); if (el) el.insertAdjacentHTML("beforeend", '<p class="nm-dm__demo">نسخه‌ی نمایشی: تا اتصال سرور، پیام‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>'); });
+            }
+            $("#nm-dm-login").addEventListener("click", function () {
+              if (Owner.is()) { location.hash = "#/admin"; return; }
+              Auth.open(function () { refresh(); var i = $("#nm-dm-input"); if (i && !i.disabled) i.focus(); });
+            });
+            wireForm($("#nm-dm-form"), $("#nm-dm-input"), function (v) {
+              var u = S.user; if (!u || Owner.is()) return;
+              ChatStore.send(u.email, u.name, "user", v).then(refresh, function () { toast("ارسال نشد؛ دوباره تلاش کنید."); });
+            });
+            wireForm($("#adm-form"), $("#adm-input"), function (v) {
+              if (!current || !Owner.is()) return;
+              ChatStore.send(current, "", "admin", v).then(refresh, function () { toast("ارسال نشد؛ دوباره تلاش کنید."); });
+            });
+            $("#adm-threads").addEventListener("click", function (e) { var b = e.target.closest("[data-th]"); if (!b) return; current = b.dataset.th; $("#adm-log").dataset.seen = ""; adminView(); setTimeout(function () { $("#adm-input").focus(); }, 50); });
+            ChatStore.onChange(refresh);
+            ready = true; refresh();
+          }
+          return { init: init, refresh: refresh, renderAdmin: adminView };
+        })();
+
         /* ───── ۱۱. راه‌اندازی ───── */
         startTyper();
         DataLoader.loadAll(["duas", "occasions", "courses", "teachers", "ahkam-bank", "maraje", "kids"]).then(function (data) {
           D = data;
           try { DailyCard.init(); } catch (e) { console.error(e); }
-          renderHome(); CourseList.init(); Auth.init(); Pricing.init(); Ahkam.init(); Kids.init(); initContact();
+          renderHome(); CourseList.init(); Auth.init(); Pricing.init(); Ahkam.init(); Kids.init(); initContact(); try { DirectChat.init(); } catch (e) { console.error(e); }
           route();
           GC.inject();
           setTimeout(hideLoader, reduce ? 0 : 450);
