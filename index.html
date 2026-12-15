@@ -760,6 +760,19 @@
       .nm-msgs { position: relative; z-index: 31; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 40px); margin: 8px 0 40px; }
       .nm-msg { --c: #067a57; position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
       .nm-msg__ico { width: clamp(64px, 8vw, 88px); height: clamp(64px, 8vw, 88px); display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 22px; transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; filter: drop-shadow(0 8px 22px color-mix(in srgb, var(--c) 35%, transparent)); -webkit-tap-highlight-color: transparent; }
+      .nm-msg__ico { position: relative; z-index: 1; }
+      .nm-msg__orb { position: absolute; top: calc(clamp(64px, 8vw, 88px) / 2); left: 50%; z-index: 0; width: clamp(88px, 10.5vw, 118px); height: clamp(88px, 10.5vw, 118px); transform: translate(-50%, -50%); pointer-events: none; opacity: .55; transition: opacity .35s, transform .35s; }
+      [data-theme="dark"] .nm-msg__orb { opacity: .75; }
+      .nm-msg:hover .nm-msg__orb, .nm-msg.is-open .nm-msg__orb { opacity: 1; transform: translate(-50%, -54%) scale(1.12); }
+      .nm-msg__orb i { position: absolute; border-radius: 50%; animation-delay: var(--od, 0s); }
+      .nm-msg__orb i:nth-child(1) { top: 6%; left: 4%; width: 62%; height: 62%; filter: blur(14px); background: linear-gradient(to bottom right, var(--c), color-mix(in srgb, var(--c) 70%, #000)); animation: nm-orb-1 9s ease-in-out infinite; }
+      .nm-msg__orb i:nth-child(2) { bottom: 0; right: 4%; width: 66%; height: 66%; filter: blur(14px); background: linear-gradient(to top right, color-mix(in srgb, var(--c) 80%, #000), var(--c), color-mix(in srgb, var(--c) 45%, #fff)); animation: nm-orb-2 11s ease-in-out infinite; }
+      .nm-msg__orb i:nth-child(3) { top: 14%; right: 10%; width: 52%; height: 52%; filter: blur(10px); opacity: .85; background: linear-gradient(to bottom left, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); animation: nm-orb-3 13s ease-in-out infinite; }
+      .nm-msg__orb i:nth-child(4) { top: 50%; left: 50%; width: 36%; height: 36%; margin: -18% 0 0 -18%; filter: blur(8px); opacity: .7; background: radial-gradient(circle, color-mix(in srgb, var(--c) 30%, #fff), var(--c)); animation: orb-core 5s ease-in-out infinite; }
+      @keyframes nm-orb-1 { 0%, to { transform: translate(0) scale(1) rotate(0); } 25% { transform: translate(12px, -9px) scale(1.12) rotate(90deg); } 50% { transform: translate(-8px, 13px) scale(.92) rotate(180deg); } 75% { transform: translate(-13px, -7px) scale(1.08) rotate(270deg); } }
+      @keyframes nm-orb-2 { 0%, to { transform: translate(0) scale(1) rotate(0); } 25% { transform: translate(-11px, 10px) scale(1.16) rotate(-90deg); } 50% { transform: translate(9px, -12px) scale(.88) rotate(-180deg); } 75% { transform: translate(11px, 8px) scale(1.06) rotate(-270deg); } }
+      @keyframes nm-orb-3 { 0%, to { transform: translate(0) scale(1) rotate(0); } 33% { transform: translate(10px, 11px) scale(1.2) rotate(120deg); } 66% { transform: translate(-10px, -9px) scale(.95) rotate(240deg); } }
+      @media (prefers-reduced-motion: reduce) { .nm-msg__orb i { animation: none; } }
       .nm-msg__ico img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
       .nm-msg__ico:hover, .nm-msg.is-open .nm-msg__ico { transform: translateY(-6px) scale(1.06); filter: drop-shadow(0 14px 30px color-mix(in srgb, var(--c) 60%, transparent)); }
       .nm-msg__ico:active { transform: scale(.94); }
@@ -787,8 +800,8 @@
       /* نوار کاشی‌های متحرک (iw-tile / iw-marquee) */
       .x-iw { display: grid; gap: 8px; margin: clamp(32px, 5vw, 56px) 0 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
       .x-iw__row { overflow: hidden; direction: ltr; }
-      .x-iw__track { display: flex; width: max-content; animation: iw-marquee 40s linear infinite; will-change: transform; }
-      .x-iw__row--rev .x-iw__track { animation-direction: reverse; animation-duration: 46s; }
+      .x-iw__track { display: flex; width: max-content; animation: iw-marquee 120s linear infinite; will-change: transform; }
+      .x-iw__row--rev .x-iw__track { animation-direction: reverse; animation-duration: 138s; }
       .x-iw { pointer-events: none; user-select: none; }
       .x-iw__set { display: flex; margin: 0; padding: 0; list-style: none; direction: rtl; }
       .x-iw__set li { display: flex; }
@@ -1094,6 +1107,7 @@
       .st-on .st-beam, .st-on .st-glow { display: none; }
       .st-on .st-light__q { position: absolute; top: 50%; left: 50%; width: 92vw; letter-spacing: calc((1 - var(--g)) * 0.06em); transform: translate(-50%, calc(-50% + (1 - var(--g)) * 28px)); filter: blur(calc((1 - var(--g)) * 12px + var(--c) * 10px)); opacity: calc(var(--g) - var(--c) * 4); }
       .st-on .st-photo { position: absolute; inset: 0; height: auto; border-radius: 0; box-shadow: none; opacity: clamp(0, (var(--p) - 0.2) * 12, 1); clip-path: inset(calc((1 - var(--c)) * 50%) 0 calc((1 - var(--c)) * 50%) 0); will-change: clip-path; }
+      .st-on .st-photo canvas { transform: scale(calc(1.12 - var(--c) * 0.12)); }
       .st-on .st-photo img { transform: scale(calc(1.18 - var(--c) * 0.18)); filter: brightness(calc(0.55 + var(--c) * 0.45)); }
       .st-on .st-photo::after { opacity: var(--tx); }
       .st-on .st-photo__copy { inset: auto 0 0; max-width: 1200px; margin: 0 auto; padding-bottom: clamp(48px, 10svh, 112px); text-align: center; justify-items: center; opacity: var(--tx); filter: blur(calc((1 - var(--tx)) * 8px)); transform: translateY(calc((1 - var(--tx)) * 24px)); }
@@ -1258,6 +1272,7 @@
       /* ═════ تصویر سحابی در فصل ۲ ═════ */
       .st-photo { background: #04050c; }
       .st-photo img { object-fit: cover; object-position: 50% 50%; }
+      .st-photo canvas.st-comet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
       .st-photo::after { background: linear-gradient(180deg, #04050c33 0%, transparent 28%, transparent 46%, #04050ce6 100%); }
       .st-photo__copy { color: #fff; background-color: #04050cb8; background-image: linear-gradient(180deg, #04050c00, #04050ccc 40%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); text-shadow: 0 1px 14px #04050c, 0 0 2px #04050c; }
       .st-photo__copy p { color: #ffffffe0; }
@@ -1420,8 +1435,7 @@
               <span class="st-glow" aria-hidden="true"></span>
               <h2 class="st-light__q" id="ch-light-h">نجم از کجا <span>طلوع می‌کند؟</span></h2>
               <div class="st-photo">
-                <img src="hero-nebula.jpg" alt="سحابی سیاره‌نمای حلقه‌ی جنوبی، حلقه‌ای نارنجی و درخشان با مرکز آبی در دل فضای تاریک" width="1920" height="1788" decoding="async" />
-                <p class="x-photo-credit">تصویر: NASA, ESA, CSA, STScI</p>
+                <canvas class="st-comet" id="st-comet" role="img" aria-label="ستاره‌ی دنباله‌داری درخشان که از دل آسمان پرستاره می‌گذرد"></canvas>
                 <div class="st-photo__copy">
                   <p>از یک آیه، یک پرسش، یک قدم.</p>
                   <p class="st-photo__big">نور از دل آغاز می‌شود؛<br />و هر روز کمی نزدیک‌تر.</p>
@@ -1454,6 +1468,46 @@
                   <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
                   <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
                 </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📖</span>قرآن</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>⚖️</span>احکام</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🤲</span>ادعیه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌙</span>مهدویت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📜</span>نهج‌البلاغه</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧒</span>کودکان</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎙️</span>تجوید</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧠</span>حفظ</span></li>
+                </ul>
               </div>
             </div>
             <div class="x-iw__row x-iw__row--rev">
@@ -1467,6 +1521,46 @@
                   <li><span class="x-iw__tile"><span aria-hidden="true">📚</span>قصه‌ها</span></li>
                   <li><span class="x-iw__tile"><span aria-hidden="true">🎨</span>رنگ‌آمیزی</span></li>
                   <li><span class="x-iw__tile"><span aria-hidden="true">🧩</span>بازی</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧩</span>بازی</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧩</span>بازی</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧩</span>بازی</span></li>
+                </ul>
+                <ul class="x-iw__set" aria-hidden="true">
+                  <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕌</span>نماز</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🌿</span>اخلاق</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🐪</span>سیره</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🕋</span>زیارت</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>📚</span>قصه‌ها</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🎨</span>رنگ‌آمیزی</span></li>
+                  <li><span class="x-iw__tile" tabindex="-1"><span>🧩</span>بازی</span></li>
                 </ul>
                 <ul class="x-iw__set" aria-hidden="true">
                   <li><span class="x-iw__tile" tabindex="-1"><span>💡</span>تدبر</span></li>
@@ -1614,30 +1708,30 @@
           </section>
 
           <!-- فصل ۶: احکام (گرافیک چسبان + گام‌ها) -->
-          <section class="st-scene st-ahkam" id="ch-ahkam" data-scene data-chapter="احکام" aria-labelledby="ch-ahkam-h">
-            <p class="st-label">فصل ۶ · احکام</p>
+          <section class="st-scene st-ahkam" id="ch-ahkam" data-scene data-chapter="هدا" aria-labelledby="ch-ahkam-h">
+            <p class="st-label">فصل ۶ · هدا</p>
             <div class="x-head">
-              <p class="x-head__eyebrow">پرسش و پاسخ احکام</p>
-              <h2 id="ch-ahkam-h">پاسخ، با <span>نام مرجع و منبع</span></h2>
-              <p>هر پاسخ فقط از بانک تأییدشده می‌آید.</p>
+              <p class="x-head__eyebrow">دستیار هوشمند پژوهش در دانش اسلامی</p>
+              <h2 id="ch-ahkam-h">پرسشت را از <span>هدا</span> بپرس</h2>
+              <p>هدا با جستجو در احادیث، کتب و پرسش‌وپاسخ‌های شرعی، پاسخ را با ارجاع به منبع می‌دهد.</p>
             </div>
             <div class="st-sticky">
               <ol class="st-steps">
-                <li class="st-step" data-step="0"><span class="st-step__n">۱</span><h3>مرجع تقلیدت را انتخاب کن</h3><p>پاسخ‌ها بر اساس همان مرجع نشان داده می‌شوند.</p></li>
-                <li class="st-step" data-step="1"><span class="st-step__n">۲</span><h3>پرسشت را بنویس</h3><p>ساده و کوتاه؛ یا از پرسش‌های پیشنهادی انتخاب کن.</p></li>
-                <li class="st-step" data-step="2"><span class="st-step__n">۳</span><h3>پاسخ با نشانی دقیق</h3><p>هر پاسخ نام مرجع و منبعش را کنارش دارد.</p></li>
-                <li class="st-step" data-step="3"><span class="st-step__n">۴</span><h3>یک یادآوری همیشگی</h3><p>این پاسخ جایگزین استفتا از دفتر مرجع نیست.</p><a class="x-btn x-btn--primary" href="#/ahkam">پرسیدن سؤال شرعی</a></li>
+                <li class="st-step" data-step="0"><span class="st-step__n">۱</span><h3>وارد هدا شو</h3><p>با حساب کاربری نجم وارد سایت هدا شو.</p></li>
+                <li class="st-step" data-step="1"><span class="st-step__n">۲</span><h3>پرسشت را بنویس</h3><p>درباره‌ی قرآن، حدیث، احکام یا معارف؛ ساده و روشن.</p></li>
+                <li class="st-step" data-step="2"><span class="st-step__n">۳</span><h3>پاسخ مستند بگیر</h3><p>هر پاسخ با ارجاع به منبعش می‌آید تا خودت هم بررسی کنی.</p></li>
+                <li class="st-step" data-step="3"><span class="st-step__n">۴</span><h3>یک یادآوری همیشگی</h3><p>پاسخ هوش مصنوعی جایگزین استفتا از دفتر مرجع نیست. پرسش مستقیم از همین سایت به‌زودی.</p><a class="x-btn x-btn--primary" href="https://hoda.najm.ac/chat/" target="_blank" rel="noopener">ورود به سایت هدا ↗</a></li>
               </ol>
-              <div class="st-phone" aria-label="نمونه‌ی نمایشی گفت‌وگوی احکام" role="img">
-                <div class="st-phone__bar"><strong>پرسش و پاسخ احکام</strong><span class="x-tag x-tag--gold">نمونه‌ی نمایشی</span></div>
+              <div class="st-phone" aria-label="نمونه‌ی نمایشی گفت‌وگو با هدا" role="img">
+                <div class="st-phone__bar"><strong>هدا · دستیار هوشمند</strong><span class="x-tag x-tag--gold">نمونه‌ی نمایشی</span></div>
                 <div class="st-phone__log">
-                  <p class="st-msg st-msg--sys" data-at="0">مرجع انتخاب‌شده: <b>آیت‌الله العظمی سیستانی</b></p>
-                  <p class="st-msg st-msg--user" data-at="1">حکم <span class="st-blur">نمونه‌ی پرسش شما</span> چیست؟</p>
+                  <p class="st-msg st-msg--sys" data-at="0">سلام! من <b>هدا</b> هستم؛ پرسشت را بنویس.</p>
+                  <p class="st-msg st-msg--user" data-at="1"><span class="st-blur">نمونه‌ی پرسش شما</span>؟</p>
                   <div class="st-msg st-msg--bot" data-at="2">
                     <span class="st-lines"><i></i><i></i><i></i></span>
-                    <span class="st-cite">مرجع: … | منبع: …</span>
+                    <span class="st-cite">منبع: … | ارجاع: …</span>
                   </div>
-                  <p class="st-msg st-msg--note" data-at="3">این پاسخ جایگزین استفتا از دفتر مرجع نیست.</p>
+                  <p class="st-msg st-msg--note" data-at="3">پاسخ هوش مصنوعی جایگزین استفتا از دفتر مرجع نیست.</p>
                 </div>
               </div>
             </div>
@@ -3333,6 +3427,7 @@
           }
           box.innerHTML = MESSENGERS.map(function (m, i) {
             return '<div class="nm-msg" style="--c:' + m.color + ';--d:' + (i * 0.06) + 's">' +
+              '<span class="nm-msg__orb" aria-hidden="true" style="--od:' + (-i * 1.3) + 's"><i></i><i></i><i></i><i></i></span>' +
               '<button class="nm-msg__ico" type="button" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(m.name) + '"><img src="' + esc(m.icon) + '" alt="" width="88" height="88" loading="lazy" /></button>' +
               '<span class="nm-msg__name">' + esc(m.name) + '</span>' +
               '<div class="nm-msg__pop" role="menu"><div class="nm-msg__id">@' + esc(m.id) + '</div>' +
@@ -3396,7 +3491,7 @@
         function show(on) { ring.classList.toggle("is-on", on); dot.classList.toggle("is-on", on); }
         function cursorTick() {
           if (document.hidden) { curLoop = false; return; }
-          cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+          cx = mx; cy = my;
           ring.style.transform = "translate(" + cx + "px," + cy + "px)";
           if (Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1) { curLoop = false; return; }
           raf(cursorTick);
@@ -3407,7 +3502,8 @@
           mx = e.clientX; my = e.clientY;
           if (!seen) { seen = true; cx = mx; cy = my; }
           dot.style.transform = "translate(" + mx + "px," + my + "px)";
-          show(true); wakeCursor();
+          cx = mx; cy = my; ring.style.transform = "translate(" + mx + "px," + my + "px)";
+          show(true);
         }, { passive: true, capture: true });
         document.addEventListener("pointerover", function (e) {
           var t = e.target && e.target.closest ? e.target : null;
@@ -3990,6 +4086,109 @@
         document.addEventListener("visibilitychange", function () { cancelAnimationFrame(raf); raf = 0; last = 0; if (!document.hidden) start(); });
         new MutationObserver(function () { if (stopped) drawAll(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         if (motion.addEventListener) motion.addEventListener("change", function () { stopped = motion.matches; mouse.x = mouse.y = target.x = target.y = 0; cancelAnimationFrame(raf); raf = 0; drawAll(); start(); });
+      })();
+    </script>
+
+    <script>
+      /* ستاره‌ی دنباله‌دار فصل ۲ — Canvas 2D با ذرات و درخشش افزایشی */
+      (function () {
+        var cv = document.getElementById("st-comet"); if (!cv) return;
+        var ctx = cv.getContext("2d"), bg = document.createElement("canvas"), bctx = bg.getContext("2d");
+        var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+        var W = 0, H = 0, D = 1, raf = 0, vis = false, t0 = 0, last = 0, parts = [], stars = [];
+        var CYCLE = 7.5, FLY = 5.2;
+        function rnd(a, b) { return a + Math.random() * (b - a); }
+        function size() {
+          var r = cv.getBoundingClientRect(); if (!r.width) return;
+          D = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
+          cv.width = bg.width = Math.round(W * D); cv.height = bg.height = Math.round(H * D);
+          paintBg();
+        }
+        function paintBg() {
+          var c = bctx; c.setTransform(D, 0, 0, D, 0, 0);
+          var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#03040b"); g.addColorStop(0.6, "#070a1c"); g.addColorStop(1, "#0b0820"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+          c.globalCompositeOperation = "lighter";
+          var neb = [[0.22, 0.3, 0.55, "rgba(90,60,200,0.20)"], [0.78, 0.62, 0.5, "rgba(20,150,160,0.16)"], [0.55, 0.15, 0.35, "rgba(200,80,160,0.10)"], [0.35, 0.8, 0.45, "rgba(212,175,55,0.08)"]];
+          neb.forEach(function (n) { var R = Math.max(W, H) * n[2], rg = c.createRadialGradient(W * n[0], H * n[1], 0, W * n[0], H * n[1], R); rg.addColorStop(0, n[3]); rg.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = rg; c.fillRect(0, 0, W, H); });
+          var n = Math.round(W * H / 900);
+          for (var i = 0; i < n; i++) { var a = Math.random(); c.fillStyle = "rgba(" + (200 + (Math.random() * 55 | 0)) + "," + (210 + (Math.random() * 45 | 0)) + ",255," + (0.15 + a * a * 0.7) + ")"; var s = Math.random() < 0.93 ? 0.6 : 1.2; c.fillRect(Math.random() * W, Math.random() * H, s, s); }
+          c.globalCompositeOperation = "source-over";
+          stars = []; for (var j = 0; j < 70; j++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: rnd(0.6, 1.7), ph: Math.random() * 6.28, sp: rnd(0.6, 2.2) });
+        }
+        function path(k) {
+          /* از بالا-راست به پایین-چپ، با قوس ملایم */
+          var x0 = W * 1.12, y0 = -H * 0.12, x1 = -W * 0.15, y1 = H * 0.92;
+          var cxp = W * 0.55, cyp = H * 0.05;
+          var u = 1 - k; return { x: u * u * x0 + 2 * u * k * cxp + k * k * x1, y: u * u * y0 + 2 * u * k * cyp + k * k * y1 };
+        }
+        function draw(now) {
+          var t = (now - t0) / 1000, dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0); ctx.setTransform(D, 0, 0, D, 0, 0);
+          ctx.globalCompositeOperation = "lighter";
+          for (var i = 0; i < stars.length; i++) { var s = stars[i], a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph)); ctx.globalAlpha = a; ctx.fillStyle = "#eaf2ff"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill(); if (s.r > 1.4) { ctx.globalAlpha = a * 0.35; ctx.fillRect(s.x - s.r * 4, s.y - 0.3, s.r * 8, 0.6); ctx.fillRect(s.x - 0.3, s.y - s.r * 4, 0.6, s.r * 8); } }
+          ctx.globalAlpha = 1;
+          var sc = Math.min(W, H) / 520;
+          function kAt(tt) { var ph = (((tt % CYCLE) + CYCLE) % CYCLE) / FLY; if (ph > 1) return -1; return 0.08 * ph + 0.92 * (ph < 0.5 ? 2 * ph * ph : 1 - Math.pow(-2 * ph + 2, 2) / 2); }
+          function at(tt) { var k = kAt(tt); return k < 0 ? null : path(k); }
+          var hd = at(t), on = !!hd;
+          if (on) {
+            /* دنباله: نمونه‌برداری از مسیر در لحظه‌های قبل؛ همیشه روی همان قوس */
+            var TAIL = 1.2, N = 90, pts = [];
+            for (var i = 0; i <= N; i++) { var q0 = at(t - TAIL * i / N); if (!q0) break; pts.push(q0); }
+            if (pts.length > 2) {
+              var end = pts[pts.length - 1];
+              var band = function (wHead, wTail, stops, blur) {
+                var L = [], R = [];
+                for (var j = 0; j < pts.length; j++) {
+                  var A = pts[Math.max(0, j - 1)], B = pts[Math.min(pts.length - 1, j + 1)], tx = B.x - A.x, ty = B.y - A.y, tl = Math.hypot(tx, ty) || 1;
+                  var u = j / (pts.length - 1), w = (wHead + (wTail - wHead) * Math.pow(u, 0.7)) * sc;
+                  L.push([pts[j].x - ty / tl * w, pts[j].y + tx / tl * w]); R.push([pts[j].x + ty / tl * w, pts[j].y - tx / tl * w]);
+                }
+                var g = ctx.createLinearGradient(hd.x, hd.y, end.x, end.y);
+                stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+                ctx.fillStyle = g; if (blur) ctx.filter = "blur(" + (blur * sc).toFixed(1) + "px)";
+                ctx.beginPath(); ctx.moveTo(L[0][0], L[0][1]);
+                for (var m = 1; m < L.length; m++) ctx.lineTo(L[m][0], L[m][1]);
+                for (var n = R.length - 1; n >= 0; n--) ctx.lineTo(R[n][0], R[n][1]);
+                ctx.closePath(); ctx.fill(); if (blur) ctx.filter = "none";
+              };
+              band(10, 70, [[0, "rgba(120,180,255,0.42)"], [0.35, "rgba(90,120,255,0.16)"], [1, "rgba(120,60,220,0)"]], 14);
+              band(5, 26, [[0, "rgba(190,230,255,0.7)"], [0.4, "rgba(130,190,255,0.22)"], [1, "rgba(100,150,255,0)"]], 5);
+              band(1.6, 4, [[0, "rgba(255,255,255,0.95)"], [0.3, "rgba(220,240,255,0.35)"], [0.75, "rgba(200,230,255,0)"], [1, "rgba(200,230,255,0)"]], 0.8);
+            }
+            /* ذرات: پخش‌شده در طول مسیر این فریم */
+            var pv = at(t - dt) || hd, mvx = hd.x - pv.x, mvy = hd.y - pv.y, ml = Math.hypot(mvx, mvy) || 1, dx = -mvx / ml, dy = -mvy / ml, nx = -dy, ny = dx;
+            var emit = Math.round(10 + ml * 0.25);
+            for (var e = 0; e < emit; e++) { var w = Math.random(), sp = rnd(15, 90) * sc, sx = rnd(-0.5, 0.5), gold = Math.random() < 0.3; parts.push({ x: pv.x + mvx * w + rnd(-2, 2) * sc, y: pv.y + mvy * w + rnd(-2, 2) * sc, vx: (dx * 0.6 + nx * sx) * sp, vy: (dy * 0.6 + ny * sx) * sp + (gold ? 8 * sc : 0), life: 0, max: rnd(0.5, 1.4), r: rnd(0.5, 1.8) * sc, hue: gold ? 1 : 0 }); }
+          }
+          for (var q = parts.length - 1; q >= 0; q--) {
+            var P = parts[q]; P.life += dt; if (P.life >= P.max) { parts.splice(q, 1); continue; }
+            P.x += P.vx * dt; P.y += P.vy * dt; P.vx *= 0.97; P.vy *= 0.97;
+            var ff = 1 - P.life / P.max; ctx.globalAlpha = ff * ff * 0.9;
+            ctx.fillStyle = P.hue ? "#ffd98a" : (ff > 0.6 ? "#eef8ff" : "#8fb8ff");
+            ctx.beginPath(); ctx.arc(P.x, P.y, P.r * (0.4 + ff * 0.6), 0, 6.283); ctx.fill();
+          }
+          if (parts.length > 1400) parts.splice(0, parts.length - 1400);
+          ctx.globalAlpha = 1;
+          if (on) {
+            /* سر دنباله‌دار: هاله‌های تو در تو */
+            [[95, "rgba(80,150,255,0.13)"], [44, "rgba(140,200,255,0.32)"], [18, "rgba(215,242,255,0.75)"], [7, "rgba(255,255,255,1)"]].forEach(function (h) { var R = h[0] * sc, g = ctx.createRadialGradient(hd.x, hd.y, 0, hd.x, hd.y, R); g.addColorStop(0, h[1]); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hd.x, hd.y, R, 0, 6.283); ctx.fill(); });
+            /* پرتوهای درخشش */
+            var tw = 0.8 + 0.2 * Math.sin(t * 9), fl = 80 * sc * tw, fg = ctx.createLinearGradient(hd.x - fl, hd.y, hd.x + fl, hd.y); fg.addColorStop(0, "rgba(180,220,255,0)"); fg.addColorStop(0.5, "rgba(235,248,255,0.85)"); fg.addColorStop(1, "rgba(180,220,255,0)");
+            ctx.fillStyle = fg; ctx.fillRect(hd.x - fl, hd.y - 0.8, fl * 2, 1.6);
+            ctx.save(); ctx.translate(hd.x, hd.y); ctx.rotate(Math.PI / 2); ctx.globalAlpha = 0.6; ctx.fillRect(-fl * 0.55, -0.7, fl * 1.1, 1.4); ctx.restore(); ctx.globalAlpha = 1;
+          }
+          ctx.globalCompositeOperation = "source-over";
+        }
+        function loop(now) { if (!vis || document.hidden) { raf = 0; return; } draw(now); raf = requestAnimationFrame(loop); }
+        function go() { if (!raf && vis && !document.hidden && !reduce.matches) { last = 0; raf = requestAnimationFrame(loop); } }
+        function still() { t0 = performance.now() - FLY * 0.55 * 1000; last = 0; draw(performance.now()); }
+        size(); t0 = performance.now() - 1200;
+        if (reduce.matches) still();
+        addEventListener("resize", function () { size(); if (reduce.matches) still(); });
+        if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) { size(); if (reduce.matches) still(); else go(); } }, { rootMargin: "100px" }).observe(cv);
+        else { vis = true; go(); }
+        document.addEventListener("visibilitychange", go);
       })();
     </script>
   </body>
