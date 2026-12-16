@@ -843,6 +843,10 @@
       .nm-city:hover { transform: translateY(-6px); box-shadow: var(--e-sh-raised); }
       .nm-city h3 { font-size: 19px; font-weight: 700; }
       .nm-city p { color: var(--e-weak); font-size: 14px; }
+      a.nm-city { color: inherit; text-decoration: none; }
+      .nm-city--mail div { min-width: 0; }
+      .nm-city--mail p { font-size: 14px; overflow-wrap: anywhere; text-align: right; }
+      @media (min-width: 1100px) { .nm-city--mail { grid-column: span 2; } }
       .nm-pin { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 16px; color: var(--e-brand); background: var(--e-brandsoft); }
       .nm-pin svg { width: 26px; height: 26px; animation: nm-drop 2.4s ease-in-out infinite; }
       @keyframes nm-drop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
@@ -1961,6 +1965,10 @@
                 <span class="nm-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
                 <div><h3>زاهدان</h3><p>محل فعالیت</p></div>
               </div>
+              <a class="x-card nm-city nm-city--mail x-reveal" style="--d: 0.32s" href="mailto:amirhosseinmiri3661@gmail.com" aria-label="ایمیل: amirhosseinmiri3661@gmail.com">
+                <span class="nm-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <div><h3>ایمیل</h3><p dir="ltr">amirhosseinmiri3661@gmail.com</p></div>
+              </a>
             </div>
           </section>
         </section>
@@ -2136,13 +2144,10 @@
     <!-- پیکربندی سایت: این مقادیر نمونه‌اند و باید جایگزین شوند (REPLACE ME) -->
     <script>
       var SITE_CONFIG = {
-        email: "info@example.ir",            /* جایگزین شود */
-        phone: "۰۲۱-۰۰۰۰۰۰۰۰",               /* جایگزین شود */
-        address: "نشانی دفتر — جایگزین شود",  /* جایگزین شود */
-        socials: [                            /* نام شبکه و نشانی صفحه — جایگزین شود */
-          { name: "ایتا", handle: "@example" },
-          { name: "بله", handle: "@example" }
-        ],
+        email: "amirhosseinmiri3661@gmail.com",
+        phone: "",                            /* تماس از طریق پیام‌رسان‌ها */
+        address: "قم و زاهدان",
+        socials: [],                          /* پیام‌رسان‌ها در بخش «ارتباط با ما» تعریف شده‌اند */
         /* آمار واقعی همه‌ی بازدیدکنندگان: provider: "goatcounter" و کد سایت GoatCounter را بگذارید */
         analytics: { provider: "goatcounter", goatcounterCode: "najm-mahdaviat" },
         /* گفت‌وگوی مستقیم کاربر با مدیر: provider "local" = نمایشی (همین مرورگر). بعد از راه‌اندازی سرور: provider "server" و نشانی API */
