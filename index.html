@@ -2137,7 +2137,9 @@
         /* آمار واقعی همه‌ی بازدیدکنندگان: provider: "goatcounter" و کد سایت GoatCounter را بگذارید */
         analytics: { provider: "goatcounter", goatcounterCode: "najm-mahdaviat" },
         /* گفت‌وگوی مستقیم کاربر با مدیر: provider "local" = نمایشی (همین مرورگر). بعد از راه‌اندازی سرور: provider "server" و نشانی API */
-        chat: { provider: "local", apiUrl: "" }
+        chat: { provider: "local", apiUrl: "" },
+        /* سرور واقعی حساب‌ها و گفت‌وگو (Supabase رایگان). کلید publishable عمومی است و دسترسی با RLS محدود شده */
+        supabase: { url: "https://acycxmngbsadtspskvrs.supabase.co", key: "sb_publishable_IniVvwTuF3E4inae21HNFw_ZzSTRe9d" }
       };
     </script>
 
@@ -2397,6 +2399,45 @@
             });
           }
           return { email: EMAIL, name: NAME, is: function () { return !!read(); }, save: save, clear: clear, check: check };
+        })();
+
+        /* ───── ۳ب۲. Supabase: حساب کاربری و پیام‌ها (REST، بدون کتابخانه) ───── */
+        var SB = (function () {
+          var c = (window.SITE_CONFIG && SITE_CONFIG.supabase) || {}, KEY = "najm-sb", mem = null;
+          var on = !!(c.url && c.key && window.fetch);
+          function get() { var v = null; try { v = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* blocked */ } return v || mem; }
+          function put(v) { mem = v; try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) { /* memory only */ } }
+          function req(path, opts, auth) {
+            opts = opts || {}; var h = { apikey: c.key, "Content-Type": "application/json" };
+            if (auth) h.Authorization = "Bearer " + auth;
+            Object.assign(h, opts.headers || {});
+            return fetch(c.url + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
+              return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { /* not json */ }
+                if (!r.ok) { var er = new Error((j && (j.msg || j.message || j.error_description || j.error_code)) || r.status); er.status = r.status; er.code = j && (j.error_code || j.code); throw er; }
+                return j; });
+            });
+          }
+          function keep(j) {
+            if (!j || !j.access_token) return null;
+            var u = j.user || {}, s = { at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, email: String(u.email || "").toLowerCase(), name: (u.user_metadata && u.user_metadata.name) || "" };
+            put(s); return s;
+          }
+          var refreshing = null;
+          function token() {
+            var s = get(); if (!s) return Promise.reject(new Error("no-session"));
+            if (s.exp - Date.now() > 60000) return Promise.resolve(s.at);
+            if (!refreshing) refreshing = req("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: s.rt } }).then(function (j) { refreshing = null; var n = keep(j); return n.at; }, function (e) { refreshing = null; if (e.status === 400 || e.status === 401) put(null); throw e; });
+            return refreshing;
+          }
+          function rest(path, opts) { return token().then(function (t) { return req("/rest/v1" + path, opts, t); }); }
+          return {
+            on: on,
+            session: get,
+            signUp: function (email, pass, name) { return req("/auth/v1/signup", { method: "POST", body: { email: email, password: pass, data: { name: name } } }).then(function (j) { var s = keep(j); if (!s) throw new Error("confirm"); return s; }); },
+            signIn: function (email, pass) { return req("/auth/v1/token?grant_type=password", { method: "POST", body: { email: email, password: pass } }).then(keep); },
+            signOut: function () { var s = get(); put(null); if (s) req("/auth/v1/logout", { method: "POST" }, s.at).catch(function () {}); },
+            rest: rest
+          };
         })();
 
         /* ───── ۳ج. شمارنده‌ی بازدید همین مرورگر (بدون داده‌ی شخصی؛ بازدیدهای مدیر شمرده نمی‌شوند) ───── */
@@ -2987,7 +3028,7 @@
           return { render: render, refresh: function () { if (course && !$('[data-view="course"]').hidden) refresh(); } };
         })();
 
-        /* ورود و ثبت‌نام نمایشی (فقط در حافظه) */
+        /* ورود و ثبت‌نام (با Supabase؛ اگر تنظیم نشده بود، نمایشی در حافظه) */
         var Auth = (function () {
           var mode = "login", after = null;
           function setMode(m) {
@@ -3018,7 +3059,7 @@
             if (after) { var cb = after; after = null; setTimeout(cb, 300); }
           }
           function logout() {
-            Owner.clear(); S.user = null; persist(); syncBtn(); closeModal("m-profile"); toast("از حساب خارج شدید.");
+            Owner.clear(); SB.signOut(); S.user = null; persist(); syncBtn(); closeModal("m-profile"); toast("از حساب خارج شدید.");
             if (parseHash().name === "admin") location.hash = "#/home";
           }
           function init() {
@@ -3036,6 +3077,8 @@
                 err.textContent = "";
                 Owner.check(pass).then(function (ok) {
                   if (!ok) { shake("رمز عبور نادرست است"); return; }
+                  /* نشست سرور برای خواندن پیام‌ها؛ نخستین بار حساب مدیر با همین رمز ساخته می‌شود */
+                  if (SB.on) SB.signIn(email, pass).catch(function () { return SB.signUp(email, pass, Owner.name); }).catch(function () { toast("اتصال پیام‌ها به سرور برقرار نشد."); }).then(function () { if (typeof DirectChat !== "undefined") DirectChat.refresh(); });
                   Owner.save();
                   S.user = { name: Owner.name, email: Owner.email };
                   done(form);
@@ -3044,6 +3087,24 @@
                 return;
               }
               if (pass.length < 6) { err.textContent = "رمز عبور باید دست‌کم ۶ نویسه باشد."; return; }
+              if (SB.on) {
+                var btn = $("#auth-submit"); btn.disabled = true; err.textContent = "";
+                var p = mode === "register" ? SB.signUp(email, pass, name) : SB.signIn(email, pass);
+                p.then(function (s) {
+                  btn.disabled = false;
+                  S.user = { name: s.name || name || email.split("@")[0], email: s.email };
+                  done(form); toast("خوش آمدید، " + S.user.name + "!");
+                }, function (e) {
+                  btn.disabled = false;
+                  var m = String(e.message || "") + " " + (e.code || "");
+                  err.textContent = /already|exists/i.test(m) ? "این ایمیل قبلاً ثبت شده است؛ وارد شوید." :
+                    /invalid|credentials/i.test(m) ? "ایمیل یا رمز عبور درست نیست." :
+                    /weak|password/i.test(m) ? "رمز عبور ضعیف است؛ رمز طولانی‌تری بنویسید." :
+                    e.status === 429 ? "تلاش زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید." :
+                    !e.status ? "اتصال به سرور برقرار نشد؛ اینترنت را بررسی کنید." : "خطا در ورود؛ دوباره تلاش کنید.";
+                });
+                return;
+              }
               var u = S.users.filter(function (x) { return x.email === email; })[0];
               if (mode === "register") {
                 if (u) { err.textContent = "این ایمیل قبلاً ثبت شده است؛ وارد شوید."; return; }
@@ -3061,6 +3122,7 @@
             $("#admin-logout").addEventListener("click", logout);
             if (Owner.is()) S.user = { name: Owner.name, email: Owner.email };
             else if (S.user && S.user.email === Owner.email) { S.user = null; persist(); } /* نشست مدیر بدون توکن معتبر پذیرفته نمی‌شود */
+            else if (SB.on) { var ss = SB.session(); S.user = ss && ss.email !== Owner.email ? { name: ss.name || ss.email.split("@")[0], email: ss.email } : null; persist(); }
             syncBtn();
           }
           return { init: init, open: open, sync: syncBtn };
@@ -3532,23 +3594,34 @@
           function writeAll(o) { mem = o; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* memory only */ } subs.forEach(function (f) { f(); }); }
           function api(path, opts) { return fetch(cfg.apiUrl.replace(/\/$/, "") + path, Object.assign({ headers: { "Content-Type": "application/json" }, credentials: "include" }, opts || {})).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
           var remote = cfg.provider === "server" && cfg.apiUrl;
+          var sb = SB.on;
+          function toMsg(r) { return { id: r.id, from: r.sender, text: r.body, at: Date.parse(r.created_at), read: r.read }; }
+          function group(rows) {
+            var m = {}; (rows || []).forEach(function (r) { var t = m[r.thread] || (m[r.thread] = { email: r.thread, name: "", msgs: [] }); if (r.sender === "user" && r.name) t.name = r.name; t.msgs.push(toMsg(r)); });
+            return m;
+          }
+          var Q = "select=id,thread,sender,name,body,read,created_at&order=created_at.asc&limit=2000";
+          if (sb) { remote = false; setInterval(function () { if (!document.hidden && SB.session()) subs.forEach(function (f) { f(); }); }, 4000); }
           addEventListener("storage", function (e) { if (e.key === KEY) subs.forEach(function (f) { f(); }); });
           if (remote) setInterval(function () { if (!document.hidden) subs.forEach(function (f) { f(); }); }, 5000);
           return {
-            demo: !remote,
+            demo: !remote && !sb,
             onChange: function (f) { subs.push(f); },
             /* پیام‌های یک حساب */
             thread: function (email) {
               if (remote) return api("/threads/" + encodeURIComponent(email));
+              if (sb) return SB.rest("/messages?thread=eq." + encodeURIComponent(email) + "&" + Q).then(function (rows) { return group(rows)[email] || { email: email, name: "", msgs: [] }; });
               var t = readAll().threads[email]; return Promise.resolve(t || { email: email, name: "", msgs: [] });
             },
             /* همه‌ی گفت‌وگوها (فقط مدیر) */
             threads: function () {
               if (remote) return api("/threads");
+              if (sb) return SB.rest("/messages?" + Q).then(function (rows) { var g = group(rows); return Object.keys(g).map(function (k) { return g[k]; }); });
               var all = readAll().threads; return Promise.resolve(Object.keys(all).map(function (k) { return all[k]; }));
             },
             send: function (email, name, from, text) {
               if (remote) return api("/threads/" + encodeURIComponent(email), { method: "POST", body: JSON.stringify({ name: name, from: from, text: text }) });
+              if (sb) return SB.rest("/messages", { method: "POST", headers: { Prefer: "return=minimal" }, body: { thread: email, sender: from, name: name || null, body: text.slice(0, 4000) } });
               var o = readAll(), t = o.threads[email] || (o.threads[email] = { email: email, name: name, msgs: [] });
               if (from === "user" && name) t.name = name;
               t.msgs.push({ from: from, text: text, at: Date.now(), read: false });
@@ -3557,6 +3630,7 @@
             },
             markRead: function (email, reader) {
               if (remote) return api("/threads/" + encodeURIComponent(email) + "/read", { method: "POST", body: JSON.stringify({ reader: reader }) }).catch(function () {});
+              if (sb) return SB.rest("/messages?thread=eq." + encodeURIComponent(email) + "&read=eq.false&sender=neq." + reader, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: { read: true } }).catch(function () {});
               var o = readAll(), t = o.threads[email]; if (!t) return Promise.resolve();
               var ch = false; t.msgs.forEach(function (m) { if (!m.read && m.from !== reader) { m.read = true; ch = true; } });
               if (ch) writeAll(o); return Promise.resolve();
