@@ -3120,6 +3120,8 @@
             $("#auth-btn").addEventListener("click", function () { if (S.user) Profile.open(); else open(); });
             $("#logout-btn").addEventListener("click", logout);
             $("#admin-logout").addEventListener("click", logout);
+            /* مدیر بدون نشست سرور پیام‌ها را نمی‌بیند؛ یک بار دوباره وارد شود */
+            if (Owner.is() && SB.on && !SB.session()) { Owner.clear(); S.user = null; persist(); setTimeout(function () { toast("برای دیدن پیام‌های کاربران یک بار دوباره وارد شوید."); open(null, "login"); }, 800); }
             if (Owner.is()) S.user = { name: Owner.name, email: Owner.email };
             else if (S.user && S.user.email === Owner.email) { S.user = null; persist(); } /* نشست مدیر بدون توکن معتبر پذیرفته نمی‌شود */
             else if (SB.on) { var ss = SB.session(); S.user = ss && ss.email !== Owner.email ? { name: ss.name || ss.email.split("@")[0], email: ss.email } : null; persist(); }
