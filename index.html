@@ -538,6 +538,15 @@
       .x-fx-ring.is-kids.is-down { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
       .x-fx-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #d4af37; box-shadow: 0 0 0 1.5px rgba(10, 22, 40, 0.5), 0 0 10px 2px rgba(212, 175, 55, 0.7); transition: opacity 0.2s; }
       .x-fx-ring.is-on, .x-fx-dot.is-on { opacity: 1; }
+      /* حلقه روی گزینه‌ها به کادر کوچک برچسب کنار نشانگر تبدیل می‌شود */
+      .x-fx-ring { overflow: hidden; display: none; }
+      .fx-cursor .x-fx-ring { display: grid; place-items: center; }
+      .x-fx-ring { transition: width .32s cubic-bezier(.2,.8,.2,1), height .32s cubic-bezier(.2,.8,.2,1), margin .32s cubic-bezier(.2,.8,.2,1), border-radius .32s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s, opacity .2s; }
+      .x-fx-lab { white-space: nowrap; font: 700 12px/1 var(--x-font, inherit); color: var(--e-strong, var(--x-text)); opacity: 0; transform: scale(.6); transition: opacity .2s .08s, transform .3s cubic-bezier(.2,.8,.2,1); padding: 0 10px; direction: rtl; }
+      .x-fx-ring.is-label, .x-fx-ring.is-label.is-hover, .x-fx-ring.is-label.is-kids, .x-fx-ring.is-label.is-kids.is-hover { height: 28px; margin: 16px 0 0 16px; border-radius: 9px; background: color-mix(in srgb, var(--e-bg, #0a1628) 82%, transparent); border-color: var(--e-brand, #d4af37); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .x-fx-ring.is-label::before { opacity: 0 !important; }
+      .x-fx-ring.is-label.is-down { transform-origin: 0 0; }
+      .x-fx-ring.is-label .x-fx-lab { opacity: 1; transform: none; }
       .x-fx-pulse { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 2px solid #d4af37; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); }
       .x-fx-pulse.is-go { animation: x-flash 0.55s var(--x-ease); }
       html.fx-cursor, html.fx-cursor *, html.fx-cursor *::before, html.fx-cursor *::after { cursor: none !important; }
@@ -1382,7 +1391,7 @@
       </div>
     </div>
     <div class="x-fx-progress" id="fx-progress" aria-hidden="true"></div>
-    <div class="x-fx-ring" id="fx-ring" aria-hidden="true"></div>
+    <div class="x-fx-ring" id="fx-ring" aria-hidden="true"><span class="x-fx-lab" id="fx-lab"></span></div>
     <div class="x-fx-dot" id="fx-dot" aria-hidden="true"></div>
     <div class="x-fx-pulse" id="fx-pulse" aria-hidden="true"></div>
     <div class="x-pattern" aria-hidden="true"></div>
@@ -3777,10 +3786,18 @@
         var HOVER = "a, button, select, label, summary, [role=button], [role=tab], [role=slider], .x-card a, .x-tilt, .x-feat, .x-course, .x-marja, .x-lesson, .x-plan, .x-teacher, .x-chip";
         var TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]";
         root.classList.add("fx-cursor");
+        var lab = document.getElementById("fx-lab");
+        function labelOf(el) {
+          var v = el.getAttribute("aria-label") || el.getAttribute("title") || el.getAttribute("data-label") || "";
+          if (!v) { var h = el.querySelector("h2, h3, h4, strong, b"); v = (h && h.textContent) || el.textContent || ""; }
+          if (!v) { var im = el.querySelector("img[alt]"); v = im ? im.alt : ""; }
+          v = v.replace(/\s+/g, " ").trim();
+          return v.length > 32 ? v.slice(0, 30) + "…" : v;
+        }
         function show(on) { ring.classList.toggle("is-on", on); dot.classList.toggle("is-on", on); }
         function cursorTick() {
           if (document.hidden) { curLoop = false; return; }
-          cx = mx; cy = my;
+          cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
           ring.style.transform = "translate(" + cx + "px," + cy + "px)";
           if (Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1) { curLoop = false; return; }
           raf(cursorTick);
@@ -3791,13 +3808,20 @@
           mx = e.clientX; my = e.clientY;
           if (!seen) { seen = true; cx = mx; cy = my; }
           dot.style.transform = "translate(" + mx + "px," + my + "px)";
-          cx = mx; cy = my; ring.style.transform = "translate(" + mx + "px," + my + "px)";
+          wakeCursor();
           show(true);
         }, { passive: true, capture: true });
         document.addEventListener("pointerover", function (e) {
           var t = e.target && e.target.closest ? e.target : null;
           var inText = !!(t && t.closest(TEXT));
-          ring.classList.toggle("is-hover", !!(t && !inText && t.closest(HOVER)));
+          var hv = t && !inText ? t.closest(HOVER) : null;
+          ring.classList.toggle("is-hover", !!hv);
+          var txt = hv ? labelOf(hv) : "";
+          if (txt) {
+            lab.textContent = txt;
+            ring.style.width = Math.min(260, lab.scrollWidth + 4) + "px";
+            ring.classList.add("is-label");
+          } else if (ring.classList.contains("is-label")) { ring.classList.remove("is-label"); ring.style.width = ""; }
           ring.classList.toggle("is-kids", !!(t && t.closest(".kids-theme")));
           ring.style.opacity = inText ? "0" : ""; dot.style.opacity = inText ? "0" : "";
         }, true);
