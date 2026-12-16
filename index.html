@@ -18,7 +18,7 @@
     ۱) هر بلوک داده‌ی JSON با شناسه‌ی data-... را در فایل JSON هم‌نام در /data کپی کنید.
     ۲) با USE_DATA_FOLDER = true در اسکریپت، DataLoader اول fetch('data/<name>.json') را امتحان می‌کند و اگر نبود، از بلوک داخل همین صفحه می‌خواند.
     ۳) برای فایل صوتی، مسیر را در فیلد "audio" بنویسید (مثلاً "assets/audio/saturday.mp3")؛ null یعنی «به‌زودی».
-    ۴) برای ویدیوی درس، "videoUrl" را پر کنید؛ null یعنی پوستر «ویدیوی نمونه».
+    ۴) برای ویدیوی درس، "videoUrl" را پر کنید؛ null یعنی «به‌زودی».
   ════════════════════════════════════════════════════════════════════
 -->
 <html lang="fa" dir="rtl" data-theme="light">
@@ -216,6 +216,7 @@
       .x-arabic { font-family: var(--x-naskh); font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 2.1; font-weight: 700; color: var(--x-text); direction: rtl; }
       .x-daily__fa { margin-top: 4px; font-size: 1.05rem; color: var(--x-muted); }
       .x-daily__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 14px; font-size: 0.88rem; color: var(--x-muted); }
+      .x-screen__soon { display: inline-block; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .5px; backdrop-filter: blur(6px); }
       .x-audio { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 18px auto 0; padding: 8px 10px 8px 16px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-solid); }
       .x-audio__bar { flex: 1; height: 6px; border-radius: 6px; background: var(--x-line); overflow: hidden; }
       .x-audio__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--x-em), var(--x-gold)); }
@@ -3013,8 +3014,7 @@
           function screen(l) {
             var s = $("#screen");
             if (l.videoUrl) { s.innerHTML = '<video controls preload="metadata" playsinline src="' + esc(l.videoUrl) + '"></video>'; return; }
-            s.innerHTML = '<div class="x-screen__ph"><button class="x-screen__play" type="button" aria-label="پخش ویدیوی نمونه" style="color:#fff">' + ICON.play + '</button><strong>ویدیوی نمونه</strong><span class="x-small" style="opacity:.85">' + esc(l.title) + "</span></div>";
-            $(".x-screen__play", s).addEventListener("click", function () { toast("ویدیوی این درس به‌زودی بارگذاری می‌شود."); });
+            s.innerHTML = '<div class="x-screen__ph"><span class="x-screen__soon">به‌زودی</span><strong>ویدیوی این درس به‌زودی منتشر می‌شود</strong><span class="x-small" style="opacity:.85">' + esc(l.title) + "</span></div>";
           }
           function lessonsHTML() {
             var p = S.progress[course.id] || {};
