@@ -217,6 +217,31 @@
       .x-daily__fa { margin-top: 4px; font-size: 1.05rem; color: var(--x-muted); }
       .x-daily__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 14px; font-size: 0.88rem; color: var(--x-muted); }
       .x-screen__soon { display: inline-block; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .5px; backdrop-filter: blur(6px); }
+      /* ادعیه‌ی مهدوی */
+      .x-md { max-width: 860px; margin: 56px auto 0; }
+      .x-md__head { text-align: center; margin-bottom: 18px; }
+      .x-md__head h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 4px 0 0; }
+      .x-md__tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .x-md__tab { border: 1px solid var(--x-line); background: var(--x-solid); color: inherit; font: inherit; font-weight: 700; padding: 9px 20px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+      .x-md__tab small { font-weight: 500; opacity: .7; margin-inline-start: 6px; }
+      .x-md__tab[aria-selected="true"] { background: linear-gradient(135deg, var(--x-em), color-mix(in srgb, var(--x-em) 70%, var(--x-gold))); color: #fff; border-color: transparent; }
+      .x-md__card { padding: clamp(20px, 3.5vw, 36px); }
+      .x-md__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+      .x-md__top h4 { font-size: 1.35rem; margin: 0; }
+      .x-md__when { color: var(--x-muted); margin: 8px 0 0; line-height: 1.9; }
+      .x-md__player { display: flex; align-items: center; gap: 12px; margin: 20px 0 6px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-solid); }
+      .x-md__bar { flex: 1; height: 8px; border-radius: 8px; background: var(--x-line); overflow: hidden; cursor: pointer; direction: ltr; }
+      .x-md__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--x-em), var(--x-gold)); }
+      .x-md__time { font-size: .85rem; color: var(--x-muted); min-width: 86px; text-align: center; font-variant-numeric: tabular-nums; }
+      .x-md__text { margin-top: 18px; max-height: 340px; overflow: hidden; position: relative; transition: max-height .5s ease; }
+      .x-md__text.is-open { max-height: none; }
+      .x-md__text:not(.is-open)::after { content: ""; position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(to bottom, transparent, var(--x-solid)); pointer-events: none; }
+      .x-md__line { padding: 12px 0; border-bottom: 1px dashed var(--x-line); }
+      .x-md__line:last-child { border-bottom: 0; }
+      .x-md__line .x-arabic { margin: 0 0 6px; font-size: 1.3rem; line-height: 2.1; text-align: center; }
+      .x-md__line p.fa { margin: 0; text-align: center; color: var(--x-muted); line-height: 1.9; font-size: .95rem; }
+      .x-md__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: .85rem; color: var(--x-muted); }
+      [data-theme="dark"] .x-md__player, [data-theme="dark"] .x-md__tab:not([aria-selected="true"]) { background: var(--e-sunken, var(--x-solid)); }
       .x-audio { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 18px auto 0; padding: 8px 10px 8px 16px; border-radius: 999px; border: 1px solid var(--x-line); background: var(--x-solid); }
       .x-audio__bar { flex: 1; height: 6px; border-radius: 6px; background: var(--x-line); overflow: hidden; }
       .x-audio__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--x-em), var(--x-gold)); }
@@ -1768,6 +1793,14 @@
                 </article>
               </div>
             </div>
+            <div class="x-md x-reveal" id="mahdavi" aria-labelledby="md-h">
+              <div class="x-md__head">
+                <p class="x-head__eyebrow">با نوای علی فانی</p>
+                <h3 id="md-h">ادعیه‌ی مهدوی</h3>
+              </div>
+              <div class="x-md__tabs" role="tablist" aria-label="ادعیه‌ی مهدوی" id="md-tabs"></div>
+              <article class="x-card x-md__card" id="md-card" role="tabpanel" aria-live="polite"></article>
+            </div>
           </section>
 
           <!-- فصل ۶: احکام (گرافیک چسبان + گام‌ها) -->
@@ -2203,6 +2236,11 @@
         { "type": "hijri_month", "month": 9, "day": null, "title": "ماه مبارک رمضان", "description": "ماه مهمانی خدا و بهار قرآن.", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست", "source": "مفاتیح‌الجنان، اعمال ماه مبارک رمضان", "audio": null },
         { "type": "hijri_date", "month": 7, "day": 13, "title": "ولادت امام علی (ع)", "description": "سالروز ولادت امیرالمؤمنین علی (ع) مبارک باد.", "zikr_arabic": "اَللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَ آلِ مُحَمَّدٍ", "zikr_persian": "خدایا بر محمد و خاندان محمد درود فرست", "source": "مفاتیح‌الجنان", "audio": null }
       ]
+    </script>
+
+    <!-- ادعیه‌ی مهدوی (صوت: علی فانی). audio: نشانی فایل صوتی؛ lines: متن عربی و ترجمه -->
+    <script type="application/json" id="data-mahdavi">
+[{"id": "ahd", "title": "دعای عهد", "when": "هر صبح؛ به روایت امام صادق (ع)، هر که چهل صبح آن را بخواند از یاران قائم (عج) خواهد بود.", "reciter": "علی فانی", "duration": "۸:۳۵", "audio": "https://static.ahlolbait.com/files/ahlolbait/old/1001/download/%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B9%D9%87%D8%AF.mp3", "source": "مفاتیح‌الجنان، دعای عهد", "lines": [{"ar": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ", "fa": "به نام خداوند بخشنده‌ی مهربان"}, {"ar": "اللَّهُمَّ رَبَّ النُّورِ الْعَظِيمِ، وَ رَبَّ الْكُرْسِيِّ الرَّفِيعِ، وَ رَبَّ الْبَحْرِ الْمَسْجُورِ", "fa": "خدایا، ای پروردگار نور بزرگ و پروردگار کرسی بلند و پروردگار دریای جوشان،"}, {"ar": "وَ مُنْزِلَ التَّوْرَاةِ وَ الْإِنْجِيلِ وَ الزَّبُورِ، وَ رَبَّ الظِّلِّ وَ الْحَرُورِ، وَ مُنْزِلَ الْقُرْآنِ الْعَظِيمِ", "fa": "و فروفرستنده‌ی تورات و انجیل و زبور، و پروردگار سایه و گرمای آفتاب، و نازل‌کننده‌ی قرآن بزرگ،"}, {"ar": "وَ رَبَّ الْمَلائِكَةِ الْمُقَرَّبِينَ، وَ الْأَنْبِيَاءِ وَ الْمُرْسَلِينَ", "fa": "و پروردگار فرشتگان مقرب و پیامبران و رسولان؛"}, {"ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِوَجْهِكَ الْكَرِيمِ، وَ بِنُورِ وَجْهِكَ الْمُنِيرِ، وَ مُلْكِكَ الْقَدِيمِ، يَا حَيُّ يَا قَيُّومُ", "fa": "خدایا، از تو می‌خواهم به روی کریمت و به نور روی تابانت و به فرمانروایی دیرینه‌ات، ای زنده، ای پاینده؛"}, {"ar": "أَسْأَلُكَ بِاسْمِكَ الَّذِي أَشْرَقَتْ بِهِ السَّمَاوَاتُ وَ الْأَرَضُونَ، وَ بِاسْمِكَ الَّذِي يَصْلَحُ بِهِ الْأَوَّلُونَ وَ الْآخِرُونَ", "fa": "از تو می‌خواهم به نامت که آسمان‌ها و زمین‌ها به آن روشن شد، و به نامت که پیشینیان و پسینیان به آن شایسته می‌شوند؛"}, {"ar": "يَا حَيّاً قَبْلَ كُلِّ حَيٍّ، وَ يَا حَيّاً بَعْدَ كُلِّ حَيٍّ، وَ يَا حَيّاً حِينَ لا حَيَّ", "fa": "ای زنده پیش از هر زنده، و ای زنده پس از هر زنده، و ای زنده در هنگامی که هیچ زنده‌ای نبود؛"}, {"ar": "يَا مُحْيِيَ الْمَوْتَى وَ مُمِيتَ الْأَحْيَاءِ، يَا حَيُّ لا إِلَهَ إِلّا أَنْتَ", "fa": "ای زنده‌کننده‌ی مردگان و میراننده‌ی زندگان، ای زنده‌ای که معبودی جز تو نیست؛"}, {"ar": "اللَّهُمَّ بَلِّغْ مَوْلانَا الْإِمَامَ الْهَادِيَ الْمَهْدِيَّ الْقَائِمَ بِأَمْرِكَ، صَلَوَاتُ اللَّهِ عَلَيْهِ وَ عَلَى آبَائِهِ الطَّاهِرِينَ", "fa": "خدایا، به مولای ما، امام راهنمای راه‌یافته، قیام‌کننده به فرمانت ـ که درود خدا بر او و پدران پاکش باد ـ برسان"}, {"ar": "عَنْ جَمِيعِ الْمُؤْمِنِينَ وَ الْمُؤْمِنَاتِ، فِي مَشَارِقِ الْأَرْضِ وَ مَغَارِبِهَا، سَهْلِهَا وَ جَبَلِهَا، وَ بَرِّهَا وَ بَحْرِهَا، وَ عَنِّي وَ عَنْ وَالِدَيَّ", "fa": "از سوی همه‌ی مردان و زنان مؤمن در شرق و غرب زمین، در دشت و کوه و خشکی و دریا، و از سوی من و پدر و مادرم،"}, {"ar": "مِنَ الصَّلَوَاتِ زِنَةَ عَرْشِ اللَّهِ، وَ مِدَادَ كَلِمَاتِهِ، وَ مَا أَحْصَاهُ عِلْمُهُ، وَ أَحَاطَ بِهِ كِتَابُهُ", "fa": "درودهایی هم‌وزن عرش خدا و به شمار کلماتش و به اندازه‌ی آنچه دانشش برشمرده و کتابش بر آن احاطه دارد."}, {"ar": "اللَّهُمَّ إِنِّي أُجَدِّدُ لَهُ فِي صَبِيحَةِ يَوْمِي هَذَا، وَ مَا عِشْتُ مِنْ أَيَّامِي، عَهْداً وَ عَقْداً وَ بَيْعَةً لَهُ فِي عُنُقِي، لا أَحُولُ عَنْهَا وَ لا أَزُولُ أَبَداً", "fa": "خدایا، من در بامداد امروز و تا زنده‌ام، عهد و پیمان و بیعتی را که از او بر گردن دارم تازه می‌کنم؛ از آن برنمی‌گردم و هرگز دست برنمی‌دارم."}, {"ar": "اللَّهُمَّ اجْعَلْنِي مِنْ أَنْصَارِهِ وَ أَعْوَانِهِ، وَ الذَّابِّينَ عَنْهُ، وَ الْمُسَارِعِينَ إِلَيْهِ فِي قَضَاءِ حَوَائِجِهِ، وَ الْمُمْتَثِلِينَ لِأَوَامِرِهِ", "fa": "خدایا، مرا از یاران و مددکاران و مدافعان او قرار ده، و از شتابندگان به سویش در برآوردن خواسته‌هایش، و فرمان‌برداران دستورهایش،"}, {"ar": "وَ الْمُحَامِينَ عَنْهُ، وَ السَّابِقِينَ إِلَى إِرَادَتِهِ، وَ الْمُسْتَشْهَدِينَ بَيْنَ يَدَيْهِ", "fa": "و حمایت‌کنندگان از او و پیشی‌گیرندگان به سوی خواسته‌اش و شهیدشدگان در پیشگاهش."}, {"ar": "اللَّهُمَّ إِنْ حَالَ بَيْنِي وَ بَيْنَهُ الْمَوْتُ الَّذِي جَعَلْتَهُ عَلَى عِبَادِكَ حَتْماً مَقْضِيّاً", "fa": "خدایا، اگر میان من و او مرگی که بر بندگانت حتمی و قطعی قرار داده‌ای فاصله شد،"}, {"ar": "فَأَخْرِجْنِي مِنْ قَبْرِي مُؤْتَزِراً كَفَنِي، شَاهِراً سَيْفِي، مُجَرِّداً قَنَاتِي، مُلَبِّياً دَعْوَةَ الدَّاعِي فِي الْحَاضِرِ وَ الْبَادِي", "fa": "مرا از قبرم بیرون آور، کفن‌پوش، با شمشیر از نیام کشیده و نیزه‌ی آماده، لبیک‌گوی دعوت آن دعوت‌کننده در شهر و بادیه."}, {"ar": "اللَّهُمَّ أَرِنِي الطَّلْعَةَ الرَّشِيدَةَ، وَ الْغُرَّةَ الْحَمِيدَةَ، وَ اكْحُلْ نَاظِرِي بِنَظْرَةٍ مِنِّي إِلَيْهِ", "fa": "خدایا، آن چهره‌ی رشید و پیشانی ستوده را به من بنمایان، و چشمم را با نگاهی به او سرمه کن؛"}, {"ar": "وَ عَجِّلْ فَرَجَهُ، وَ سَهِّلْ مَخْرَجَهُ، وَ أَوْسِعْ مَنْهَجَهُ، وَ اسْلُكْ بِي مَحَجَّتَهُ، وَ أَنْفِذْ أَمْرَهُ، وَ اشْدُدْ أَزْرَهُ", "fa": "و در گشایش کارش شتاب کن و ظهورش را آسان گردان و راهش را گسترده ساز و مرا در راه او روان کن و فرمانش را نافذ و پشتش را استوار گردان؛"}, {"ar": "وَ اعْمُرِ اللَّهُمَّ بِهِ بِلادَكَ، وَ أَحْيِ بِهِ عِبَادَكَ", "fa": "و خدایا، به دست او سرزمین‌هایت را آباد و بندگانت را زنده کن؛"}, {"ar": "فَإِنَّكَ قُلْتَ وَ قَوْلُكَ الْحَقُّ: ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَ الْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ", "fa": "زیرا تو فرمودی و سخنت حق است: «فساد در خشکی و دریا به سبب کارهای مردم آشکار شد.»"}, {"ar": "فَأَظْهِرِ اللَّهُمَّ لَنَا وَلِيَّكَ، وَ ابْنَ بِنْتِ نَبِيِّكَ، الْمُسَمَّى بِاسْمِ رَسُولِكَ", "fa": "پس خدایا، ولیّ‌ات و فرزند دختر پیامبرت را که هم‌نام رسول توست برای ما آشکار کن،"}, {"ar": "حَتَّى لا يَظْفَرَ بِشَيْءٍ مِنَ الْبَاطِلِ إِلّا مَزَّقَهُ، وَ يُحِقَّ الْحَقَّ وَ يُحَقِّقَهُ", "fa": "تا به هیچ باطلی دست نیابد مگر آن‌که از هم بپاشدش، و حق را استوار و پابرجا کند."}, {"ar": "وَ اجْعَلْهُ اللَّهُمَّ مَفْزَعاً لِمَظْلُومِ عِبَادِكَ، وَ نَاصِراً لِمَنْ لا يَجِدُ لَهُ نَاصِراً غَيْرَكَ", "fa": "خدایا، او را پناهگاه بندگان ستم‌دیده‌ات قرار ده، و یاور کسی که جز تو یاوری نمی‌یابد؛"}, {"ar": "وَ مُجَدِّداً لِمَا عُطِّلَ مِنْ أَحْكَامِ كِتَابِكَ، وَ مُشَيِّداً لِمَا وَرَدَ مِنْ أَعْلامِ دِينِكَ وَ سُنَنِ نَبِيِّكَ صَلَّى اللَّهُ عَلَيْهِ وَ آلِهِ", "fa": "و احیاگر احکام تعطیل‌شده‌ی کتابت، و استوارکننده‌ی نشانه‌های دینت و سنت‌های پیامبرت ـ درود خدا بر او و خاندانش."}, {"ar": "وَ اجْعَلْهُ اللَّهُمَّ مِمَّنْ حَصَّنْتَهُ مِنْ بَأْسِ الْمُعْتَدِينَ", "fa": "و خدایا، او را از کسانی قرار ده که از گزند متجاوزان در امانشان داشته‌ای."}, {"ar": "اللَّهُمَّ وَ سُرَّ نَبِيَّكَ مُحَمَّداً صَلَّى اللَّهُ عَلَيْهِ وَ آلِهِ بِرُؤْيَتِهِ، وَ مَنْ تَبِعَهُ عَلَى دَعْوَتِهِ، وَ ارْحَمِ اسْتِكَانَتَنَا بَعْدَهُ", "fa": "خدایا، پیامبرت محمد ـ درود خدا بر او و خاندانش ـ و پیروان دعوتش را به دیدار او شاد کن، و پس از او بر درماندگی ما رحم کن."}, {"ar": "اللَّهُمَّ اكْشِفْ هَذِهِ الْغُمَّةَ عَنْ هَذِهِ الْأُمَّةِ بِحُضُورِهِ، وَ عَجِّلْ لَنَا ظُهُورَهُ", "fa": "خدایا، این اندوه را با حضور او از این امت برطرف کن و ظهورش را برای ما نزدیک گردان؛"}, {"ar": "إِنَّهُمْ يَرَوْنَهُ بَعِيداً، وَ نَرَاهُ قَرِيباً، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ", "fa": "آنان ظهورش را دور می‌بینند و ما نزدیک می‌بینیم؛ به رحمتت، ای مهربان‌ترین مهربانان."}, {"ar": "الْعَجَلَ الْعَجَلَ يَا مَوْلايَ يَا صَاحِبَ الزَّمَانِ", "fa": "(سه بار، با زدن دست بر ران) شتاب کن، شتاب کن، ای مولای من، ای صاحب زمان!"}]}, {"id": "nudbah", "title": "دعای ندبه", "sub": "فرازی از دعا", "when": "صبح جمعه و عیدهای فطر، قربان و غدیر. علی فانی فرازِ «أین» این دعا را خوانده است.", "reciter": "علی فانی", "duration": "۲:۰۲", "audio": "https://static0.mojnews.com/mediav2/AZ1cLSndqv7s/YXVkaW8tbWVkaXVtLm1wMw,,/farazi-az-nodbe%5B1%5D.mp3", "source": "مفاتیح‌الجنان، دعای ندبه (فراز «أین»)", "lines": [{"ar": "أَيْنَ السَّبَبُ الْمُتَّصِلُ بَيْنَ الْأَرْضِ وَ السَّمَاءِ", "fa": "کجاست آن وسیله‌ی پیوند میان زمین و آسمان؟"}, {"ar": "أَيْنَ صَاحِبُ يَوْمِ الْفَتْحِ وَ نَاشِرُ رَايَةِ الْهُدَى", "fa": "کجاست صاحب روز پیروزی و گسترنده‌ی پرچم هدایت؟"}, {"ar": "أَيْنَ مُؤَلِّفُ شَمْلِ الصَّلاحِ وَ الرِّضَا", "fa": "کجاست گردآورنده‌ی پراکندگیِ صلاح و رضا؟"}, {"ar": "أَيْنَ الطَّالِبُ بِذُحُولِ الْأَنْبِيَاءِ وَ أَبْنَاءِ الْأَنْبِيَاءِ", "fa": "کجاست خونخواه پیامبران و فرزندان پیامبران؟"}, {"ar": "أَيْنَ الطَّالِبُ بِدَمِ الْمَقْتُولِ بِكَرْبَلاءَ", "fa": "کجاست خونخواه شهید کربلا؟"}, {"ar": "أَيْنَ الْمَنْصُورُ عَلَى مَنِ اعْتَدَى عَلَيْهِ وَ افْتَرَى", "fa": "کجاست آن پیروز بر هر که به او ستم کرد و دروغ بست؟"}, {"ar": "أَيْنَ الْمُضْطَرُّ الَّذِي يُجَابُ إِذَا دَعَا", "fa": "کجاست آن درمانده‌ای که چون دعا کند، اجابت می‌شود؟"}, {"ar": "أَيْنَ صَدْرُ الْخَلائِقِ ذُو الْبِرِّ وَ التَّقْوَى", "fa": "کجاست سرآمد آفریدگان، صاحب نیکی و پرهیزگاری؟"}, {"ar": "أَيْنَ ابْنُ النَّبِيِّ الْمُصْطَفَى وَ ابْنُ عَلِيٍّ الْمُرْتَضَى", "fa": "کجاست فرزند پیامبر برگزیده و فرزند علی مرتضی،"}, {"ar": "وَ ابْنُ خَدِيجَةَ الْغَرَّاءِ وَ ابْنُ فَاطِمَةَ الْكُبْرَى", "fa": "و فرزند خدیجه‌ی روشن‌جبین و فرزند فاطمه‌ی کبری؟"}, {"ar": "بِأَبِي أَنْتَ وَ أُمِّي", "fa": "پدر و مادرم به فدایت!"}]}, {"id": "faraj", "title": "دعای فرج", "sub": "إلهی عظم البلاء", "when": "در گرفتاری‌ها و برای تعجیل فرج؛ از تعقیبات نماز امام زمان (عج).", "reciter": "علی فانی", "duration": "۳:۴۶", "audio": "https://static.ahlolbait.com/files/ahlolbait/old/1001/download/%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%B9%D8%B8%D9%85%20%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%A1.mp3", "source": "مفاتیح‌الجنان؛ کنوز النجاح، شیخ طبرسی", "lines": [{"ar": "إِلٰهِي عَظُمَ الْبَلاءُ، وَبَرِحَ الْخَفاءُ، وَانْكَشَفَ الْغِطاءُ، وَانْقَطَعَ الرَّجاءُ، وَضاقَتِ الْأَرْضُ، وَمُنِعَتِ السَّماءُ، وَأَنْتَ الْمُسْتَعانُ، وَإِلَيْكَ الْمُشْتَكىٰ، وَعَلَيْكَ الْمُعَوَّلُ فِي الشِّدَّةِ وَالرَّخاءِ", "fa": "خدایا گرفتاری بزرگ شد و پوشیده آشکار گشت و پرده کنار رفت و امید بریده شد و زمین تنگ شد و آسمان (خیرش را) دریغ کرد؛ و تنها تو یاری‌دهنده‌ای و شکایت تنها به سوی توست و در سختی و آسانی فقط بر تو تکیه است."}, {"ar": "اللّٰهُمَّ صَلِّ عَلىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ، أُولِي الْأَمْرِ الَّذِينَ فَرَضْتَ عَلَيْنا طاعَتَهُمْ، وَعَرَّفْتَنا بِذٰلِكَ مَنْزِلَتَهُمْ، فَفَرِّجْ عَنّا بِحَقِّهِمْ فَرَجاً عاجِلاً قَرِيباً كَلَمْحِ الْبَصَرِ أَوْ هُوَ أَقْرَبُ", "fa": "خدایا بر محمد و خاندان محمد درود فرست؛ صاحبان امری که اطاعتشان را بر ما واجب کردی و بدین سبب مقامشان را به ما شناساندی. پس به حق ایشان به ما گشایش ده، گشایشی زود و نزدیک، همچون یک چشم بر هم زدن یا نزدیک‌تر."}, {"ar": "يا مُحَمَّدُ يا عَلِيُّ، يا عَلِيُّ يا مُحَمَّدُ، اكْفِيانِي فَإِنَّكُما كافِيانِ، وَانْصُرانِي فَإِنَّكُما ناصِرانِ", "fa": "ای محمد، ای علی؛ ای علی، ای محمد؛ مرا کفایت کنید که شما کفایت‌کننده‌اید، و یاری‌ام کنید که شما یاری‌کننده‌اید."}, {"ar": "يا مَوْلانا يا صاحِبَ الزَّمانِ، الْغَوْثَ الْغَوْثَ الْغَوْثَ، أَدْرِكْنِي أَدْرِكْنِي أَدْرِكْنِي، السّاعَةَ السّاعَةَ السّاعَةَ، الْعَجَلَ الْعَجَلَ الْعَجَلَ، يا أَرْحَمَ الرّاحِمِينَ، بِحَقِّ مُحَمَّدٍ وَآلِهِ الطّاهِرِينَ", "fa": "ای مولای ما، ای صاحب زمان؛ فریاد، فریاد، فریاد! دریابم، دریابم، دریابم! همین حالا، همین حالا، همین حالا! شتاب کن، شتاب کن، شتاب کن! ای مهربان‌ترین مهربانان، به حق محمد و خاندان پاکش."}]}]
     </script>
 
     <!-- دوره‌ها. اولین درس هر دوره همیشه free:true است. price به تومان (فقط دوره‌های غیررایگان) -->
@@ -2868,6 +2906,43 @@
             } catch (e) { return null; }
           }
           return { hijri: hijri, shamsi: shamsi };
+        })();
+
+        /* ادعیه‌ی مهدوی: زبانه‌ها، پخش‌کننده و متن */
+        var MahdaviDuas = (function () {
+          var list = [], cur = 0, au = null;
+          function fmt(t) { if (!isFinite(t)) return "۰:۰۰"; var m = Math.floor(t / 60), x = Math.floor(t % 60); return fa(m) + ":" + (x < 10 ? "۰" : "") + fa(x); }
+          function render() {
+            var d = list[cur]; if (!d) return;
+            if (au) { au.pause(); au = null; }
+            $$("#md-tabs .x-md__tab").forEach(function (b, i) { b.setAttribute("aria-selected", i === cur ? "true" : "false"); b.tabIndex = i === cur ? 0 : -1; });
+            var card = $("#md-card");
+            card.innerHTML = '<div class="x-md__top"><h4>' + esc(d.title) + (d.sub ? ' <small class="x-muted" style="font-size:.85rem;font-weight:500">· ' + esc(d.sub) + "</small>" : "") + '</h4><span class="x-tag x-tag--gold">با صدای ' + esc(d.reciter) + "</span></div>" +
+              '<p class="x-md__when">' + esc(d.when) + "</p>" +
+              '<div class="x-md__player"><button class="x-ibtn" type="button" aria-label="پخش ' + esc(d.title) + '">' + ICON.play + '</button><div class="x-md__bar" role="slider" tabindex="0" aria-label="جابه‌جایی در صوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="x-md__time">۰:۰۰ / ' + esc(d.duration) + "</span></div>" +
+              '<div class="x-md__text" id="md-text">' + d.lines.map(function (l) { return '<div class="x-md__line"><p class="x-arabic" lang="ar">' + esc(l.ar) + '</p><p class="fa">' + esc(l.fa) + "</p></div>"; }).join("") + "</div>" +
+              '<div class="x-md__foot"><span>منبع: ' + esc(d.source) + '</span><button class="x-btn x-btn--sm" type="button" id="md-more">نمایش کامل متن</button></div>';
+            var btn = $(".x-ibtn", card), bar = $(".x-md__bar", card), fill = $("i", bar), tm = $(".x-md__time", card);
+            au = new Audio(); au.preload = "none"; au.src = d.audio; var a = au;
+            btn.addEventListener("click", function () { if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () { toast("پخش صوت ممکن نشد."); }); } else a.pause(); });
+            a.addEventListener("play", function () { btn.innerHTML = ICON.pause; });
+            a.addEventListener("pause", function () { btn.innerHTML = ICON.play; });
+            a.addEventListener("timeupdate", function () { var k = a.duration ? a.currentTime / a.duration * 100 : 0; fill.style.width = k + "%"; bar.setAttribute("aria-valuenow", Math.round(k)); tm.textContent = fmt(a.currentTime) + " / " + (a.duration ? fmt(a.duration) : d.duration); });
+            function seek(f) { if (a.duration) a.currentTime = Math.max(0, Math.min(1, f)) * a.duration; }
+            bar.addEventListener("click", function (e) { var r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
+            bar.addEventListener("keydown", function (e) { if (!a.duration) return; if (e.key === "ArrowRight") a.currentTime += 5; if (e.key === "ArrowLeft") a.currentTime -= 5; });
+            var tx = $("#md-text"), more = $("#md-more");
+            if (d.lines.length <= 4) { tx.classList.add("is-open"); more.style.display = "none"; }
+            more.addEventListener("click", function () { var o = tx.classList.toggle("is-open"); more.textContent = o ? "بستن متن" : "نمایش کامل متن"; if (!o) tx.scrollIntoView({ block: "nearest" }); });
+          }
+          function init() {
+            list = D.mahdavi || []; var tabs = $("#md-tabs"); if (!tabs || !list.length) return;
+            tabs.innerHTML = list.map(function (d, i) { return '<button class="x-md__tab" type="button" role="tab" data-i="' + i + '">' + esc(d.title) + (d.sub ? "<small>" + esc(d.sub) + "</small>" : "") + "</button>"; }).join("");
+            tabs.addEventListener("click", function (e) { var b = e.target.closest(".x-md__tab"); if (b) { cur = +b.dataset.i; render(); } });
+            tabs.addEventListener("keydown", function (e) { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; cur = (cur + (e.key === "ArrowLeft" ? 1 : -1) + list.length) % list.length; render(); $$("#md-tabs .x-md__tab")[cur].focus(); });
+            render();
+          }
+          return { init: init };
         })();
 
         /* کارت «دعا، زیارت و ذکر امروز» — مناسبت، سپس ذکر روز هفته */
@@ -3781,9 +3856,10 @@
 
         /* ───── ۱۱. راه‌اندازی ───── */
         startTyper();
-        DataLoader.loadAll(["duas", "occasions", "courses", "teachers", "ahkam-bank", "maraje", "kids"]).then(function (data) {
+        DataLoader.loadAll(["duas", "occasions", "courses", "teachers", "ahkam-bank", "maraje", "kids", "mahdavi"]).then(function (data) {
           D = data;
           try { DailyCard.init(); } catch (e) { console.error(e); }
+          try { MahdaviDuas.init(); } catch (e) { console.error(e); }
           renderHome(); CourseList.init(); Auth.init(); Pricing.init(); Ahkam.init(); Kids.init(); initContact(); try { DirectChat.init(); } catch (e) { console.error(e); }
           route();
           GC.inject();
