@@ -834,12 +834,39 @@
       .nm-dm__log { display: flex; flex-direction: column; gap: 8px; height: 340px; overflow-y: auto; padding: 16px; overscroll-behavior: contain; }
       .nm-dm__empty { margin: auto; text-align: center; color: var(--e-weak); font-size: .9rem; line-height: 1.9; }
       .nm-dm__day { align-self: center; padding: 2px 12px; border-radius: 999px; background: var(--e-sunken); color: var(--e-weak); font-size: .75rem; }
-      .nm-b { max-width: min(80%, 520px); padding: 9px 14px 6px; border-radius: 18px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; animation: x-pop .3s var(--x-ease) both; }
-      .nm-b small { display: block; margin-top: 2px; font-size: .7rem; opacity: .7; text-align: left; direction: ltr; }
+      .nm-b { position: relative; max-width: min(80%, 520px); padding: 9px 14px 6px; border-radius: 18px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .nm-b--new { animation: nm-in .42s cubic-bezier(.2,.9,.25,1.15) both; }
+      .nm-b--me.nm-b--new { transform-origin: left bottom; }
+      .nm-b--them.nm-b--new { transform-origin: right bottom; }
+      @keyframes nm-in { from { opacity: 0; transform: translateY(14px) scale(.86); } }
+      .nm-b--pending { opacity: .75; }
+      .nm-b--ghost { visibility: hidden; }
+      .nm-b--out { animation: nm-out .32s ease both; }
+      @keyframes nm-out { to { opacity: 0; transform: scale(.8); } }
+      .nm-fly { position: fixed; z-index: 9999; margin: 0; pointer-events: none; max-width: none; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+      .nm-b__ed { opacity: .8; margin-inline-start: 4px; }
+      .nm-b__t { margin-inline-end: auto; }
+      .nm-b__act { display: inline-flex; gap: 4px; direction: rtl; max-width: 0; overflow: hidden; opacity: 0; transition: opacity .15s, max-width .2s; }
+      .nm-b:hover .nm-b__act, .nm-b:focus-within .nm-b__act { max-width: 120px; opacity: 1; }
+      @media (hover: none) { .nm-b__act { max-width: 120px; opacity: 1; } }
+      .nm-b__act button { width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 1px solid var(--e-border); border-radius: 50%; background: var(--e-bg); color: var(--e-strong); cursor: pointer; }
+      .nm-b__act button:hover { border-color: var(--e-brand); color: var(--e-brand); }
+      .nm-b--me .nm-b__act button { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); color: #fff; }
+      .nm-b__act button.is-sure { width: auto; padding: 0 10px; border-radius: 999px; background: #e11d48; border-color: #e11d48; color: #fff; font-size: .75rem; font-weight: 700; }
+      .nm-b--edit { outline: 2px dashed #d4af37; outline-offset: 2px; }
+      .nm-dm__editbar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--e-border); background: var(--e-sunken); font-size: .82rem; color: var(--e-weak); }
+      .nm-dm__editbar[hidden] { display: none; }
+      .nm-dm__editbar b { color: var(--e-brand); }
+      .nm-dm__editbar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nm-dm__editbar button { border: 0; background: none; color: inherit; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 2px 6px; }
+      @media (prefers-reduced-motion: reduce) { .nm-b--new, .nm-b--out { animation: none; } }
+      .nm-b small { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: .7rem; text-align: left; direction: ltr; }
+      .nm-b small .nm-b__t { opacity: .7; }
       .nm-b--me { align-self: flex-start; background: var(--e-brand); color: #fff; border-start-start-radius: 6px; }
       .nm-b--them { align-self: flex-end; background: color-mix(in srgb, var(--e-strong) 7%, var(--e-bg)); border: 1px solid var(--e-border); color: var(--e-strong); border-start-end-radius: 6px; }
       .nm-dm__form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--e-border); }
-      textarea.x-input.nm-dm__input { flex: 1; min-height: 48px; height: 48px; max-height: 140px; padding: 12px 16px; resize: none; line-height: 1.6; }
+      textarea.x-input.nm-dm__input { flex: 1; min-height: 48px; height: 48px; max-height: 140px; padding: 12px 16px; resize: none; line-height: 1.6; overflow-y: hidden; scrollbar-width: none; }
+      textarea.x-input.nm-dm__input::-webkit-scrollbar { display: none; }
       .nm-dm__send { width: 48px; min-width: 48px; padding: 0; flex: none; }
       .nm-dm__lock { position: absolute; inset: 71px 0 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--e-strong); background: color-mix(in srgb, var(--e-bg) 72%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
       .nm-dm__lock[hidden] { display: none; }
@@ -862,6 +889,28 @@
       .nm-inbox__pane { display: flex; flex-direction: column; min-width: 0; }
       .nm-inbox__pane .nm-dm__log { flex: 1; height: auto; min-height: 300px; max-height: 460px; }
       .nm-inbox__none { padding: 24px; text-align: center; color: var(--e-weak); font-size: .9rem; }
+      #m-auth [hidden], #m-profile [hidden], #adm-full[hidden], #adm-rr[hidden] { display: none !important; }
+      .x-linkbtn { border: 0; background: none; padding: 0; color: var(--x-accent, var(--e-brand)); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; justify-self: start; }
+      .x-linkbtn:hover { text-decoration: underline; }
+      .x-okmsg { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, #10b981 14%, transparent); color: var(--e-strong); line-height: 1.9; font-size: .9rem; }
+      .nm-rr { margin-bottom: 16px; }
+      .nm-rr ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+      .nm-rr li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--e-border); border-radius: 14px; }
+      .nm-rr li > div { flex: 1; min-width: 180px; }
+      .nm-rr li b { display: block; color: var(--e-strong); }
+      .nm-rr li small { color: var(--e-weak); }
+      .nm-rr__pw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 10px; border-radius: 12px; background: var(--e-sunken); }
+      .nm-rr__pw code { font-size: 1.05rem; letter-spacing: .06em; direction: ltr; }
+      .nm-gc { margin-top: 16px; }
+      .nm-gc[hidden] { display: none; }
+      .nm-gc__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+      .nm-gc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+      .nm-gc__bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+      .nm-gc__bars li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: .86rem; }
+      .nm-gc__bars li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nm-gc__bars li i { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--e-sunken); overflow: hidden; }
+      .nm-gc__bars li i::after { content: ""; display: block; height: 100%; width: var(--w, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--e-brand), #d4af37); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+      .nm-gc__msg { padding: 24px; text-align: center; color: var(--e-weak); }
       .x-navbadge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-inline-start: 6px; padding: 0 5px; border-radius: 999px; background: #e11d48; color: #fff; font-size: .7rem; font-weight: 700; vertical-align: middle; }
       @media (max-width: 680px) { .nm-inbox__body { grid-template-columns: 1fr; } .nm-inbox__list { border-inline-end: 0; border-bottom: 1px solid var(--e-border); max-height: 200px; } }
       .nm-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
@@ -2030,7 +2079,7 @@
           <div class="x-card x-pagehead">
             <p class="x-head__eyebrow">پنل مدیریت</p>
             <h1>خوش آمدید <span>امیرحسین میری</span> — مدیر سایت</h1>
-            <p class="x-demo">آمار این مرورگر — آمار واقعی همه‌ی بازدیدکنندگان در داشبورد GoatCounter</p>
+            <p class="x-demo">کارت‌های پایین آمار همین مرورگر است؛ آمار همه‌ی بازدیدکنندگان در «مشاهده آمار کامل»</p>
             <div class="x-row" style="justify-content: center"><span id="adm-gc"></span><button class="x-btn x-btn--sm" type="button" id="admin-logout">خروج از حساب</button></div>
           </div>
           <section class="x-card nm-inbox" id="adm-chat" aria-labelledby="adm-chat-h">
@@ -2040,6 +2089,7 @@
               <div class="nm-inbox__pane">
                 <div class="nm-dm__head nm-inbox__who" id="adm-who"></div>
                 <div class="nm-dm__log" id="adm-log" aria-live="polite"></div>
+                <div class="nm-dm__editbar" id="adm-editbar" hidden><b>ویرایش پیام</b><span id="adm-edit-t"></span><button type="button" id="adm-edit-x" aria-label="لغو ویرایش">×</button></div>
                 <form class="nm-dm__form" id="adm-form" autocomplete="off">
                   <label class="x-sr" for="adm-input">پاسخ</label>
                   <textarea class="x-input nm-dm__input" id="adm-input" rows="1" maxlength="2000" placeholder="پاسخ بنویس…" disabled></textarea>
@@ -2047,6 +2097,15 @@
                 </form>
               </div>
             </div>
+          </section>
+          <section class="x-card nm-rr" id="adm-rr" aria-labelledby="adm-rr-h" hidden>
+            <header class="nm-inbox__head" style="padding:0;border:0"><h2 id="adm-rr-h">درخواست‌های فراموشی رمز</h2><span class="x-tag" id="adm-rr-count"></span></header>
+            <ul id="adm-rr-list"></ul>
+          </section>
+          <section class="x-card nm-gc" id="adm-full" aria-labelledby="adm-full-h" hidden>
+            <div class="nm-gc__head"><h2 id="adm-full-h">آمار کامل همه‌ی بازدیدکنندگان</h2>
+              <div class="x-row" role="tablist" aria-label="بازه" id="gc-range"><button class="x-chip is-active" type="button" data-days="7">۷ روز</button><button class="x-chip" type="button" data-days="30">۳۰ روز</button><button class="x-chip" type="button" data-days="90">۹۰ روز</button></div></div>
+            <div id="gc-body"><p class="nm-gc__msg">در حال دریافت آمار…</p></div>
           </section>
           <div id="adm-body"></div>
         </section>
@@ -2108,12 +2167,16 @@
           <button class="x-chip" type="button" role="tab" aria-selected="false" data-auth-tab="register">ثبت‌نام</button>
         </div>
         <form class="x-form" id="auth-form" novalidate>
-          <p class="x-demo">نسخه‌ی نمایشی: اطلاعات فقط در حافظه‌ی همین صفحه می‌ماند و به جایی ارسال نمی‌شود.</p>
+          <p class="x-small x-muted" data-forgot hidden>ایمیل یا شماره‌ی موبایلی را که با آن ثبت‌نام کرده‌اید بنویسید. مدیر سایت پس از بررسی، یک رمز موقت به همان ایمیل یا شماره می‌فرستد.</p>
           <label data-reg hidden>نام<input class="x-input" name="name" autocomplete="name" /></label>
-          <label>ایمیل<input class="x-input" name="email" type="email" autocomplete="email" dir="ltr" /></label>
-          <label>رمز عبور<input class="x-input" name="password" type="password" autocomplete="current-password" dir="ltr" /></label>
+          <label><span id="auth-id-l">ایمیل یا شماره‌ی موبایل</span><input class="x-input" name="email" type="text" inputmode="email" autocomplete="username" dir="ltr" placeholder="name@mail.com یا ۰۹۱۲…" /></label>
+          <label data-pass>رمز عبور<input class="x-input" name="password" type="password" autocomplete="current-password" dir="ltr" /></label>
+          <label data-forgot hidden>توضیح (اختیاری)<input class="x-input" name="note" maxlength="300" placeholder="مثلاً بهترین زمان تماس" /></label>
+          <button class="x-linkbtn" type="button" id="auth-forgot" data-login-only>رمز عبور را فراموش کرده‌اید؟</button>
           <p class="x-err" id="auth-err" role="alert"></p>
+          <div class="x-okmsg" id="auth-ok" hidden></div>
           <button class="x-btn x-btn--primary" type="submit" id="auth-submit">ورود</button>
+          <button class="x-linkbtn" type="button" id="auth-back" data-forgot hidden>بازگشت به ورود</button>
         </form>
       </div>
     </div>
@@ -2124,7 +2187,14 @@
         <button class="x-ibtn x-modal__x" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <h3 id="profile-title">پروفایل من</h3>
         <div id="profile-body"></div>
-        <div class="x-row"><button class="x-btn x-btn--sm" type="button" id="logout-btn">خروج از حساب</button></div>
+        <form class="x-form" id="pw-form" hidden novalidate style="margin-top:16px">
+          <h4 style="font-weight:900">تغییر رمز عبور</h4>
+          <label>رمز جدید<input class="x-input" name="p1" type="password" autocomplete="new-password" dir="ltr" /></label>
+          <label>تکرار رمز جدید<input class="x-input" name="p2" type="password" autocomplete="new-password" dir="ltr" /></label>
+          <p class="x-err" id="pw-err" role="alert"></p>
+          <button class="x-btn x-btn--sm x-btn--primary" type="submit">ذخیره‌ی رمز جدید</button>
+        </form>
+        <div class="x-row"><button class="x-btn x-btn--sm" type="button" id="pw-toggle" hidden>تغییر رمز عبور</button><button class="x-btn x-btn--sm" type="button" id="logout-btn">خروج از حساب</button></div>
       </div>
     </div>
 
@@ -2482,6 +2552,27 @@
           return { email: EMAIL, name: NAME, is: function () { return !!read(); }, save: save, clear: clear, check: check };
         })();
 
+        /* ───── شناسه‌ی ورود: ایمیل یا شماره‌ی موبایل ─────
+           حساب‌های شماره‌ای با نشانی داخلی 09xxxxxxxxx@tel.najm.app ساخته می‌شوند (به این نشانی ایمیلی فرستاده نمی‌شود) */
+        var Ident = (function () {
+          var DOM = "@tel.najm.app";
+          function latin(v) { return String(v || "").replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); }).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); }
+          function phone(v) {
+            v = latin(v).replace(/[\s\-()]/g, "");
+            if (/^\+98/.test(v)) v = "0" + v.slice(3); else if (/^0098/.test(v)) v = "0" + v.slice(4); else if (/^98\d{10}$/.test(v)) v = "0" + v.slice(2); else if (/^9\d{9}$/.test(v)) v = "0" + v;
+            return /^09\d{9}$/.test(v) ? v : "";
+          }
+          function parse(v) {
+            var raw = latin(v).trim().toLowerCase();
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return { kind: raw.slice(-DOM.length) === DOM ? "phone" : "email", email: raw, phone: raw.slice(-DOM.length) === DOM ? raw.slice(0, -DOM.length) : "" };
+            var p = phone(raw); return p ? { kind: "phone", email: p + DOM, phone: p } : null;
+          }
+          function isPhone(email) { return String(email || "").slice(-DOM.length) === DOM; }
+          function label(email) { return isPhone(email) ? String(email).slice(0, -DOM.length) : String(email || ""); }
+          function faDigits(v) { return String(v).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+          return { parse: parse, isPhone: isPhone, label: label, fa: faDigits };
+        })();
+
         /* ───── ۳ب۲. Supabase: حساب کاربری و پیام‌ها (REST، بدون کتابخانه) ───── */
         var SB = (function () {
           var c = (window.SITE_CONFIG && SITE_CONFIG.supabase) || {}, KEY = "najm-sb", mem = null;
@@ -2517,6 +2608,10 @@
             signUp: function (email, pass, name) { return req("/auth/v1/signup", { method: "POST", body: { email: email, password: pass, data: { name: name } } }).then(function (j) { var s = keep(j); if (!s) throw new Error("confirm"); return s; }); },
             signIn: function (email, pass) { return req("/auth/v1/token?grant_type=password", { method: "POST", body: { email: email, password: pass } }).then(keep); },
             signOut: function () { var s = get(); put(null); if (s) req("/auth/v1/logout", { method: "POST" }, s.at).catch(function () {}); },
+            setPassword: function (pass) { return token().then(function (t) { return req("/auth/v1/user", { method: "PUT", body: { password: pass } }, t); }); },
+            rpc: function (fn, args) { return rest("/rpc/" + fn, { method: "POST", body: args || {} }); },
+            /* بدون ورود (کلید عمومی؛ محدود به RLS) */
+            pub: function (path, opts) { return req("/rest/v1" + path, opts); },
             rest: rest
           };
         })();
@@ -2811,7 +2906,8 @@
               card("دستگاه", '<div class="x-adm-dev" role="img" aria-label="موبایل ' + fa(pm) + ' درصد، دسکتاپ ' + fa(pd) + ' درصد"><i style="width:0" data-w="' + pm + '"></i><i style="width:0" data-w="' + pd + '"></i></div><ul class="x-adm-list"><li><span>موبایل</span><b>' + fa(dev.m) + " (" + fa(pm) + "٪)</b></li><li><span>دسکتاپ</span><b>" + fa(dev.d) + " (" + fa(pd) + "٪)</b></li></ul>", true) +
               "</div>" +
               '<article class="x-card x-adm-chart" id="adm-chart"><h3>بازدید ۱۴ روز اخیر</h3>' + chart(days, per) + "</article>";
-            $("#adm-gc").innerHTML = GC.url ? '<a class="x-btn x-btn--sm x-btn--primary" href="' + GC.url + '" target="_blank" rel="noopener">مشاهده آمار کامل</a>' : "";
+            if (GC.code && !$("#adm-gc-btn")) $("#adm-gc").innerHTML = '<button class="x-btn x-btn--sm x-btn--primary" type="button" id="adm-gc-btn" aria-controls="adm-full" aria-expanded="false">مشاهده آمار کامل</button>';
+            AdminExtra.resets();
             requestAnimationFrame(function () {
               requestAnimationFrame(function () {
                 var c = $("#adm-chart"); if (c) c.classList.add("is-drawn");
@@ -2820,6 +2916,111 @@
             });
           }
           return { render: render };
+        })();
+
+        /* پنل مدیر: درخواست‌های فراموشی رمز + آمار کامل GoatCounter (داخل همین صفحه، با توکن فقط‌خواندنی که فقط مدیر از Supabase می‌خواند) */
+        var AdminExtra = (function () {
+          var gcTok = null, days = 7, busy = false;
+          function rnd() { var c = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789", o = "", a = new Uint32Array(10); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 1e9; }); for (var i = 0; i < 10; i++) o += c[a[i] % c.length]; return o; }
+          function ago(ts) { try { return new Date(ts).toLocaleString("fa-IR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+          function resets() {
+            var box = $("#adm-rr"); if (!box || !SB.on || !Owner.is()) return;
+            SB.rest("/reset_requests?status=eq.open&order=created_at.desc&select=id,ident,kind,note,created_at").then(function (rows) {
+              rows = rows || []; box.hidden = !rows.length;
+              $("#adm-rr-count").textContent = rows.length ? fa(rows.length) + " درخواست" : "";
+              $("#adm-rr-list").innerHTML = rows.map(function (r) {
+                var ph = Ident.isPhone(r.ident), lab = ph ? Ident.fa(Ident.label(r.ident)) : r.ident;
+                return '<li data-rr="' + r.id + '" data-ident="' + esc(r.ident) + '"><div><b dir="ltr">' + esc(lab) + "</b><small>" + (ph ? "حساب با شماره‌ی موبایل" : "حساب با ایمیل") + " · " + esc(ago(r.created_at)) + (r.note ? " · " + esc(r.note) : "") + '</small></div><button class="x-btn x-btn--sm x-btn--primary" type="button" data-rr-set>ساخت رمز موقت</button><button class="x-btn x-btn--sm" type="button" data-rr-del>حذف درخواست</button></li>';
+              }).join("");
+            }, function () { box.hidden = true; });
+          }
+          function onRR(e) {
+            var li = e.target.closest("[data-rr]"); if (!li) return;
+            var ident = li.dataset.ident, ph = Ident.isPhone(ident);
+            if (e.target.closest("[data-rr-del]")) { SB.rest("/reset_requests?id=eq." + li.dataset.rr, { method: "DELETE", headers: { Prefer: "return=minimal" } }).then(resets, function () { toast("حذف نشد."); }); return; }
+            if (e.target.closest("[data-rr-copy]")) { var v = li.querySelector("code").textContent; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { toast("رمز کپی شد."); }, function () { toast("رمز: " + v); }); return; }
+            var b = e.target.closest("[data-rr-set]"); if (!b) return;
+            var pw = rnd(); b.disabled = true;
+            SB.rpc("admin_set_password", { p_email: ident, p_pass: pw }).then(function () {
+              var msg = "سلام، رمز موقت حساب شما در نجم: " + pw + " — پس از ورود، از «پروفایل من» رمز تازه بگذارید.";
+              var to = ph ? Ident.label(ident) : ident;
+              li.innerHTML = '<div><b dir="ltr">' + esc(ph ? Ident.fa(to) : to) + '</b><small>رمز موقت ساخته شد؛ آن را برای کاربر بفرستید.</small></div><div class="nm-rr__pw"><code>' + esc(pw) + '</code><button class="x-btn x-btn--sm" type="button" data-rr-copy>کپی رمز</button>' +
+                (ph ? '<a class="x-btn x-btn--sm x-btn--primary" href="sms:' + esc(to) + "?body=" + encodeURIComponent(msg) + '">ارسال پیامک</a><a class="x-btn x-btn--sm" href="tel:' + esc(to) + '">تماس</a>' : '<a class="x-btn x-btn--sm x-btn--primary" href="mailto:' + esc(to) + "?subject=" + encodeURIComponent("رمز موقت نجم") + "&body=" + encodeURIComponent(msg) + '">ارسال ایمیل</a>') + "</div>";
+            }, function (x) {
+              b.disabled = false;
+              toast(/not-found/.test(String(x.message)) ? "حسابی با این " + (ph ? "شماره" : "ایمیل") + " پیدا نشد." : /protected/.test(String(x.message)) ? "رمز حساب مدیر از اینجا عوض نمی‌شود." : "ساخت رمز انجام نشد.");
+            });
+          }
+          /* ── آمار کامل ── */
+          function api(path) {
+            return fetch("https://" + GC.code + ".goatcounter.com/api/v0" + path, { headers: { Authorization: "Bearer " + gcTok, "Content-Type": "application/json" } }).then(function (r) { if (!r.ok) { var er = new Error(r.status); er.status = r.status; throw er; } return r.json(); });
+          }
+          function ymd(d) { return d.toISOString().slice(0, 10); }
+          function bars(list, nameOf) {
+            list = (list || []).slice(0, 8); if (!list.length) return '<p class="x-muted x-small">هنوز داده‌ای نیست.</p>';
+            var max = Math.max.apply(null, list.map(function (x) { return x.count || 0; })) || 1;
+            return '<ul class="nm-gc__bars">' + list.map(function (x) { return '<li><span>' + esc(nameOf(x)) + "</span><b>" + fa(x.count || 0) + '</b><i style="--w:0%" data-w="' + Math.round(((x.count || 0) / max) * 100) + '%"></i></li>'; }).join("") + "</ul>";
+          }
+          function chartDays(stats) {
+            var W = 700, H = 200, L = 34, R = 12, T = 16, B = 30, n = stats.length; if (n < 2) return "";
+            var vals = stats.map(function (d) { return d.daily || 0; }), max = Math.max(1, Math.max.apply(null, vals));
+            var X = function (i) { return L + (i * (W - L - R)) / (n - 1); }, Y = function (v) { return T + (H - T - B) * (1 - v / max); };
+            var line = "M" + vals.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" L");
+            var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="بازدید روزانه">';
+            [0, 0.5, 1].forEach(function (f) { var y = Y(max * f).toFixed(1); s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (+y + 4) + '" text-anchor="end">' + fa(Math.round(max * f)) + "</text>"; });
+            s += '<path class="area" d="' + line + " L" + X(n - 1).toFixed(1) + "," + Y(0) + " L" + X(0).toFixed(1) + "," + Y(0) + ' Z"/><path class="line" pathLength="1" d="' + line + '"/>';
+            var step = Math.max(1, Math.ceil(n / 8));
+            stats.forEach(function (d, i) { if (i % step === 0 || i === n - 1) { var p = String(d.day).split("-"), lab; try { lab = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("fa-IR", { day: "numeric", month: "short" }); } catch (e) { lab = d.day; } s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + lab + "</text>"; } });
+            return s + "</svg>";
+          }
+          var PN = { "/home": "صفحه‌ی اصلی", "/courses": "دوره‌ها", "/course": "صفحه‌ی دوره", "/ahkam": "احکام", "/kids": "کودکان", "/about": "درباره‌ی ما", "/contact": "تماس", "/privacy": "حریم خصوصی", "/": "صفحه‌ی اصلی" };
+          function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+          function load() {
+            if (busy) return; busy = true;
+            var body = $("#gc-body"); body.innerHTML = '<p class="nm-gc__msg">در حال دریافت آمار…</p>';
+            var tok = gcTok ? Promise.resolve(gcTok) : SB.rest("/admin_config?key=eq.goatcounter_token&select=value").then(function (r) { gcTok = r && r[0] && r[0].value; if (!gcTok) throw new Error("no-token"); return gcTok; });
+            var end = new Date(), start = new Date(); start.setDate(start.getDate() - (days - 1));
+            var q = "?start=" + ymd(start) + "&end=" + ymd(end) + "&limit=10";
+            var out = {};
+            tok.then(function () { return Promise.all([api("/stats/total" + q), api("/stats/hits" + q)]); })
+              .then(function (r) { out.total = r[0]; out.hits = r[1]; return wait(1100).then(function () { return Promise.all([api("/stats/browsers" + q), api("/stats/systems" + q), api("/stats/locations" + q)]); }); })
+              .then(function (r) { out.br = r[0]; out.sys = r[1]; out.loc = r[2]; return wait(1100).then(function () { return Promise.all([api("/stats/sizes" + q), api("/stats/toprefs" + q)]); }); })
+              .then(function (r) {
+                out.size = r[0]; out.ref = r[1]; busy = false;
+                var T = out.total || {}, st = T.stats || [];
+                var SZ = { phone: "موبایل", tablet: "تبلت", desktop: "دسکتاپ", desktophd: "دسکتاپ بزرگ", larger: "دسکتاپ بزرگ", unknown: "نامشخص" };
+                body.innerHTML = '<div class="x-adm-grid">' +
+                  '<article class="x-card x-adm-card"><h3>کل بازدیدها</h3><p class="x-adm-fig">' + fa(T.total || 0) + '</p><p class="x-small x-muted">' + fa(days) + " روز اخیر، همه‌ی بازدیدکنندگان</p></article>" +
+                  '<article class="x-card x-adm-card"><h3>میانگین روزانه</h3><p class="x-adm-fig">' + fa(Math.round((T.total || 0) / days)) + "</p></article>" +
+                  "</div>" +
+                  '<article class="x-card x-adm-chart is-drawn" style="margin-top:14px"><h3>بازدید روزانه</h3>' + chartDays(st) + "</article>" +
+                  '<div class="nm-gc__grid">' +
+                  '<article class="x-card x-adm-card"><h3>صفحه‌ها</h3>' + bars((out.hits || {}).hits, function (x) { return PN[x.path] || x.title || x.path; }) + "</article>" +
+                  '<article class="x-card x-adm-card"><h3>کشورها</h3>' + bars((out.loc || {}).stats, function (x) { return x.name || x.id || "نامشخص"; }) + "</article>" +
+                  '<article class="x-card x-adm-card"><h3>اندازه‌ی صفحه</h3>' + bars((out.size || {}).stats, function (x) { return SZ[String(x.id || x.name).toLowerCase()] || x.name || x.id; }) + "</article>" +
+                  '<article class="x-card x-adm-card"><h3>مرورگر</h3>' + bars((out.br || {}).stats, function (x) { return x.name || x.id; }) + "</article>" +
+                  '<article class="x-card x-adm-card"><h3>سیستم‌عامل</h3>' + bars((out.sys || {}).stats, function (x) { return x.name || x.id; }) + "</article>" +
+                  '<article class="x-card x-adm-card"><h3>از کجا آمده‌اند</h3>' + bars((out.ref || {}).stats, function (x) { return x.name || x.id || "مستقیم"; }) + "</article>" +
+                  "</div>";
+                requestAnimationFrame(function () { requestAnimationFrame(function () { $$("#gc-body .nm-gc__bars i").forEach(function (b) { b.style.setProperty("--w", b.getAttribute("data-w")); }); }); });
+              })
+              .catch(function (e) {
+                busy = false;
+                body.innerHTML = '<p class="nm-gc__msg">' + (e.message === "no-token" ? "کلید خواندن آمار هنوز تنظیم نشده است." : e.status === 401 || e.status === 403 ? "کلید آمار پذیرفته نشد؛ باید دوباره ساخته شود." : e.status === 429 ? "درخواست زیاد بود؛ چند ثانیه بعد دوباره بزنید." : "دریافت آمار انجام نشد؛ اتصال اینترنت را بررسی کنید.") + "</p>";
+              });
+          }
+          function toggle() {
+            var sec = $("#adm-full"), btn = $("#adm-gc-btn"), open = sec.hidden;
+            sec.hidden = !open; if (btn) { btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "بستن آمار کامل" : "مشاهده آمار کامل"; }
+            if (open) { load(); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          }
+          document.addEventListener("click", function (e) {
+            if (e.target.closest("#adm-gc-btn")) { toggle(); return; }
+            var c = e.target.closest("#gc-range [data-days]");
+            if (c) { days = +c.dataset.days; $$("#gc-range [data-days]").forEach(function (x) { x.classList.toggle("is-active", x === c); }); load(); return; }
+            if (e.target.closest("#adm-rr-list")) onRR(e);
+          });
+          return { resets: resets };
         })();
         var currentView = null, firstRoute = true, hooks = {}, navToken = 0;
         function parseHash() {
@@ -3152,8 +3353,12 @@
             mode = m;
             $$("[data-auth-tab]").forEach(function (b) { var on = b.dataset.authTab === m; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
             $$("[data-reg]").forEach(function (el) { el.hidden = m !== "register"; });
-            $("#auth-title").textContent = m === "login" ? "ورود به نجم" : "ساخت حساب در نجم";
-            $("#auth-submit").textContent = m === "login" ? "ورود" : "ثبت‌نام";
+            $$("[data-forgot]").forEach(function (el) { el.hidden = m !== "forgot"; });
+            $$("[data-pass], [data-login-only]").forEach(function (el) { el.hidden = m === "forgot" || (el.hasAttribute("data-login-only") && m !== "login"); });
+            $("#m-auth [role=tablist]").hidden = m === "forgot";
+            $("#auth-title").textContent = m === "login" ? "ورود به نجم" : m === "forgot" ? "بازیابی رمز عبور" : "ساخت حساب در نجم";
+            $("#auth-submit").textContent = m === "login" ? "ورود" : m === "forgot" ? "ارسال درخواست" : "ثبت‌نام";
+            $("#auth-submit").hidden = false; $("#auth-ok").hidden = true;
             $("#auth-form [name=password]").setAttribute("autocomplete", m === "login" ? "current-password" : "new-password");
             $("#auth-err").textContent = "";
           }
@@ -3181,12 +3386,25 @@
           }
           function init() {
             $$("[data-auth-tab]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.authTab); }); });
+            $("#auth-forgot").addEventListener("click", function () { setMode("forgot"); var i = $("#auth-form [name=email]"); if (i) i.focus(); });
+            $("#auth-back").addEventListener("click", function () { setMode("login"); });
             $("#auth-form").addEventListener("submit", function (e) {
               e.preventDefault();
-              var form = e.target, fd = new FormData(form), name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim().toLowerCase(), pass = String(fd.get("password") || "");
-              var err = $("#auth-err");
+              var form = e.target, fd = new FormData(form), name = String(fd.get("name") || "").trim(), pass = String(fd.get("password") || "");
+              var err = $("#auth-err"), id = Ident.parse(fd.get("email")), email = id ? id.email : "";
               if (mode === "register" && name.length < 2) { err.textContent = "لطفاً نام خود را وارد کنید."; return; }
-              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "ایمیل معتبر نیست."; return; }
+              if (!id) { err.textContent = "ایمیل یا شماره‌ی موبایل معتبر نیست (مثلاً ۰۹۱۲۱۲۳۴۵۶۷)."; return; }
+              if (mode === "forgot") {
+                if (email === Owner.email || !SB.on) { err.textContent = "این درخواست برای حساب مدیر پذیرفته نمی‌شود."; return; }
+                var fb = $("#auth-submit"); fb.disabled = true; err.textContent = "";
+                var note = String(fd.get("note") || "").trim().slice(0, 300);
+                SB.pub("/reset_requests", { method: "POST", headers: { Prefer: "return=minimal" }, body: { ident: email, kind: id.kind, note: note || null } }).catch(function (x) { if (x.status !== 409 && x.code !== "23505") throw x; }).then(function () {
+                  fb.disabled = false; fb.hidden = true;
+                  var ok = $("#auth-ok"); ok.hidden = false;
+                  ok.textContent = id.kind === "phone" ? "درخواستت ثبت شد. مدیر سایت با شماره‌ی " + Ident.fa(id.phone) + " تماس می‌گیرد یا پیامک می‌دهد و یک رمز موقت می‌فرستد. بعد از ورود، از «پروفایل من» رمز تازه بگذار." : "درخواستت ثبت شد. مدیر سایت پس از بررسی، یک رمز موقت به " + email + " می‌فرستد. بعد از ورود، از «پروفایل من» رمز تازه بگذار.";
+                }, function (x) { fb.disabled = false; err.textContent = !x.status ? "اتصال به سرور برقرار نشد؛ اینترنت را بررسی کنید." : "ثبت درخواست انجام نشد؛ کمی بعد دوباره تلاش کنید."; });
+                return;
+              }
               /* مدیر سایت: رمز فقط با مقایسه‌ی هش SHA-256 بررسی می‌شود */
               if (email === Owner.email) {
                 if (mode === "register") { err.textContent = "این ایمیل متعلق به مدیر سایت است؛ از برگه‌ی ورود استفاده کنید."; return; }
@@ -3209,13 +3427,14 @@
                 var p = mode === "register" ? SB.signUp(email, pass, name) : SB.signIn(email, pass);
                 p.then(function (s) {
                   btn.disabled = false;
-                  S.user = { name: s.name || name || email.split("@")[0], email: s.email };
+                  S.user = { name: s.name || name || Ident.label(email).split("@")[0], email: s.email };
                   done(form); toast("خوش آمدید، " + S.user.name + "!");
                 }, function (e) {
                   btn.disabled = false;
                   var m = String(e.message || "") + " " + (e.code || "");
-                  err.textContent = /already|exists/i.test(m) ? "این ایمیل قبلاً ثبت شده است؛ وارد شوید." :
-                    /invalid|credentials/i.test(m) ? "ایمیل یا رمز عبور درست نیست." :
+                  var w = id.kind === "phone" ? "شماره" : "ایمیل";
+                  err.textContent = /already|exists/i.test(m) ? "این " + w + " قبلاً ثبت شده است؛ وارد شوید." :
+                    /invalid|credentials/i.test(m) ? w + " یا رمز عبور درست نیست." :
                     /weak|password/i.test(m) ? "رمز عبور ضعیف است؛ رمز طولانی‌تری بنویسید." :
                     e.status === 429 ? "تلاش زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید." :
                     !e.status ? "اتصال به سرور برقرار نشد؛ اینترنت را بررسی کنید." : "خطا در ورود؛ دوباره تلاش کنید.";
@@ -3236,12 +3455,24 @@
             });
             $("#auth-btn").addEventListener("click", function () { if (S.user) Profile.open(); else open(); });
             $("#logout-btn").addEventListener("click", logout);
+            $("#pw-toggle").addEventListener("click", function () { var f = $("#pw-form"); f.hidden = !f.hidden; if (!f.hidden) f.querySelector("input").focus(); });
+            $("#pw-form").addEventListener("submit", function (e) {
+              e.preventDefault();
+              var f = e.target, a = f.p1.value, b = f.p2.value, er = $("#pw-err");
+              if (a.length < 8) { er.textContent = "رمز تازه دست‌کم ۸ نویسه باشد."; return; }
+              if (a !== b) { er.textContent = "دو رمز یکسان نیستند."; return; }
+              var bt = f.querySelector("button"); bt.disabled = true; er.textContent = "";
+              SB.setPassword(a).then(function () { bt.disabled = false; f.reset(); f.hidden = true; toast("رمز عبور تازه ذخیره شد."); }, function (x) {
+                bt.disabled = false;
+                er.textContent = /same|different/i.test(String(x.message)) ? "رمز تازه باید با رمز قبلی فرق داشته باشد." : /weak/i.test(String(x.message)) ? "رمز ضعیف است؛ طولانی‌ترش کنید." : "ذخیره نشد؛ یک بار خارج و دوباره وارد شوید.";
+              });
+            });
             $("#admin-logout").addEventListener("click", logout);
             /* مدیر بدون نشست سرور پیام‌ها را نمی‌بیند؛ یک بار دوباره وارد شود */
             if (Owner.is() && SB.on && !SB.session()) { Owner.clear(); S.user = null; persist(); setTimeout(function () { toast("برای دیدن پیام‌های کاربران یک بار دوباره وارد شوید."); open(null, "login"); }, 800); }
             if (Owner.is()) S.user = { name: Owner.name, email: Owner.email };
             else if (S.user && S.user.email === Owner.email) { S.user = null; persist(); } /* نشست مدیر بدون توکن معتبر پذیرفته نمی‌شود */
-            else if (SB.on) { var ss = SB.session(); S.user = ss && ss.email !== Owner.email ? { name: ss.name || ss.email.split("@")[0], email: ss.email } : null; persist(); }
+            else if (SB.on) { var ss = SB.session(); S.user = ss && ss.email !== Owner.email ? { name: ss.name || Ident.label(ss.email).split("@")[0], email: ss.email } : null; persist(); }
             syncBtn();
           }
           return { init: init, open: open, sync: syncBtn };
@@ -3251,7 +3482,9 @@
         var Profile = {
           open: function () {
             var list = (D.courses || []).filter(function (c) { return S.enrolled.indexOf(c.id) > -1 || S.purchased.indexOf(c.id) > -1 || courseProgress(c).done > 0; });
-            $("#profile-body").innerHTML = '<p class="x-muted">' + esc(S.user.name) + ' · <span dir="ltr">' + esc(S.user.email) + "</span></p>" +
+            var canPw = SB.on && !Owner.is() && !!SB.session();
+            $("#pw-toggle").hidden = !canPw; $("#pw-form").hidden = true; $("#pw-err").textContent = "";
+            $("#profile-body").innerHTML = '<p class="x-muted">' + esc(S.user.name) + ' · <span dir="ltr">' + esc(Ident.isPhone(S.user.email) ? Ident.fa(Ident.label(S.user.email)) : S.user.email) + "</span></p>" +
               (S.subscribed ? '<p style="margin-top:8px"><span class="x-tag x-tag--gold">اشتراک ماهانه فعال (نمایشی)</span></p>' : "") +
               '<h4 style="margin:16px 0 8px;font-weight:900">دوره‌های من</h4>' +
               (list.length ? '<div style="display:grid;gap:12px">' + list.map(function (c) {
@@ -3716,12 +3949,12 @@
           function api(path, opts) { return fetch(cfg.apiUrl.replace(/\/$/, "") + path, Object.assign({ headers: { "Content-Type": "application/json" }, credentials: "include" }, opts || {})).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
           var remote = cfg.provider === "server" && cfg.apiUrl;
           var sb = SB.on;
-          function toMsg(r) { return { id: r.id, from: r.sender, text: r.body, at: Date.parse(r.created_at), read: r.read }; }
+          function toMsg(r) { return { id: r.id, from: r.sender, text: r.body, at: Date.parse(r.created_at), read: r.read, edited: !!r.edited_at }; }
           function group(rows) {
             var m = {}; (rows || []).forEach(function (r) { var t = m[r.thread] || (m[r.thread] = { email: r.thread, name: "", msgs: [] }); if (r.sender === "user" && r.name) t.name = r.name; t.msgs.push(toMsg(r)); });
             return m;
           }
-          var Q = "select=id,thread,sender,name,body,read,created_at&order=created_at.asc&limit=2000";
+          var Q = "select=id,thread,sender,name,body,read,created_at,edited_at&order=created_at.asc&limit=2000";
           if (sb) { remote = false; setInterval(function () { if (!document.hidden && SB.session()) subs.forEach(function (f) { f(); }); }, 4000); }
           addEventListener("storage", function (e) { if (e.key === KEY) subs.forEach(function (f) { f(); }); });
           if (remote) setInterval(function () { if (!document.hidden) subs.forEach(function (f) { f(); }); }, 5000);
@@ -3745,9 +3978,20 @@
               if (sb) return SB.rest("/messages", { method: "POST", headers: { Prefer: "return=minimal" }, body: { thread: email, sender: from, name: name || null, body: text.slice(0, 4000) } });
               var o = readAll(), t = o.threads[email] || (o.threads[email] = { email: email, name: name, msgs: [] });
               if (from === "user" && name) t.name = name;
-              t.msgs.push({ from: from, text: text, at: Date.now(), read: false });
+              t.msgs.push({ id: "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), from: from, text: text, at: Date.now(), read: false });
               if (t.msgs.length > 500) t.msgs = t.msgs.slice(-500);
               writeAll(o); return Promise.resolve(t);
+            },
+            /* فقط مدیر: ویرایش پیام خودش و حذف هر پیام */
+            edit: function (email, id, text) {
+              if (sb) return SB.rpc("admin_edit_message", { p_id: id, p_body: text.slice(0, 4000) });
+              var o = readAll(), t = o.threads[email]; (t ? t.msgs : []).forEach(function (m) { if (m.id === id && m.from === "admin") { m.text = text; m.edited = true; } });
+              writeAll(o); return Promise.resolve();
+            },
+            remove: function (email, id) {
+              if (sb) return SB.rpc("admin_delete_message", { p_id: id });
+              var o = readAll(), t = o.threads[email]; if (t) t.msgs = t.msgs.filter(function (m) { return m.id !== id; });
+              writeAll(o); return Promise.resolve();
             },
             markRead: function (email, reader) {
               if (remote) return api("/threads/" + encodeURIComponent(email) + "/read", { method: "POST", body: JSON.stringify({ reader: reader }) }).catch(function () {});
@@ -3764,26 +4008,71 @@
           function faNum(n) { return String(n).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
           function hm(ts) { var d = new Date(ts); return faNum(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2)); }
           function day(ts) { try { return new Date(ts).toLocaleDateString("fa-IR", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return ""; } }
-          function bubbles(msgs, me) {
-            var out = "", lastDay = "";
+          var IC_ED = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+          var IC_DEL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
+          /* حباب‌ها: تیک «دیده شد» فقط برای پیام‌های مدیر و فقط در پنل مدیر؛ کاربر وضعیت خوانده‌شدن را نمی‌بیند */
+          function bubbles(msgs, me, log) {
+            var out = "", lastDay = "", known = log._known || {}, first = !log._known, next = {}, admin = me === "admin";
             msgs.forEach(function (m) {
               var dd = day(m.at); if (dd !== lastDay) { out += '<p class="nm-dm__day">' + esc(dd) + "</p>"; lastDay = dd; }
-              out += '<div class="nm-b ' + (m.from === me ? "nm-b--me" : "nm-b--them") + '">' + esc(m.text) + "<small>" + hm(m.at) + (m.from === me ? (m.read ? " ✓✓" : " ✓") : "") + "</small></div>";
+              var mine = m.from === me, k = String(m.id != null ? m.id : m.at); next[k] = 1;
+              var anim = !first && !known[k] && !(mine && log._skipMine && log._skipMine-- > 0);
+              var tick = admin && mine ? (m.read ? " ✓✓" : " ✓") : "";
+              var act = admin && m.id != null ? '<span class="nm-b__act">' + (mine ? '<button type="button" data-ed="' + esc(k) + '" aria-label="ویرایش پیام" title="ویرایش">' + IC_ED + "</button>" : "") + '<button type="button" data-del="' + esc(k) + '" aria-label="حذف پیام" title="حذف">' + IC_DEL + "</button></span>" : "";
+              out += '<div class="nm-b ' + (mine ? "nm-b--me" : "nm-b--them") + (anim ? " nm-b--new" : "") + (log._editing === k ? " nm-b--edit" : "") + '" data-k="' + esc(k) + '">' + esc(m.text) + '<small><span class="nm-b__t">' + (m.edited ? '<span class="nm-b__ed">ویرایش‌شده</span> ' : "") + hm(m.at) + tick + "</span>" + act + "</small></div>";
             });
+            (log._pending || []).forEach(function (p) { out += '<div class="nm-b nm-b--me nm-b--pending' + (p.ghost ? " nm-b--ghost" : "") + '" data-p="' + p.id + '">' + esc(p.text) + "<small>" + hm(p.at) + " ⏱</small></div>"; });
+            log._known = next; log._skipMine = 0;
             return out;
           }
           function paint(log, html, empty) {
+            html = html || '<p class="nm-dm__empty">' + empty + "</p>";
+            var sig = html.replace(/ nm-b--new/g, "");
+            if (log._sig === sig) return;
+            log._sig = sig;
             var atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
-            log.innerHTML = html || '<p class="nm-dm__empty">' + empty + "</p>";
+            log.innerHTML = html;
             if (atEnd || !log.dataset.seen) { log.scrollTop = log.scrollHeight; log.dataset.seen = "1"; }
           }
-          function grow(ta) { ta.style.height = "auto"; ta.style.height = Math.min(140, ta.scrollHeight) + "px"; }
+          function grow(ta) { ta.style.height = "auto"; var h = Math.min(140, ta.scrollHeight); ta.style.height = h + "px"; ta.style.overflowY = ta.scrollHeight > 140 ? "auto" : "hidden"; }
           function wireForm(form, ta, onSend) {
             ta.addEventListener("input", function () { grow(ta); });
             ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true })); } });
             form.addEventListener("submit", function (e) {
               e.preventDefault(); var v = ta.value.trim(); if (!v) return;
-              ta.value = ""; grow(ta); onSend(v);
+              var from = ta.getBoundingClientRect();
+              ta.value = ""; grow(ta); onSend(v, from);
+            });
+          }
+          /* پرواز پیام: متن از کادر تایپ بلند می‌شود و سر جای خودش در گفت‌وگو می‌نشیند */
+          var reduceMo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function sendFlow(log, fromRect, text, send, rerender) {
+            var p = { id: "p" + Date.now(), text: text, at: Date.now(), ghost: !reduceMo && !!document.body.animate };
+            (log._pending = log._pending || []).push(p);
+            var emp = log.querySelector(".nm-dm__empty"); if (emp) emp.remove();
+            log.insertAdjacentHTML("beforeend", '<div class="nm-b nm-b--me nm-b--pending' + (p.ghost ? " nm-b--ghost" : " nm-b--new") + '" data-p="' + p.id + '">' + esc(text) + "<small>" + hm(p.at) + " ⏱</small></div>");
+            log._sig = "";
+            log.scrollTop = log.scrollHeight;
+            var el = log.querySelector('[data-p="' + p.id + '"]'), landed = Promise.resolve();
+            if (p.ghost && el) {
+              var to = el.getBoundingClientRect(), fly = el.cloneNode(true);
+              fly.classList.remove("nm-b--ghost"); fly.classList.add("nm-fly");
+              fly.style.width = to.width + "px"; fly.style.left = to.left + "px"; fly.style.top = to.top + "px";
+              document.body.appendChild(fly);
+              var dx = fromRect.left + fromRect.width - to.right - 12, dy = fromRect.top + 6 - to.top;
+              var an = fly.animate([
+                { transform: "translate(" + dx + "px," + dy + "px) scale(.92)", opacity: 0.4, borderRadius: "14px" },
+                { transform: "translate(" + dx * 0.25 + "px," + (dy * 0.3 - 18) + "px) scale(1.04)", opacity: 1, offset: 0.65 },
+                { transform: "none", opacity: 1 }
+              ], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+              landed = new Promise(function (res) { an.onfinish = an.oncancel = function () { p.ghost = false; var g = log.querySelector('[data-p="' + p.id + '"]'); if (g) g.classList.remove("nm-b--ghost"); fly.remove(); log._sig = ""; res(); }; });
+            }
+            send().then(function (r) { return landed.then(function () { return r; }); }, function (x) { return landed.then(function () { throw x; }); }).then(function () {
+              log._pending = (log._pending || []).filter(function (x) { return x !== p; });
+              log._skipMine = (log._skipMine || 0) + 1; log._sig = ""; rerender();
+            }, function () {
+              log._pending = (log._pending || []).filter(function (x) { return x !== p; });
+              log._sig = ""; rerender(); toast("ارسال نشد؛ دوباره تلاش کنید.");
             });
           }
           /* بخش کاربر در «تماس با ما» */
@@ -3797,28 +4086,31 @@
             $("#nm-dm-input").disabled = locked; $("#nm-dm-form button").disabled = locked;
             if (locked) { paint($("#nm-dm-log"), "", "سلام! پیامت مستقیم به مدیر سایت می‌رسد."); return; }
             ChatStore.thread(u.email).then(function (t) {
-              paint($("#nm-dm-log"), bubbles(t.msgs || [], "user"), "سلام " + esc(u.name) + "! پیامت را بنویس؛ مستقیم به مدیر سایت می‌رسد و پاسخش همین‌جا روی حسابت می‌ماند.");
+              paint($("#nm-dm-log"), bubbles(t.msgs || [], "user", $("#nm-dm-log")), "سلام " + esc(u.name) + "! پیامت را بنویس؛ مستقیم به مدیر سایت می‌رسد و پاسخش همین‌جا روی حسابت می‌ماند.");
               if (isVisible($("#nm-dm"))) ChatStore.markRead(u.email, "user");
             });
           }
           function isVisible(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !el.closest("[hidden]"); }
           /* بخش مدیر */
+          var editing = null, lastList = [];
+          function who(t) { return t.name || (Ident.isPhone(t.email) ? Ident.fa(Ident.label(t.email)) : t.email); }
           function adminView() {
             if (!Owner.is() || !$("#adm-threads")) return;
             ChatStore.threads().then(function (list) {
+              lastList = list || [];
               list = (list || []).filter(function (t) { return t.msgs && t.msgs.length; }).sort(function (a, b) { return b.msgs[b.msgs.length - 1].at - a.msgs[a.msgs.length - 1].at; });
               var unreadAll = 0;
               $("#adm-threads").innerHTML = list.length ? list.map(function (t) {
                 var last = t.msgs[t.msgs.length - 1], n = t.msgs.filter(function (m) { return m.from === "user" && !m.read; }).length; unreadAll += n;
-                return '<li><button class="nm-th" type="button" role="option" aria-selected="' + (t.email === current) + '" data-th="' + esc(t.email) + '"><span class="nm-dm__av" aria-hidden="true">' + esc((t.name || t.email).charAt(0)) + '</span><span class="nm-th__t"><b>' + esc(t.name || t.email) + "</b><span>" + (last.from === "admin" ? "شما: " : "") + esc(last.text) + "</span></span>" + (n ? '<span class="nm-th__n">' + faNum(n) + "</span>" : "") + "</button></li>";
+                return '<li><button class="nm-th" type="button" role="option" aria-selected="' + (t.email === current) + '" data-th="' + esc(t.email) + '"><span class="nm-dm__av" aria-hidden="true">' + esc(who(t).charAt(0)) + '</span><span class="nm-th__t"><b>' + esc(who(t)) + "</b><span>" + (last.from === "admin" ? "شما: " : "") + esc(last.text) + "</span></span>" + (n ? '<span class="nm-th__n">' + faNum(n) + "</span>" : "") + "</button></li>";
               }).join("") : '<li class="nm-inbox__none">هنوز پیامی نرسیده است.</li>';
               $("#adm-chat-count").textContent = unreadAll ? faNum(unreadAll) + " پیام خوانده‌نشده" : "همه خوانده شده";
               navBadge(unreadAll);
               if (current && !list.some(function (t) { return t.email === current; })) current = null;
               var t = list.filter(function (x) { return x.email === current; })[0];
-              $("#adm-who").innerHTML = t ? '<span class="nm-dm__av" aria-hidden="true">' + esc((t.name || t.email).charAt(0)) + '</span><div><h3>' + esc(t.name || "کاربر") + '</h3><p class="nm-dm__sub" dir="ltr">' + esc(t.email) + "</p></div>" : '<div><h3>یک گفت‌وگو را انتخاب کنید</h3></div>';
+              $("#adm-who").innerHTML = t ? '<span class="nm-dm__av" aria-hidden="true">' + esc(who(t).charAt(0)) + '</span><div><h3>' + esc(t.name || "کاربر") + '</h3><p class="nm-dm__sub" dir="ltr">' + (Ident.isPhone(t.email) ? '<a href="tel:' + esc(Ident.label(t.email)) + '">' + esc(Ident.fa(Ident.label(t.email))) + "</a>" : esc(t.email)) + "</p></div>" : '<div><h3>یک گفت‌وگو را انتخاب کنید</h3></div>';
               $("#adm-input").disabled = !t; $("#adm-form button").disabled = !t;
-              paint($("#adm-log"), t ? bubbles(t.msgs, "admin") : "", t ? "" : "پیام‌های کاربران اینجا نمایش داده می‌شود.");
+              paint($("#adm-log"), t ? bubbles(t.msgs, "admin", $("#adm-log")) : "", t ? "" : "پیام‌های کاربران اینجا نمایش داده می‌شود.");
               if (t && parseHash().name === "admin" && t.msgs.some(function (m) { return m.from === "user" && !m.read; })) ChatStore.markRead(t.email, "admin");
             });
           }
@@ -3839,15 +4131,44 @@
               if (Owner.is()) { location.hash = "#/admin"; return; }
               Auth.open(function () { refresh(); var i = $("#nm-dm-input"); if (i && !i.disabled) i.focus(); });
             });
-            wireForm($("#nm-dm-form"), $("#nm-dm-input"), function (v) {
+            wireForm($("#nm-dm-form"), $("#nm-dm-input"), function (v, from) {
               var u = S.user; if (!u || Owner.is()) return;
-              ChatStore.send(u.email, u.name, "user", v).then(refresh, function () { toast("ارسال نشد؛ دوباره تلاش کنید."); });
+              sendFlow($("#nm-dm-log"), from, v, function () { return ChatStore.send(u.email, u.name, "user", v); }, refresh);
             });
-            wireForm($("#adm-form"), $("#adm-input"), function (v) {
+            wireForm($("#adm-form"), $("#adm-input"), function (v, from) {
               if (!current || !Owner.is()) return;
-              ChatStore.send(current, "", "admin", v).then(refresh, function () { toast("ارسال نشد؛ دوباره تلاش کنید."); });
+              if (editing) {
+                var ed = editing; stopEdit();
+                ChatStore.edit(current, ed.id, v).then(function () { toast("پیام ویرایش شد."); $("#adm-log")._sig = ""; refresh(); }, function () { toast("ویرایش انجام نشد."); });
+                return;
+              }
+              var th = current;
+              sendFlow($("#adm-log"), from, v, function () { return ChatStore.send(th, "", "admin", v); }, refresh);
             });
-            $("#adm-threads").addEventListener("click", function (e) { var b = e.target.closest("[data-th]"); if (!b) return; current = b.dataset.th; $("#adm-log").dataset.seen = ""; adminView(); setTimeout(function () { $("#adm-input").focus(); }, 50); });
+            function findMsg(k) { var t = lastList.filter(function (x) { return x.email === current; })[0]; return t && t.msgs.filter(function (m) { return String(m.id) === k; })[0]; }
+            function stopEdit() { editing = null; var lg = $("#adm-log"); lg._editing = null; lg._sig = ""; $("#adm-editbar").hidden = true; var ta = $("#adm-input"); ta.value = ""; grow(ta); adminView(); }
+            $("#adm-edit-x").addEventListener("click", stopEdit);
+            $("#adm-input").addEventListener("keydown", function (e) { if (e.key === "Escape" && editing) stopEdit(); });
+            $("#adm-log").addEventListener("click", function (e) {
+              var ed = e.target.closest("[data-ed]"), del = e.target.closest("[data-del]");
+              if (ed) {
+                var m = findMsg(ed.dataset.ed); if (!m) return;
+                editing = { id: m.id }; var lg = $("#adm-log"); lg._editing = String(m.id); lg._sig = "";
+                $("#adm-edit-t").textContent = m.text; $("#adm-editbar").hidden = false;
+                var ta = $("#adm-input"); ta.value = m.text; grow(ta); ta.focus(); adminView();
+              } else if (del) {
+                if (!del.classList.contains("is-sure")) {
+                  del.classList.add("is-sure"); del.textContent = "حذف؟";
+                  setTimeout(function () { if (del.isConnected) { del.classList.remove("is-sure"); del.innerHTML = IC_DEL; } }, 3000);
+                  return;
+                }
+                var b = del.closest(".nm-b"), dm = findMsg(del.dataset.del); if (!dm) return;
+                if (b) b.classList.add("nm-b--out");
+                if (editing && String(editing.id) === del.dataset.del) stopEdit();
+                ChatStore.remove(current, dm.id).then(function () { setTimeout(function () { $("#adm-log")._sig = ""; refresh(); }, 300); }, function () { if (b) b.classList.remove("nm-b--out"); toast("حذف انجام نشد."); });
+              }
+            });
+            $("#adm-threads").addEventListener("click", function (e) { var b = e.target.closest("[data-th]"); if (!b) return; if (editing) stopEdit(); current = b.dataset.th; var lg = $("#adm-log"); lg.dataset.seen = ""; lg._known = null; lg._sig = ""; adminView(); setTimeout(function () { $("#adm-input").focus(); }, 50); });
             ChatStore.onChange(refresh);
             ready = true; refresh();
           }
@@ -3908,7 +4229,7 @@
         function show(on) { ring.classList.toggle("is-on", on); dot.classList.toggle("is-on", on); }
         function cursorTick() {
           if (document.hidden) { curLoop = false; return; }
-          cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+          cx += (mx - cx) * 0.2; cy += (my - cy) * 0.14;
           ring.style.transform = "translate(" + cx + "px," + cy + "px)";
           if (Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1) { curLoop = false; return; }
           raf(cursorTick);
@@ -3943,6 +4264,15 @@
           pulse.classList.remove("is-go"); void pulse.offsetWidth; pulse.classList.add("is-go");
         }, true);
         document.addEventListener("pointerup", function () { ring.classList.remove("is-down"); }, true);
+        /* هنگام اسکرول، حلقه کمی با صفحه جا می‌ماند و بعد نرم به نقطه برمی‌گردد */
+        var lastSY = scrollY, LAG_MAX = 70;
+        addEventListener("scroll", function () {
+          var dy = scrollY - lastSY; lastSY = scrollY;
+          if (!seen || !dy) return;
+          cy -= dy * 0.6;
+          if (cy < my - LAG_MAX) cy = my - LAG_MAX; else if (cy > my + LAG_MAX) cy = my + LAG_MAX;
+          wakeCursor();
+        }, { passive: true });
         root.addEventListener("mouseleave", function () { show(false); });
         document.addEventListener("mouseenter", function () { if (seen) show(true); });
         addEventListener("blur", function () { show(false); });
